@@ -1,3 +1,4 @@
+import type { ColorIconName } from "@/components/color-icon";
 import type { IconName } from "@/components/icon";
 
 /**
@@ -22,10 +23,11 @@ export const site = {
   youtube: "https://www.youtube.com/@pixeleet",
 };
 
-type NavItem = { key: "home" | "games" | "tv" | "about" | "contact"; href: string; icon: IconName };
+type NavItem = { key: "home" | "games" | "guides" | "tv" | "about" | "contact"; href: string; icon: ColorIconName & IconName };
 export const nav: NavItem[] = [
   { key: "home", href: "/home/", icon: "folder" },
   { key: "games", href: "/games/", icon: "joystick" },
+  { key: "guides", href: "/guides/", icon: "book" },
   { key: "tv", href: "/tv/", icon: "tv" },
   { key: "about", href: "/about/", icon: "computer" },
   { key: "contact", href: "/contact/", icon: "letter" },

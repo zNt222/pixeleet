@@ -18,7 +18,7 @@ const subscribe = (tick: () => void) => {
 };
 const readClock = () => new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 
-const row = "flex w-full items-center gap-4 px-4 py-2 text-left text-black hover:bg-title hover:text-white focus-visible:-outline-offset-2 focus-visible:outline-black";
+const row = "flex w-full items-center gap-4 px-4 py-2 text-left text-black hover:bg-signal focus-visible:-outline-offset-2 focus-visible:bg-signal focus-visible:outline-black";
 const tray = "grid h-full w-9 place-items-center hover:bg-title hover:text-white focus-visible:-outline-offset-3 focus-visible:outline-black";
 const rule = "mx-1 my-1 border-t-[#808080] border-b border-b-white";
 

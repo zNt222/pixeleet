@@ -1,7 +1,7 @@
 import type { Dict } from "@/lib/i18n/en";
 
 export const zh: Dict = {
-  nav: { home: "首页", games: "我们的游戏", tv: "YouTube", about: "关于我们", contact: "联系" },
+  nav: { home: "首页", games: "我们的游戏", guides: "指南", tv: "YouTube", about: "关于我们", contact: "联系" },
   ui: {
     language: "语言", start: "开始", play: "玩", surprise: "给我惊喜", off: "关闭系统",
     off1: "现在可以安全地", off2: "关闭计算机了。", off3: "或者点击继续玩",

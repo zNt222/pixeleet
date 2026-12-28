@@ -21,12 +21,13 @@ npm run build    # writes the finished site to /out
 | Email, Instagram, YouTube and other links | `lib/site.ts` |
 | The words of the pages | `lib/i18n`, one file per language |
 | Games | `lib/games.ts`, covers in `public/games`, files in `public/play` |
+| Guides in the library | `lib/guides/index.ts`, texts in one file per language next to it |
 | The television | `lib/videos.ts` |
 | Articles | `content/blog/*.md`, translations in `content/blog/<language>` |
 | Background video | files in `public/video` |
-| Pop-ups and stickers | `components/popups.tsx`, timing at the top |
+| Pop-ups | `components/popups.tsx`, timing at the top |
 | Terminal commands | `components/desktop.tsx` |
-| Icons | `components/icon.tsx` |
+| Icons | `components/color-icon.tsx` on the desktop, `components/icon.tsx` elsewhere |
 | Colours | top of `app/globals.css` |
 
 The email address in `lib/site.ts` is still a placeholder. Social links stay hidden until you give them an address.
@@ -52,6 +53,12 @@ Text in Markdown.
 ### Videos
 
 To put a new video in the television, copy a line in `lib/videos.ts`. The `id` is the part after `v=` in the video's address.
+
+### Guides
+
+Commands, links, book colours and requirements are in `lib/guides/index.ts`; the texts are in `lib/guides/en.ts` and in one file per language. There are no PDF files to keep: the reader makes one from the page when someone presses Save as PDF.
+
+Emulators move often. The commands and links were checked in December 2026.
 
 ## Games
 

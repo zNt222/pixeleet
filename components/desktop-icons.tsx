@@ -3,19 +3,23 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { Icon, type IconName } from "@/components/icon";
+import { ColorIcon, type ColorIconName } from "@/components/color-icon";
 import { openLanguages } from "@/components/language-window";
 import { games } from "@/lib/games";
 import { useWords } from "@/lib/i18n";
 import { nav } from "@/lib/site";
 
-function Tile({ icon, children }: { icon: IconName; children: ReactNode }) {
+const tile =
+  "group flex w-full flex-col items-center gap-1 text-center font-mono text-[0.8125rem] leading-snug text-white outline-none";
+
+/** The name turns green when its icon is pointed at, pressed, focused or open. */
+function Tile({ icon, children }: { icon: ColorIconName; children: ReactNode }) {
   return (
     <>
-      <span className="raised grid size-11 place-items-center bg-chrome text-black group-hover:bg-white">
-        <Icon name={icon} className="size-7" />
+      <ColorIcon name={icon} />
+      <span className="max-w-full bg-[#17529f] px-1.5 group-hover:bg-signal group-hover:text-black group-focus-visible:bg-signal group-focus-visible:text-black group-active:bg-signal group-active:text-black group-aria-[current=page]:bg-signal group-aria-[current=page]:text-black">
+        {children}
       </span>
-      <span className="bg-[#17529f] px-1.5 group-hover:bg-title">{children}</span>
     </>
   );
 }
@@ -23,18 +27,21 @@ function Tile({ icon, children }: { icon: IconName; children: ReactNode }) {
 /** The icons on the desktop. On a phone they show only when no window is open. */
 export function DesktopIcons() {
   const { nav: names, ui } = useWords();
-  const landing = usePathname() === "/";
-  const tile = "group flex w-full flex-col items-center gap-1 text-center font-mono text-[0.8125rem] leading-snug text-white";
+  const pathname = usePathname();
+  const landing = pathname === "/";
   const game = games[0];
 
   return (
     <ul
-      data-sky
-      className={`fixed bottom-(--bar) left-0 grid grid-cols-4 content-start gap-x-1 gap-y-3 px-2 pb-3 max-md:right-0 md:top-0 md:w-32 md:grid-flow-row md:grid-cols-1 md:gap-y-3.5 md:overflow-hidden md:py-4 ${landing ? "" : "max-md:hidden"}`}
+      className={`fixed bottom-(--bar) left-0 grid grid-cols-4 content-start gap-x-1 gap-y-3 px-2 pb-3 max-md:right-0 md:top-0 md:flex md:w-32 md:flex-col md:gap-[clamp(0.125rem,1.4svh,0.875rem)] md:py-[clamp(0.375rem,1.6svh,1rem)] ${landing ? "" : "max-md:hidden"}`}
     >
       {nav.map((item) => (
         <li key={item.key}>
-          <Link href={item.href} className={tile}>
+          <Link
+            href={item.href}
+            aria-current={pathname.startsWith(item.href) || (item.key === "home" && pathname.startsWith("/blog/")) ? "page" : undefined}
+            className={tile}
+          >
             <Tile icon={item.icon}>{names[item.key]}</Tile>
           </Link>
         </li>
@@ -45,7 +52,15 @@ export function DesktopIcons() {
         </button>
       </li>
       <li>
-        <Link href={`/games/#play-${game.slug}`} className={tile}>
+        <Link
+          href={`/games/#play-${game.slug}`}
+          onClick={(event) => {
+            if (!pathname.startsWith("/games")) return;
+            event.preventDefault(); // already there: just open the game
+            dispatchEvent(new CustomEvent("play", { detail: game.slug }));
+          }}
+          className={tile}
+        >
           <Tile icon="hazard">{game.title}</Tile>
         </Link>
       </li>

@@ -13,7 +13,6 @@ import { socials } from "@/lib/site";
  *
  * Small windows open by themselves while someone looks around, one at a time,
  * each at most once per visit, and never over an article or a game.
- * Clicking the sky leaves a sticker that fades away.
  * "Surprise me" in the Start menu, or `popup` in the terminal, opens one on demand.
  */
 const FIRST = 4000; // ms before the first one
@@ -125,39 +124,6 @@ function Dialup({ words }: { words: Dict["pop"] }) {
   );
 }
 
-/* ---------- stickers ---------- */
-
-const line = { fill: "none", strokeWidth: 2 } as const;
-const stickers: ReactNode[] = [
-  <path key="star" d="M50 2l10 38 38 10-38 10-10 38-10-38-38-10 38-10z" fill="#ffe45c" stroke="#000" strokeWidth="2" />,
-  <g key="globe" stroke="#ff6ac1" {...line}>
-    <circle cx="50" cy="50" r="40" />
-    <path d="M10 50h80M50 10v80M16 30h68M16 70h68M50 10c-30 24-30 56 0 80M50 10c30 24 30 56 0 80" />
-  </g>,
-  <g key="smile" stroke="#000" strokeWidth="2">
-    <circle cx="50" cy="50" r="38" fill="#7cff6b" />
-    <path d="M36 34v14M64 34v14M28 58c8 18 36 18 44 0" fill="none" />
-  </g>,
-  <g key="window">
-    <path d="M10 20h80v60H10z" fill="#c0c0c0" stroke="#000" strokeWidth="2" />
-    <path d="M13 23h74v12H13z" fill="#000080" />
-    <text x="50" y="66" textAnchor="middle" fontSize="22" fontFamily="monospace" fill="#000">
-      x_x
-    </text>
-  </g>,
-  <g key="cube" stroke="#7cff6b" {...line}>
-    <path d="M20 34h46v46H20zM34 18h46v46H34zM20 34l14-16M66 34l14-16M66 80l14-16M20 80l14-16" />
-  </g>,
-  <text key="tag" x="50" y="60" textAnchor="middle" fontSize="30" fontFamily="monospace" fontWeight="700" fill="#ff6ac1" stroke="#000" strokeWidth="5" paintOrder="stroke">
-    &lt;br&gt;
-  </text>,
-  <text key="www" x="50" y="60" textAnchor="middle" fontSize="34" fontFamily="monospace" fontWeight="700" fill="#ffe45c" stroke="#000" strokeWidth="5" paintOrder="stroke">
-    www.
-  </text>,
-];
-
-type Sticker = { id: number; kind: number; style: CSSProperties };
-
 /* ---------- the part that decides when ---------- */
 
 export function Popups() {
@@ -166,7 +132,6 @@ export function Popups() {
   const reading = pathname.startsWith("/blog/");
   const landing = pathname === "/";
   const [open, setOpen] = useState<{ name: string; style: CSSProperties } | null>(null);
-  const [placed, setPlaced] = useState<Sticker[]>([]);
   const busy = useRef(false);
 
   useEffect(() => {
@@ -209,53 +174,22 @@ export function Popups() {
     };
   }, [reading, landing]);
 
-  useEffect(() => {
-    const stick = (event: MouseEvent) => {
-      if (!(event.target as Element).matches("html, body, [data-sky]")) return;
-      const turn = Math.random() * 50 - 25;
-      setPlaced((all) => [
-        ...all.slice(-11),
-        {
-          id: event.timeStamp,
-          kind: ((all.at(-1)?.kind ?? Math.floor(Math.random() * 7)) + 1) % stickers.length,
-          style: {
-            left: event.clientX,
-            top: event.clientY,
-            width: 70 + Math.random() * 70,
-            ["--from" as string]: `${turn}deg`,
-            ["--to" as string]: `${turn * 2}deg`,
-          },
-        },
-      ]);
-    };
-    document.addEventListener("click", stick);
-    return () => document.removeEventListener("click", stick);
-  }, []);
-
   const popup = open ? popups[open.name] : null;
+  if (!open || !popup) return null;
   return (
-    <>
-      {placed.map((sticker) => (
-        <svg key={sticker.id} viewBox="0 0 100 100" aria-hidden className="sticker" style={sticker.style}>
-          {stickers[sticker.kind]}
-        </svg>
-      ))}
-      {open && popup && (
-        <aside
-          key={open.name}
-          aria-label={popup.title}
-          data-window
-          style={open.style}
-          className="window raised fixed z-30 w-[17.5rem] bg-chrome p-[3px] text-[0.9375rem]"
-        >
-          <TitleBar icon={popup.icon} label={popup.title}>
-            <button type="button" aria-label={ui.close} onClick={() => setOpen(null)} className={controlClass}>
-              <Glyph name="close" />
-            </button>
-          </TitleBar>
-          <div className="mt-[3px]">{popup.body(() => setOpen(null), words)}</div>
-        </aside>
-      )}
-    </>
+    <aside
+      key={open.name}
+      aria-label={popup.title}
+      data-window
+      style={open.style}
+      className="window raised fixed z-30 w-[17.5rem] bg-chrome p-[3px] text-[0.9375rem]"
+    >
+      <TitleBar icon={popup.icon} label={popup.title}>
+        <button type="button" aria-label={ui.close} onClick={() => setOpen(null)} className={controlClass}>
+          <Glyph name="close" />
+        </button>
+      </TitleBar>
+      <div className="mt-[3px]">{popup.body(() => setOpen(null), words)}</div>
+    </aside>
   );
 }

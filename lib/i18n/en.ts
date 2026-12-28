@@ -1,5 +1,5 @@
 export const en = {
-  nav: { home: "Home", games: "Our Games", tv: "YouTube", about: "About", contact: "Contact" },
+  nav: { home: "Home", games: "Our Games", guides: "Guides", tv: "YouTube", about: "About", contact: "Contact" },
   ui: {
     language: "Language", start: "Start", play: "Play", surprise: "Surprise me", off: "Shut down",
     off1: "It's now safe to turn off", off2: "your computer.", off3: "Or click to keep playing",

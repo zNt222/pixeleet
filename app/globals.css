@@ -12,8 +12,8 @@
   --color-ink: #f3f4fa; /* main text */
   --color-soft: #b9bed0; /* secondary text */
   --color-faint: #8d93aa; /* dates, captions */
-  --color-title: #000080; /* title bars and selections */
-  --color-signal: #7cff6b; /* terminal green */
+  --color-title: #000080; /* title bars and selected text */
+  --color-signal: #7cff6b; /* terminal green, and what is selected on the desktop */
   --color-hot: #ff6ac1; /* web pink */
   --color-acid: #ffe45c; /* web yellow */
 
@@ -222,38 +222,87 @@ dialog::backdrop {
     transform: translateX(-100%);
   }
 }
-.sticker {
-  position: fixed;
-  z-index: 20;
-  pointer-events: none;
-  translate: -50% -50%;
-  animation: stick 7s steps(28) forwards;
-}
-@keyframes stick {
-  0% {
-    transform: scale(0.2) rotate(var(--from));
-    opacity: 1;
-  }
-  4% {
-    transform: scale(1.15) rotate(var(--from));
-  }
-  7% {
-    transform: scale(1) rotate(var(--from));
-  }
-  88% {
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1) rotate(var(--to));
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* ---------- Library ---------- */
+
+/* A manual on the shelf: a lit left edge, a dark right one. It slides up when picked. */
+.book {
+  box-shadow:
+    inset 2px 0 0 rgb(255 255 255 / 0.28),
+    inset -3px 0 0 rgb(0 0 0 / 0.35);
+  transition: transform 140ms ease-out;
+}
+.book:is(:hover, :focus-visible) {
+  transform: translateY(-14px);
+}
+
+/* The white page in the reader. */
+.paper {
+  @apply text-[1.0625rem] leading-[1.65];
+}
+.paper h2 {
+  @apply mt-9 mb-2.5 text-[1.25rem] leading-snug font-medium text-black;
+}
+.paper ol {
+  @apply list-outside list-decimal space-y-2.5 pl-6 marker:font-mono;
+}
+.paper a {
+  @apply text-[#0000c8] underline underline-offset-3 [overflow-wrap:anywhere] hover:bg-[#0000c8] hover:text-white focus-visible:outline-black;
+}
+.paper code {
+  @apply bg-[#e6e6e6] px-1.5 py-0.5 font-mono text-[0.9em];
+}
+
+/* Saving a guide as a PDF: only the page, on paper, as long as it needs. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html,
+  body {
+    height: auto;
+    overflow: visible;
+    background: #fff;
+    color-scheme: light;
+  }
+  body > *:not(main),
+  main [data-window] > *:not(.scroll-pane) {
+    display: none !important;
+  }
+  main,
+  main [data-window],
+  main .scroll-pane {
+    position: static;
+    display: block;
+    max-width: none;
+    max-height: none;
+    height: auto;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: #fff;
+    translate: none !important;
+  }
+  .paper {
+    margin: 0;
+    max-width: none;
+    border: 0;
+    font-size: 11pt;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .paper :is(li, aside, header) {
+    break-inside: avoid;
+  }
+  .paper h2 {
+    break-after: avoid;
   }
 }

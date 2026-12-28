@@ -1,7 +1,7 @@
 import type { Dict } from "@/lib/i18n/en";
 
 export const it: Dict = {
-  nav: { home: "Home", games: "I nostri giochi", tv: "YouTube", about: "Chi siamo", contact: "Contatti" },
+  nav: { home: "Home", games: "I nostri giochi", guides: "Guide", tv: "YouTube", about: "Chi siamo", contact: "Contatti" },
   ui: {
     language: "Lingua", start: "Start", play: "Gioca a", surprise: "Sorprendimi", off: "Chiudi sessione",
     off1: "Ora è possibile spegnere", off2: "il computer.", off3: "Oppure clicca per continuare a giocare",

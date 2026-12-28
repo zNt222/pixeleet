@@ -15,6 +15,7 @@ import { languages } from "@/lib/lang";
 const places: Record<string, string> = {
   home: "/home/",
   games: "/games/",
+  guides: "/guides/",
   tv: "/tv/",
   about: "/about/",
   contact: "/contact/",
@@ -83,10 +84,9 @@ export function Desktop() {
 
   return (
     <main
-      data-sky
-      className="fixed inset-x-0 top-0 bottom-(--bar) grid grid-rows-[minmax(0,1fr)] place-items-center p-2 max-md:place-items-start max-md:pb-52 sm:p-5 md:px-36"
+      className="pointer-events-none fixed inset-x-0 top-0 bottom-(--bar) grid grid-rows-[minmax(0,1fr)] place-items-center p-2 max-md:place-items-start max-md:pb-52 sm:p-5 md:px-36"
     >
-      <div data-window className="window raised flex max-h-full min-h-0 w-full max-w-[46rem] flex-col bg-chrome p-[3px]">
+      <div data-window className="window pointer-events-auto raised flex max-h-full min-h-0 w-full max-w-[46rem] flex-col bg-chrome p-[3px]">
         <TitleBar icon="prompt" label="society.exe" />
         <div
           ref={screen}

@@ -1,7 +1,7 @@
 import type { Dict } from "@/lib/i18n/en";
 
 export const ja: Dict = {
-  nav: { home: "ホーム", games: "ゲーム", tv: "YouTube", about: "私たち", contact: "お問い合わせ" },
+  nav: { home: "ホーム", games: "ゲーム", guides: "ガイド", tv: "YouTube", about: "私たち", contact: "お問い合わせ" },
   ui: {
     language: "言語", start: "スタート", play: "プレイ：", surprise: "おどろかせて", off: "シャットダウン",
     off1: "コンピュータの電源を切る", off2: "準備ができました。", off3: "クリックすると遊び続けます",
