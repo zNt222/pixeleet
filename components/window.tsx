@@ -11,7 +11,7 @@ type Props = { icon: IconName; label: string; status?: ReactNode; children: Reac
 export function Window({ icon, label, status, children }: Props) {
   const [wide, setWide] = useState(false);
   return (
-    <div className={`window raised mx-auto bg-pane ${wide ? "max-w-none" : "max-w-[1080px]"}`}>
+    <div className={`window raised mx-auto bg-chrome p-[3px] ${wide ? "max-w-none" : "max-w-[1080px]"}`}>
       <TitleBar icon={icon} label={label}>
         <Link href="/" aria-label="Minimize to the desktop" className={controlClass}>
           <Glyph name="minimize" />
@@ -28,10 +28,8 @@ export function Window({ icon, label, status, children }: Props) {
           <Glyph name="close" />
         </Link>
       </TitleBar>
-      <div className="px-5 py-10 sm:px-10 lg:px-14 lg:py-14">{children}</div>
-      {status && (
-        <div className="border-t border-line px-3 py-1.5 font-mono text-[0.875rem] text-faint">{status}</div>
-      )}
+      <div className="pressed mt-[3px] bg-pane px-5 py-10 sm:px-10 lg:px-14 lg:py-14">{children}</div>
+      {status && <div className="pressed mt-[3px] px-2.5 py-0.5 font-mono text-[0.875rem] text-black">{status}</div>}
     </div>
   );
 }

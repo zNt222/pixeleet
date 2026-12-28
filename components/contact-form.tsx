@@ -77,7 +77,7 @@ export function ContactForm() {
   );
   const error = (field: Field) =>
     errors[field] && (
-      <p id={`${field}-error`} className="mt-2 text-[0.9375rem] text-[#ffa08c]">
+      <p id={`${field}-error`} className="mt-2 text-[0.9375rem] text-[#ff9ed6]">
         {errors[field]}
       </p>
     );
@@ -101,7 +101,7 @@ export function ContactForm() {
         <textarea rows={7} {...props("message")} />
         {error("message")}
       </div>
-      <button type="submit" disabled={status === "sending"} className="button border-signal! text-signal hover:text-white">
+      <button type="submit" disabled={status === "sending"} className="button">
         {status === "sending" ? "Sending message" : "Send message"}
       </button>
       <p role="status" className="min-h-7 text-ink">

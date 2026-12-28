@@ -49,12 +49,19 @@ Dopo la spunta verde in **Actions**, la modifica è online. Per ritocchi veloci 
 | Immagini dei giochi | cartella `public/games` |
 | Colori | prime righe di `app/globals.css` |
 
-## 5. Aggiungi un gioco da itch.io
+## 5. Aggiungi o aggiorna un gioco
 
-1. Metti una o due immagini del gioco in `public/games`.
-2. Apri `lib/games.ts`, copia il blocco di [SCOR(i)E] sotto l'originale e cambia testi, immagini e `itchUrl`.
+I giochi si aprono in una finestra dentro il sito, a tutto schermo sul telefono.
 
-Così il pulsante apre la pagina su itch.io. Per giocare dentro il sito, la pagina itch deve essere pubblica: le bozze e i giochi con password non si possono incorporare. Poi vai in **More > Distribute > Embed game**, copia l'indirizzo dentro `src="..."` e aggiungi `embed` come spiegato all'inizio del file.
+**Aggiornare [SCOR(i)E]:** estrai il nuovo zip fatto per itch.io e sostituisci `public/play/scorie/index.html`.
+
+**Aggiungere un gioco:**
+
+1. Crea la cartella `public/play/nome-gioco` ed estrai lì dentro lo zip fatto per itch.io: `index.html` deve trovarsi subito dentro.
+2. Metti copertina e immagini in `public/games`.
+3. Apri `lib/games.ts`, copia il blocco di [SCOR(i)E] sotto l'originale e cambia testi, immagini e `src`.
+
+GitHub non accetta singoli file oltre i 100 MB.
 
 ## 6. Dominio personale (facoltativo)
 

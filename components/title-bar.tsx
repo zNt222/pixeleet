@@ -8,25 +8,27 @@ export function TitleBar({ icon, label, labelId, children, className = "", ...re
   return (
     <div
       {...rest}
-      className={`flex min-h-11 items-center gap-2.5 bg-title pl-3 font-mono text-[0.9375rem] text-white ${className}`}
+      className={`flex min-h-9 items-center gap-2.5 bg-linear-to-r from-title to-[#1084d0] pl-2.5 font-mono text-[0.9375rem] text-white ${className}`}
     >
       <Icon name={icon} className="size-[18px]" />
       <span id={labelId} className="min-w-0 flex-1 truncate">
         {label}
       </span>
-      <div className="flex self-stretch">{children}</div>
+      <div className="flex gap-[3px] p-[3px]">{children}</div>
     </div>
   );
 }
 
+/** Small silver buttons, with a touch area larger than they look. */
 export const controlClass =
-  "grid w-11 place-items-center border-l border-white/20 text-white hover:bg-white hover:text-title focus-visible:-outline-offset-4";
+  "raised relative grid h-[30px] w-8 place-items-center bg-chrome text-black after:absolute after:-inset-y-2 after:inset-x-0 hover:bg-[#dcdcdc] active:pressed focus-visible:-outline-offset-4 focus-visible:outline-black";
 
 const glyphs = {
   minimize: "M3 10.500h8",
   maximize: "M2.500 2.500h9v9h-9zM2.500 4.500h9",
   restore: "M4.500 4.500v-2h7v7h-2M2.500 4.500h7v7h-7z",
   close: "M3 3l8 8M11 3l-8 8",
+  expand: "M2.500 5v-2.500H5M9 2.500h2.500V5M11.500 9v2.500H9M5 11.500H2.500V9",
 } as const;
 
 export const Glyph = ({ name }: { name: keyof typeof glyphs }) => (

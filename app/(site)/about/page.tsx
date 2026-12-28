@@ -48,7 +48,7 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <dl className="raised self-start px-5 py-3 text-[0.9375rem]">
+        <dl className="self-start border border-line bg-well px-5 py-3 text-[0.9375rem]">
           {properties.map(([label, value]) => (
             <div key={label} className="flex justify-between gap-6 border-b border-line py-2.5 last:border-0">
               <dt className="font-mono text-faint">{label}</dt>

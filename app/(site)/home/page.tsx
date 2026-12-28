@@ -24,9 +24,9 @@ export default function HomePage() {
 
       <article className="group relative mt-12 grid items-center gap-7 md:grid-cols-2 md:gap-10">
         {featured.cover && (
-          <div className="pressed aspect-[16/10] overflow-hidden p-1 group-hover:border-signal">
+          <div className="aspect-[16/10] overflow-hidden border border-lit group-hover:border-hot">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset(featured.cover)} alt={featured.coverAlt} className="size-full object-cover object-[50%_47%]" />
+            <img src={asset(featured.cover)} alt={featured.coverAlt} className="size-full object-cover object-[50%_20%]" />
           </div>
         )}
         <div>

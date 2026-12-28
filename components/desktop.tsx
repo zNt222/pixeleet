@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Icon, type IconName } from "@/components/icon";
 import { TitleBar } from "@/components/title-bar";
+import { surprise } from "@/components/popups";
+import { dragWindow } from "@/lib/drag";
 import { games } from "@/lib/games";
 import { site } from "@/lib/site";
 
@@ -14,16 +16,17 @@ const places: Record<string, string> = {
   games: "/games/",
   about: "/about/",
   contact: "/contact/",
-  ...Object.fromEntries(games.map((game) => [game.slug, `/games/#${game.slug}`])),
+  ...Object.fromEntries(games.map((game) => [game.slug, `/games/#play-${game.slug}`])),
 };
 
 const answers: Record<string, string> = {
-  help: `Type a name and press Enter:\n  ${Object.keys(places).join("\n  ")}\n  dir, ver, cls`,
+  help: `Type a name and press Enter:\n  ${Object.keys(places).join("\n  ")}\n  popup, dir, ver, cls`,
   dir: Object.keys(places)
     .map((name) => `${name.toUpperCase().padEnd(10)}<DIR>`)
     .join("\n"),
   ver: "Pixeleet 98",
   "1337": "Welcome back.",
+  popup: "You asked for it.",
 };
 
 const shortcuts: { label: string; href: string; icon: IconName }[] = [
@@ -37,8 +40,6 @@ export function Desktop() {
   const [lines, setLines] = useState<{ command: string; reply: string }[]>([]);
   const input = useRef<HTMLInputElement>(null);
   const screen = useRef<HTMLDivElement>(null);
-  const windowRef = useRef<HTMLDivElement>(null);
-  const position = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     // Ready to type at a desk, without summoning the keyboard on a phone.
@@ -64,41 +65,18 @@ export function Desktop() {
           : "Bad command or file name. Type help.";
     setLines((all) => [...all, { command, reply }]);
     if (place) router.push(place);
-  };
-
-  /** Drag the window by its title bar. */
-  const drag = (event: PointerEvent<HTMLDivElement>) => {
-    const frame = windowRef.current;
-    if (!frame || event.pointerType !== "mouse" || event.button !== 0) return;
-    event.preventDefault();
-    const bar = event.currentTarget;
-    const box = frame.getBoundingClientRect();
-    const from = { x: event.clientX - position.current.x, y: event.clientY - position.current.y };
-    const home = { x: box.left - position.current.x, y: box.top - position.current.y };
-    const move = (e: globalThis.PointerEvent) => {
-      const x = Math.min(innerWidth - 120 - home.x, Math.max(120 - box.width - home.x, e.clientX - from.x));
-      const y = Math.min(innerHeight - 100 - home.y, Math.max(-home.y, e.clientY - from.y));
-      position.current = { x, y };
-      frame.style.translate = `${x}px ${y}px`;
-    };
-    const drop = () => {
-      bar.removeEventListener("pointermove", move);
-      bar.removeEventListener("lostpointercapture", drop);
-    };
-    bar.setPointerCapture(event.pointerId);
-    bar.addEventListener("pointermove", move);
-    bar.addEventListener("lostpointercapture", drop);
+    if (word === "popup") surprise();
   };
 
   return (
-    <main className="flex min-h-[calc(100svh-var(--bar))] flex-col gap-10 px-4 py-4 md:flex-row md:p-6">
-      <div className="flex flex-1 items-center justify-center md:order-2 md:pr-[7rem]">
-        <div ref={windowRef} className="window raised w-full max-w-[46rem] bg-pane">
-          <TitleBar icon="prompt" label="society.exe" onPointerDown={drag} className="touch-pan-y select-none" />
+    <main data-sky className="flex min-h-[calc(100svh-var(--bar))] flex-col gap-10 px-4 py-4 md:flex-row md:p-6">
+      <div data-sky className="flex flex-1 items-center justify-center md:order-2 md:pr-[7rem]">
+        <div data-window className="window raised w-full max-w-[46rem] bg-chrome p-[3px]">
+          <TitleBar icon="prompt" label="society.exe" onPointerDown={dragWindow} className="select-none" />
           <div
             ref={screen}
             onClick={() => !getSelection()?.toString() && input.current?.focus()}
-            className="max-h-[calc(100svh-var(--bar)-7rem)] overflow-y-auto px-5 pt-7 pb-6 font-mono text-[0.9375rem] md:px-9 md:pt-9 md:pb-8"
+            className="pressed mt-[3px] max-h-[calc(100svh-var(--bar)-6rem)] overflow-y-auto bg-pane px-5 pt-7 pb-6 font-mono text-[0.9375rem] md:px-9 md:pt-9 md:pb-8"
           >
             <p className="text-faint">C:\&gt;society</p>
             <h1 className="mt-6 text-[clamp(2.125rem,min(8.6vw,9svh),4.25rem)] leading-[1.02] font-normal tracking-[-0.065em]">
@@ -107,7 +85,7 @@ export function Desktop() {
               Society
             </h1>
             <p className="mt-6 max-w-[30rem] font-sans text-[1.125rem] leading-relaxed text-pretty">{site.tagline}</p>
-            <Link href="/home/" className="button mt-7 border-signal! text-signal hover:text-white">
+            <Link href="/home/" className="button mt-7">
               Enter the Society
             </Link>
 
@@ -138,12 +116,14 @@ export function Desktop() {
         </div>
       </div>
 
-      <ul className="grid grid-cols-3 content-start gap-y-5 md:order-1 md:w-28 md:grid-cols-1 md:gap-y-6">
+      <ul data-sky className="grid grid-cols-3 content-start gap-y-5 md:order-1 md:w-28 md:grid-cols-1 md:gap-y-6">
         {shortcuts.map((item) => (
           <li key={item.label}>
-            <Link href={item.href} className="group flex flex-col items-center gap-1.5 text-center font-mono text-[0.875rem] text-ink">
-              <Icon name={item.icon} className="size-10 text-soft group-hover:text-white" />
-              <span className="px-1.5 group-hover:bg-title group-hover:text-white">{item.label}</span>
+            <Link href={item.href} className="group flex flex-col items-center gap-1.5 text-center font-mono text-[0.875rem] leading-snug text-white">
+              <span className="raised grid size-12 place-items-center bg-chrome text-black">
+                <Icon name={item.icon} className="size-8" />
+              </span>
+              <span className="bg-[#17529f] px-1.5 group-hover:bg-title">{item.label}</span>
             </Link>
           </li>
         ))}

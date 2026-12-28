@@ -1,28 +1,30 @@
 /**
- * The games shown on /games, in order. To add one, copy the block below the
- * first and change it. Pictures go in /public/games.
+ * The games shown on /games, in order. To add one, copy the block and change it.
+ * Pictures go in /public/games.
  *
- * PLAYING INSIDE THE SITE
- * Without `embed`, Play opens the game's page on itch.io. To play it here:
- * 1. The itch.io page must be public. itch.io does not embed games that are
- *    drafts or protected by a password.
- * 2. In the itch.io dashboard: More > Distribute > Embed game.
- * 3. Copy only the address inside src="..." and add:
+ * TWO WAYS TO PLAY INSIDE THE SITE, on phones too
  *
- *    embed: {
- *      src: "https://itch.io/embed-upload/1234567?color=090f10",
- *      mode: "page",      // starts at once, or "launch" to start on a click
- *      ratio: "9 / 16",   // width / height
- *    },
+ * 1. The game's own files (what [SCOR(i)E] does). Unzip the same zip you upload
+ *    to itch.io into /public/play/<slug>/ so that index.html is right there,
+ *    then set  src: "/play/<slug>/index.html".
+ *    To update a game, replace those files. Anyone can play it, whatever the
+ *    visibility of its itch.io page.
+ *
+ * 2. The itch.io embed. Dashboard > More > Distribute > Embed game, and use the
+ *    address inside src="...". Works only while the itch.io page is public.
+ *
+ * `mode` is "page" to start at once, or "launch" to show a Launch button first.
+ * Leave `embed` out and the button opens itch.io instead.
  */
 export type Game = {
   slug: string;
   title: string;
   description: string;
   details: { label: string; value: string }[];
-  /** The first picture is the cover. */
+  cover: { src: string; alt: string };
   shots: { src: string; alt: string }[];
-  itchUrl: string;
+  itchUrl?: string;
+  /** `ratio` is the shape of the game on a computer. Phones use the full screen. */
   embed?: { src: string; mode: "page" | "launch"; ratio?: string };
 };
 
@@ -34,10 +36,14 @@ export const games: Game[] = [
       "The bunker door opens and the wasteland is not empty. Pick who goes out, keep moving while your weapons do the shooting, and build something strong enough to last another minute.",
     details: [
       { label: "Genre", value: "Survival action" },
+      { label: "Controls", value: "One finger is enough" },
       { label: "Characters", value: "9, some to unlock" },
-      { label: "Maps", value: "3" },
-      { label: "Runs on", value: "Phone and browser" },
+      { label: "Languages", value: "Italian, English, Spanish, Chinese" },
     ],
+    cover: {
+      src: "/games/scorie-cover.jpg",
+      alt: "[SCOR(i)E]: a man with sunglasses and a chain faces the horde at sunset, ruined city behind him",
+    },
     shots: [
       {
         src: "/games/scorie-1.jpg",
@@ -49,6 +55,7 @@ export const games: Game[] = [
       },
     ],
     itchUrl: "https://thepixeleetsociety.itch.io/scorie",
+    embed: { src: "/play/scorie/index.html", mode: "page", ratio: "9 / 16" },
   },
 ];
 

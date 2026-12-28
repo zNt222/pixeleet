@@ -29,7 +29,7 @@ export const site = {
   socials: [
     { label: "itch.io", href: "https://thepixeleetsociety.itch.io", note: "Our games" },
     { label: "Discord", href: "", note: "Come and talk" },
-    { label: "Instagram", href: "", note: "Pictures and clips" },
+    { label: "Instagram", href: "https://www.instagram.com/thepixeleetsociety/", note: "Pictures and clips" },
     { label: "YouTube", href: "", note: "Videos" },
   ].filter((social) => social.href),
 } as const;
