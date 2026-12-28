@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!--
+  PLACEHOLDER GAME
+  A tiny playable stand-in used by every Play button until you paste your own
+  itch.io embed address into lib/games.ts. Safe to delete once you have.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Placeholder game</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0a0a0c; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+  body { display: grid; place-items: center; outline: none; }
+  canvas { width: min(100vw, 160vh); aspect-ratio: 16 / 10; image-rendering: pixelated; display: block; }
+  p { position: fixed; left: 0; right: 0; bottom: 5%; margin: 0; text-align: center; color: #d9ffec; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; pointer-events: none; }
+</style>
+</head>
+<body tabindex="-1">
+<canvas width="160" height="100" aria-label="A dark field with unlit lamps"></canvas>
+<p role="status"></p>
+<script>
+const canvas = document.querySelector("canvas"), ctx = canvas.getContext("2d"), text = document.querySelector("p");
+const W = 160, H = 100, image = ctx.createImageData(W, H), px = new Uint32Array(image.data.buffer);
+const INK = [0xff0c0a0a, 0xff415a0c, 0xff83c30f, 0xffecffd9];
+const bayer = Array.from({ length: 64 }, (_, i) => {
+  let v = 0;
+  for (let b = 0; b < 3; b++) { const x = (i >> b) & 1, y = (i >> (3 + b)) & 1; v += ((x ^ y) * 2 + y) * 4 ** (2 - b); }
+  return (v + .5) / 64;
+});
+const LAMPS = [[24, 22], [70, 14], [136, 20], [112, 50], [44, 58], [18, 86], [88, 84], [142, 82]];
+const keys = {}, KEY = { ArrowUp: "u", KeyW: "u", ArrowDown: "d", KeyS: "d", ArrowLeft: "l", KeyA: "l", ArrowRight: "r", KeyD: "r" };
+let me, lamps, fuel, state, moved, touch = null, last = 0;
+
+function reset() {
+  me = { x: 80, y: 40 }; lamps = LAMPS.map(([x, y]) => ({ x, y, on: 0 }));
+  fuel = 1; state = "play"; moved = false;
+  text.textContent = "Light every lamp before yours goes out";
+}
+addEventListener("keydown", e => {
+  if (KEY[e.code]) { keys[KEY[e.code]] = 1; e.preventDefault(); }
+  if (state !== "play" && (e.code === "Space" || e.code === "Enter")) { reset(); e.preventDefault(); }
+});
+addEventListener("keyup", e => { if (KEY[e.code]) keys[KEY[e.code]] = 0; });
+addEventListener("blur", () => { for (const k in keys) keys[k] = 0; touch = null; });
+const point = e => { const r = canvas.getBoundingClientRect(); touch = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; };
+addEventListener("pointerdown", e => { if (state !== "play") reset(); else point(e); });
+addEventListener("pointermove", e => { if (touch) point(e); });
+for (const t of ["pointerup", "pointercancel"]) addEventListener(t, () => touch = null);
+
+function update(dt) {
+  if (state !== "play") return;
+  let dx = (keys.r | 0) - (keys.l | 0), dy = (keys.d | 0) - (keys.u | 0);
+  if (touch) { dx = touch.x - me.x; dy = touch.y - me.y; if (Math.hypot(dx, dy) < 2) dx = dy = 0; }
+  const n = Math.hypot(dx, dy);
+  if (n) {
+    if (!moved) { moved = true; text.textContent = ""; }
+    me.x = Math.max(4, Math.min(W - 4, me.x + dx / n * 38 * dt));
+    me.y = Math.max(10, Math.min(H - 3, me.y + dy / n * 38 * dt));
+  }
+  if (moved) fuel -= dt / 11;
+  for (const l of lamps) if (!l.on && Math.hypot(l.x - me.x, l.y - me.y) < 7) { l.on = .01; fuel = Math.min(1, fuel + .55); }
+  if (lamps.every(l => l.on)) { state = "won"; text.textContent = "Every lamp is lit. Press Enter or tap to play again"; }
+  else if (fuel <= 0) { fuel = 0; state = "lost"; text.textContent = "Your light went out. Press Enter or tap to try again"; }
+}
+function draw(t) {
+  const lights = lamps.filter(l => l.on).map(l => [l.x, l.y - 4, 13 * l.on, .8]);
+  lights.push([me.x + 3, me.y - 4, 3 + 13 * fuel + Math.sin(t / 130) * .4, .35 + .5 * fuel]);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    let v = .02;
+    for (const [lx, ly, r, p] of lights) { const d = Math.hypot(x - lx, y - ly); if (d < r * 4.5) v += p * Math.exp(-d / r); }
+    if ((x * 7 + y * 13) % 41 === 0) v *= 1.5;
+    v = Math.min(.999, v * .85) * 3; const s = v | 0;
+    px[y * W + x] = INK[s + (v - s > bayer[(y & 7) * 8 + (x & 7)] ? 1 : 0)];
+  }
+  const box = (x, y, w, h, c) => { x |= 0; y |= 0; for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (i >= 0 && i < W && j >= 0 && j < H) px[j * W + i] = INK[c]; };
+  for (const l of lamps) { box(l.x, l.y - 3, 1, 5, l.on ? 0 : 1); box(l.x - 1, l.y - 6, 3, 3, l.on ? 3 : 1); }
+  box(me.x - 1, me.y - 9, 3, 3, 0); box(me.x - 2, me.y - 5, 5, 3, 0); box(me.x - 1, me.y - 2, 1, 2, 0); box(me.x + 1, me.y - 2, 1, 2, 0);
+  if (fuel > 0) box(me.x + 3, me.y - 4, 2, 2, 3);
+  ctx.putImageData(image, 0, 0);
+}
+function loop(t) {
+  const dt = Math.min(.05, (t - last) / 1000); last = t;
+  for (const l of lamps) if (l.on) l.on = Math.min(1, l.on + dt * 2.5);
+  update(dt); draw(t); requestAnimationFrame(loop);
+}
+reset(); requestAnimationFrame(loop); document.body.focus();
+</script>
+</body>
+</html>
