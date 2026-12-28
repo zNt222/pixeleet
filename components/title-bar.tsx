@@ -1,5 +1,8 @@
+"use client";
+
 import type { ComponentProps, ReactNode } from "react";
 import { Icon, type IconName } from "@/components/icon";
+import { dragWindow } from "@/lib/drag";
 
 type Props = ComponentProps<"div"> & { icon: IconName; label: ReactNode; labelId?: string };
 
@@ -7,8 +10,9 @@ type Props = ComponentProps<"div"> & { icon: IconName; label: ReactNode; labelId
 export function TitleBar({ icon, label, labelId, children, className = "", ...rest }: Props) {
   return (
     <div
+      onPointerDown={dragWindow}
       {...rest}
-      className={`flex min-h-9 items-center gap-2.5 bg-linear-to-r from-title to-[#1084d0] pl-2.5 font-mono text-[0.9375rem] text-white ${className}`}
+      className={`flex min-h-9 shrink-0 touch-none items-center gap-2.5 bg-linear-to-r from-title to-[#1084d0] pl-2.5 font-mono text-[0.9375rem] text-white select-none ${className}`}
     >
       <Icon name={icon} className="size-[18px]" />
       <span id={labelId} className="min-w-0 flex-1 truncate">

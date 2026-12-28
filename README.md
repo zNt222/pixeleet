@@ -1,6 +1,6 @@
 # The Pixeleet Society
 
-A static website built with Next.js (App Router), Tailwind CSS and TypeScript. It looks like a Windows 98 desktop drawn with one-pixel lines, under a sky that glitches now and then. The terminal answers, and small windows turn up by themselves.
+A static website built with Next.js (App Router), Tailwind CSS and TypeScript. It looks like a Windows 98 desktop drawn with one-pixel lines, under a sky that glitches now and then. The terminal answers, small windows turn up by themselves, and everything speaks six languages.
 
 > Guida in italiano per pubblicare il sito con GitHub: [GUIDA-GITHUB.md](GUIDA-GITHUB.md)
 
@@ -18,13 +18,14 @@ npm run build    # writes the finished site to /out
 
 | To change | Edit |
 | --- | --- |
-| Name, tagline, email, social links, menu | `lib/site.ts` |
-| Games | `lib/games.ts`, pictures in `public/games` |
-| Articles | `content/blog/*.md` |
-| About page | `app/(site)/about/page.tsx` |
+| Email, Instagram, YouTube and other links | `lib/site.ts` |
+| The words of the pages | `lib/i18n`, one file per language |
+| Games | `lib/games.ts`, covers in `public/games`, files in `public/play` |
+| The television | `lib/videos.ts` |
+| Articles | `content/blog/*.md`, translations in `content/blog/<language>` |
 | Background video | files in `public/video` |
 | Pop-ups and stickers | `components/popups.tsx`, timing at the top |
-| Terminal commands | top of `components/desktop.tsx` |
+| Terminal commands | `components/desktop.tsx` |
 | Icons | `components/icon.tsx` |
 | Colours | top of `app/globals.css` |
 
@@ -32,21 +33,25 @@ The email address in `lib/site.ts` is still a placeholder. Social links stay hid
 
 ### Articles
 
-Each Markdown file in `content/blog` is an article, and its file name is its address.
+Each Markdown file in `content/blog` is an article in English, and its file name is its address. A translation has the same file name inside a language folder (`it`, `es`, `zh`, `ja`, `ru`), with its own title, excerpt and topic. Without one, the English text is shown.
 
 ```md
 ---
 title: A new article
 excerpt: One or two sentences for the list.
-date: 2027-01-15
+date: 2027-01-15          # only in the English file
 topic: Culture
-featured: true            # optional, the large one at the top of Home
-cover: /games/file.jpg    # optional, shown for the featured article
+featured: true            # optional, only in the English file
+cover: /games/file.jpg    # optional, only in the English file
 coverAlt: What the image shows
 ---
 
 Text in Markdown.
 ```
+
+### Videos
+
+To put a new video in the television, copy a line in `lib/videos.ts`. The `id` is the part after `v=` in the video's address.
 
 ## Games
 
@@ -55,13 +60,15 @@ Games open in a window on the site: full screen on a phone, in their own shape o
 **The game's own files.** This is what [SCOR(i)E] does, and it works whatever the visibility of the itch.io page.
 
 1. Unzip the same zip you upload to itch.io into `public/play/<slug>/`, so that `index.html` is right there.
-2. In `lib/games.ts` set `embed: { src: "/play/<slug>/index.html", mode: "page", ratio: "9 / 16" }`.
+2. In `lib/games.ts` set `embed: { src: "/play/<slug>/index.html", mode: "page", ratio: 9 / 16 }`.
 
 To update a game, replace those files. GitHub refuses single files over 100 MB.
 
 **The itch.io embed.** In the game's dashboard choose **More > Distribute > Embed game** and use the address inside `src="..."`. It works only while the itch.io page is public.
 
-`mode: "launch"` shows a Launch button before loading. Without `embed`, the button opens itch.io instead.
+`mode: "launch"` shows a Launch button and the download size first, which is kinder for big games. Without `embed`, the game is listed as coming soon.
+
+**Godot games** ship a large engine file. `unpack.js` lets it travel compressed, at about a third of the size: compress `index.wasm` with gzip into `index.wasm.gz`, leave the original out, and load `unpack.js` just before the engine's own script. Cat Tower Climb already does this.
 
 ## Background video
 

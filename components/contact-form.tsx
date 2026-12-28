@@ -1,15 +1,16 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useWords } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 type Field = "name" | "email" | "message";
 type Status = "idle" | "sending" | "sent" | "handed-off" | "failed";
 
-const check: Record<Field, (value: string) => string> = {
-  name: (v) => (v ? "" : "Enter a name, or a handle."),
-  email: (v) => (/^\S+@\S+\.\S+$/.test(v) ? "" : "Enter an email address we can reply to, like you@example.com."),
-  message: (v) => (v ? "" : "Write a message before sending."),
+const valid: Record<Field, (value: string) => boolean> = {
+  name: Boolean,
+  email: (v) => /^\S+@\S+\.\S+$/.test(v),
+  message: Boolean,
 };
 const FIELDS: Field[] = ["name", "email", "message"];
 
@@ -18,7 +19,9 @@ const FIELDS: Field[] = ["name", "email", "message"];
  * filled in. Set `formEndpoint` in lib/site.ts to send it directly instead.
  */
 export function ContactForm() {
-  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+  const words = useWords().contact;
+  const problems: Record<Field, string> = { name: words.noName, email: words.noEmail, message: words.noMessage };
+  const [errors, setErrors] = useState<Partial<Record<Field, boolean>>>({});
   const [status, setStatus] = useState<Status>("idle");
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -28,8 +31,8 @@ export function ContactForm() {
     const value = (field: Field) => String(data.get(field) ?? "").trim();
 
     const found = Object.fromEntries(
-      FIELDS.map((field) => [field, check[field](value(field))]).filter(([, error]) => error),
-    ) as Partial<Record<Field, string>>;
+      FIELDS.filter((field) => !valid[field](value(field))).map((field) => [field, true]),
+    ) as Partial<Record<Field, boolean>>;
     setErrors(found);
     const first = FIELDS.find((field) => found[field]);
     if (first) {
@@ -39,7 +42,7 @@ export function ContactForm() {
     }
 
     if (!site.formEndpoint) {
-      const subject = encodeURIComponent(`A note from ${value("name")}`);
+      const subject = encodeURIComponent(`${site.name}: ${value("name")}`);
       const body = encodeURIComponent(`${value("message")}\n\n${value("name")}\n${value("email")}`);
       window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
       setStatus("handed-off");
@@ -78,7 +81,7 @@ export function ContactForm() {
   const error = (field: Field) =>
     errors[field] && (
       <p id={`${field}-error`} className="mt-2 text-[0.9375rem] text-[#ff9ed6]">
-        {errors[field]}
+        {problems[field]}
       </p>
     );
 
@@ -86,29 +89,29 @@ export function ContactForm() {
     <form onSubmit={submit} noValidate className="space-y-7">
       <div className="grid gap-7 sm:grid-cols-2">
         <div>
-          {label("name", "Name")}
+          {label("name", words.name)}
           <input type="text" autoComplete="name" {...props("name")} />
           {error("name")}
         </div>
         <div>
-          {label("email", "Email")}
+          {label("email", words.email)}
           <input type="email" autoComplete="email" {...props("email")} />
           {error("email")}
         </div>
       </div>
       <div>
-        {label("message", "Message")}
+        {label("message", words.message)}
         <textarea rows={7} {...props("message")} />
         {error("message")}
       </div>
       <button type="submit" disabled={status === "sending"} className="button">
-        {status === "sending" ? "Sending message" : "Send message"}
+        {status === "sending" ? words.sending : words.send}
       </button>
       <p role="status" className="min-h-7 text-ink">
-        {status === "sent" && "Message sent. We will write back."}
+        {status === "sent" && words.sent}
         {status === "handed-off" &&
-          `Your email app should now have the message ready to send. If nothing opened, write to ${site.email}.`}
-        {status === "failed" && `The message did not go through. Try again, or write to ${site.email}.`}
+          `${words.handed} ${site.email}`}
+        {status === "failed" && `${words.failed} ${site.email}`}
       </p>
     </form>
   );

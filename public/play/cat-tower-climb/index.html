@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cat Tower Climb</title>
+<meta name="claude:search" content="Cat Tower Climb is a playable browser game: a vertical endless platformer, in the style of a jumping climber. The player taps or clicks to make a cartoon cat jump from shelf to shelf up a giant cat tree, collecting coins and power-ups and unlocking cat skins. Bright flat cartoon look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+<style>
+/* Keeps the game portrait on wide screens and full screen on phones. */
+html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(#5aa9dd,#c9efe6)}
+body{display:grid;place-items:center}
+iframe{display:block;border:0;width:min(100vw,56.25vh);height:100vh;height:100dvh;background:#79c9cf}
+@media(max-aspect-ratio:3/5){iframe{width:100vw}}
+aside{display:none;position:fixed;left:calc(50% + 28.125vh + 28px);bottom:32px;color:#2b1f40;font:400 20px/1.5 "Lilita One",system-ui,sans-serif}
+aside p{margin:0}
+@media(min-aspect-ratio:4/3) and (min-width:900px){aside{display:block}}
+</style>
+</head>
+<body>
+<iframe id="game" src="game.html" title="Cat Tower Climb" allow="autoplay; fullscreen"></iframe>
+<aside><p>Click: jump that way</p><p>Hold and drag: steer</p><p>A, D and Space also work</p></aside>
+<script>
+{ const game = document.getElementById('game'); game.addEventListener('load', () => game.focus()); }
+</script>
+</body>
+</html>

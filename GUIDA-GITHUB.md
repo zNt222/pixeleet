@@ -43,9 +43,11 @@ Dopo la spunta verde in **Actions**, la modifica è online. Per ritocchi veloci 
 
 | Cosa vuoi cambiare | File |
 | --- | --- |
-| Nome, frase iniziale, email, link social | `lib/site.ts` |
+| Email e link social | `lib/site.ts` |
+| Testi delle pagine | cartella `lib/i18n`, un file per lingua |
+| Video del televisore | `lib/videos.ts` |
 | Giochi | `lib/games.ts` |
-| Articoli | cartella `content/blog` |
+| Articoli | cartella `content/blog`, traduzioni nelle sottocartelle `it`, `es`, `zh`, `ja`, `ru` |
 | Immagini dei giochi | cartella `public/games` |
 | Colori | prime righe di `app/globals.css` |
 

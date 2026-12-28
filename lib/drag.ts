@@ -1,19 +1,21 @@
 import type { PointerEvent } from "react";
 
-/** Lets the mouse drag a window by its title bar. Put it on the bar's onPointerDown. */
+/**
+ * Lets a window be dragged by its title bar, with a mouse, a pen or a finger.
+ * Put it on the bar's onPointerDown; the window is the nearest [data-window].
+ */
 export function dragWindow(event: PointerEvent<HTMLElement>) {
   const bar = event.currentTarget;
   const frame = bar.closest<HTMLElement>("[data-window]");
-  if (!frame || event.pointerType !== "mouse" || event.button !== 0) return;
-  if ((event.target as Element).closest("button, a")) return;
-  event.preventDefault();
+  if (!frame || event.button !== 0 || (event.target as Element).closest("button, a")) return;
 
   const [dx = 0, dy = 0] = frame.style.translate.split(" ").map((v) => parseFloat(v) || 0);
   const box = frame.getBoundingClientRect();
   const origin = { x: box.left - dx, y: box.top - dy };
   const grab = { x: event.clientX - dx, y: event.clientY - dy };
   const move = (e: globalThis.PointerEvent) => {
-    const x = Math.min(innerWidth - 120 - origin.x, Math.max(120 - box.width - origin.x, e.clientX - grab.x));
+    // Some of the bar always stays within reach.
+    const x = Math.min(innerWidth - 90 - origin.x, Math.max(90 - box.width - origin.x, e.clientX - grab.x));
     const y = Math.min(innerHeight - 100 - origin.y, Math.max(-origin.y, e.clientY - grab.y));
     frame.style.translate = `${x}px ${y}px`;
   };

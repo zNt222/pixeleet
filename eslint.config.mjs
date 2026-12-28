@@ -4,6 +4,6 @@ import typescript from "eslint-config-next/typescript";
 const config = [
   ...next,
   ...typescript,
-  { ignores: [".next/**", "out/**", "next-env.d.ts"] },
+  { ignores: [".next/**", "out/**", "public/**", "next-env.d.ts"] },
 ];
 export default config;

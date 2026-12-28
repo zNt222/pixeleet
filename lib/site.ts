@@ -1,11 +1,11 @@
+import type { IconName } from "@/components/icon";
+
 /**
- * Everything about the society that appears in more than one place.
- * Edit here and the whole site follows.
+ * Names, addresses and links. The words of the pages are in lib/i18n, one file
+ * per language.
  */
 export const site = {
   name: "The Pixeleet Society",
-  handle: "thepixeleetsociety",
-  tagline: "Gamers since the early nineties. Still playing, and happy to share what we know.",
   description:
     "A collective of gamers, active since the early 1990s. Enthusiasts who share what they know about games, old and new.",
 
@@ -18,21 +18,29 @@ export const site = {
    */
   formEndpoint: "",
 
-  nav: [
-    { label: "Home", href: "/home/", icon: "folder" },
-    { label: "Our Games", href: "/games/", icon: "joystick" },
-    { label: "About", href: "/about/", icon: "computer" },
-    { label: "Contact", href: "/contact/", icon: "letter" },
-  ],
+  instagram: "https://www.instagram.com/thepixeleetsociety/",
+  youtube: "https://www.youtube.com/@pixeleet",
+};
 
-  /** Add an address between the quotes and the link appears on the site. */
-  socials: [
-    { label: "itch.io", href: "https://thepixeleetsociety.itch.io", note: "Our games" },
-    { label: "Discord", href: "", note: "Come and talk" },
-    { label: "Instagram", href: "https://www.instagram.com/thepixeleetsociety/", note: "Pictures and clips" },
-    { label: "YouTube", href: "", note: "Videos" },
-  ].filter((social) => social.href),
-} as const;
+type NavItem = { key: "home" | "games" | "tv" | "about" | "contact"; href: string; icon: IconName };
+export const nav: NavItem[] = [
+  { key: "home", href: "/home/", icon: "folder" },
+  { key: "games", href: "/games/", icon: "joystick" },
+  { key: "tv", href: "/tv/", icon: "tv" },
+  { key: "about", href: "/about/", icon: "computer" },
+  { key: "contact", href: "/contact/", icon: "letter" },
+];
+
+type Social = { key: "itch" | "instagram" | "youtube" | "discord"; label: string; href: string; icon: IconName };
+/** Add an address between the quotes and the link appears on the site. */
+export const socials: Social[] = (
+  [
+    { key: "instagram", label: "Instagram", href: site.instagram, icon: "camera" },
+    { key: "youtube", label: "YouTube", href: site.youtube, icon: "video" },
+    { key: "itch", label: "itch.io", href: "https://thepixeleetsociety.itch.io", icon: "globe" },
+    { key: "discord", label: "Discord", href: "", icon: "globe" },
+  ] satisfies Social[]
+).filter((social) => social.href);
 
 /** The public address, without a trailing slash. */
 export const siteUrl = (

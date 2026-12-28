@@ -1,10 +1,12 @@
+import type { Text } from "@/lib/lang";
+
 /**
- * The games shown on /games, in order. To add one, copy the block and change it.
- * Pictures go in /public/games.
+ * The games shown on /games, in order. The first one gets the large panel.
+ * To add one, copy a block and change it. Covers go in /public/games.
  *
  * TWO WAYS TO PLAY INSIDE THE SITE, on phones too
  *
- * 1. The game's own files (what [SCOR(i)E] does). Unzip the same zip you upload
+ * 1. The game's own files (what all of these do). Unzip the same zip you upload
  *    to itch.io into /public/play/<slug>/ so that index.html is right there,
  *    then set  src: "/play/<slug>/index.html".
  *    To update a game, replace those files. Anyone can play it, whatever the
@@ -14,50 +16,99 @@
  *    address inside src="...". Works only while the itch.io page is public.
  *
  * `mode` is "page" to start at once, or "launch" to show a Launch button first.
- * Leave `embed` out and the button opens itch.io instead.
+ * `ratio` is width divided by height on a computer. Phones use the full screen.
+ * Leave `embed` out and the game is listed as coming soon.
+ * Texts can be one string, or one per language with English as the fallback.
  */
 export type Game = {
   slug: string;
   title: string;
-  description: string;
-  details: { label: string; value: string }[];
+  description: Text;
+  genre?: Text;
+  controls?: Text;
+  characters?: Text;
+  languages?: string;
+  /** Shown before playing, so nobody downloads a big game by accident. */
+  size?: string;
   cover: { src: string; alt: string };
-  shots: { src: string; alt: string }[];
+  shots?: { src: string; alt: string }[];
   itchUrl?: string;
-  /** `ratio` is the shape of the game on a computer. Phones use the full screen. */
-  embed?: { src: string; mode: "page" | "launch"; ratio?: string };
+  embed?: { src: string; mode: "page" | "launch"; ratio: number };
 };
 
 export const games: Game[] = [
   {
     slug: "scorie",
     title: "[SCOR(i)E]",
-    description:
-      "The bunker door opens and the wasteland is not empty. Pick who goes out, keep moving while your weapons do the shooting, and build something strong enough to last another minute.",
-    details: [
-      { label: "Genre", value: "Survival action" },
-      { label: "Controls", value: "One finger is enough" },
-      { label: "Characters", value: "9, some to unlock" },
-      { label: "Languages", value: "Italian, English, Spanish, Chinese" },
-    ],
+    description: {
+      en: "The bunker door opens and the wasteland is not empty. Pick who goes out, keep moving while your weapons do the shooting, and build something strong enough to last another minute.",
+      it: "La porta del bunker si apre e le terre desolate non sono vuote. Scegli chi esce, resta in movimento mentre le armi sparano da sole e costruisci qualcosa di abbastanza forte da durare un altro minuto.",
+      es: "La puerta del búnker se abre y el yermo no está vacío. Elige quién sale, no dejes de moverte mientras tus armas disparan solas y monta algo lo bastante fuerte para aguantar un minuto más.",
+      zh: "地堡的门打开了，废土并不空旷。选好谁出去，保持移动，武器会自己开火，再搭出一套足以多撑一分钟的配装。",
+      ja: "バンカーの扉が開く。荒野は空っぽではない。誰が出るかを選び、武器が勝手に撃つあいだ動き続け、あと1分生き延びられるだけのビルドを組み上げよう。",
+      ru: "Дверь бункера открывается, а пустошь не пуста. Выберите, кто выйдет, двигайтесь, пока оружие стреляет само, и соберите то, с чем можно продержаться ещё минуту.",
+    },
+    genre: { en: "Survival action", it: "Azione, sopravvivenza", es: "Acción y supervivencia", zh: "生存动作", ja: "サバイバルアクション", ru: "Экшен на выживание" },
+    controls: { en: "One finger is enough", it: "Basta un dito", es: "Basta con un dedo", zh: "一根手指就够", ja: "指一本でOK", ru: "Хватит одного пальца" },
+    characters: "9",
+    languages: "IT, EN, ES, 中文",
+    size: "9 MB",
     cover: {
       src: "/games/scorie-cover.jpg",
       alt: "[SCOR(i)E]: a man with sunglasses and a chain faces the horde at sunset, ruined city behind him",
     },
     shots: [
-      {
-        src: "/games/scorie-1.jpg",
-        alt: "A survivor and two dachshunds fighting raiders and rats across cracked desert ground",
-      },
-      {
-        src: "/games/scorie-2.jpg",
-        alt: "Character selection: Franco, Cugino, Jims, Tiziano, Diego and four more still locked",
-      },
+      { src: "/games/scorie-1.jpg", alt: "A survivor and two dachshunds fighting raiders and rats across cracked desert ground" },
+      { src: "/games/scorie-2.jpg", alt: "Character selection: Franco, Cugino, Jims, Tiziano, Diego and four more still locked" },
     ],
     itchUrl: "https://thepixeleetsociety.itch.io/scorie",
-    embed: { src: "/play/scorie/index.html", mode: "page", ratio: "9 / 16" },
+    embed: { src: "/play/scorie/index.html", mode: "page", ratio: 9 / 16 },
+  },
+  {
+    slug: "mecojo",
+    title: "MECOJO PRODUCTION",
+    description: {
+      en: "Run a television production company, with authors, egos and never enough money. Get the show on air, whatever it costs. In Italian.",
+      it: "Dirigi una casa di produzione televisiva, tra autori, ego e soldi che non bastano mai. Manda in onda il programma, costi quel che costi.",
+      es: "Dirige una productora de televisión, con autores, egos y nunca suficiente dinero. Saca el programa al aire, cueste lo que cueste. En italiano.",
+      zh: "经营一家电视制作公司：编剧、自尊心，还有永远不够的钱。不惜一切代价让节目播出。意大利语版。",
+      ja: "テレビ制作会社を経営しよう。作家と、エゴと、いつも足りない予算。何としても番組を放送にこぎつけよう。イタリア語版。",
+      ru: "Управляйте телевизионной студией: авторы, амбиции и вечная нехватка денег. Выпустите передачу в эфир любой ценой. На итальянском.",
+    },
+    size: "2 MB",
+    cover: { src: "/games/mecojo.jpg", alt: "MECOJO PRODUCTION: ten odd pixel characters in front of a television studio" },
+    itchUrl: "https://thepixeleetsociety.itch.io/mecojo-production",
+    embed: { src: "/play/mecojo/index.html", mode: "page", ratio: 16 / 9 },
+  },
+  {
+    slug: "cat-tower-climb",
+    title: "Cat Tower Climb",
+    description: {
+      en: "One cat, one endless scratching tower. Jump from shelf to shelf, collect coins, and try not to look down.",
+      it: "Un gatto e un tiragraffi senza fine. Salta di mensola in mensola, raccogli monete e cerca di non guardare giù.",
+      es: "Un gato y un rascador sin fin. Salta de balda en balda, recoge monedas e intenta no mirar abajo.",
+      zh: "一只猫，一座没有尽头的猫爬架。一层一层往上跳，收集金币，尽量别往下看。",
+      ja: "ねこ一匹と、果てしないキャットタワー。棚から棚へ飛び移り、コインを集め、下を見ないように。",
+      ru: "Один кот и бесконечная когтеточка. Прыгайте с полки на полку, собирайте монеты и старайтесь не смотреть вниз.",
+    },
+    size: "11 MB",
+    cover: { src: "/games/cat-tower-climb.jpg", alt: "Cat Tower Climb: a ginger cat sitting on a shelf high above the clouds" },
+    itchUrl: "https://thepixeleetsociety.itch.io/cat-tower-climb",
+    embed: { src: "/play/cat-tower-climb/index.html", mode: "page", ratio: 9 / 16 },
+  },
+  {
+    // When the files are in /public/play/nighthack, add:
+    // embed: { src: "/play/nighthack/index.html", mode: "launch", ratio: 16 / 9 },
+    slug: "nighthack",
+    title: "NIGHThack",
+    description: {
+      en: "A city at night, a black hood, and every Wi-Fi within reach. Walk the streets, find the terminals, get in.",
+      it: "Una città di notte, un cappuccio nero e ogni Wi-Fi a portata di mano. Gira per le strade, trova i terminali, entra.",
+      es: "Una ciudad de noche, una capucha negra y todas las redes Wi-Fi a tu alcance. Recorre las calles, encuentra los terminales, entra.",
+      zh: "夜晚的城市，一顶黑色兜帽，触手可及的每一个 Wi-Fi。走上街头，找到终端，潜入其中。",
+      ja: "夜の街、黒いフード、手の届くすべての Wi-Fi。通りを歩き、端末を見つけ、入り込め。",
+      ru: "Ночной город, чёрный капюшон и каждый Wi-Fi в пределах досягаемости. Бродите по улицам, ищите терминалы, входите.",
+    },
+    cover: { src: "/games/nighthack.jpg", alt: "NIGHThack: a small window with a green command prompt" },
   },
 ];
-
-/** Empty slots shown after the games. Set to 0 to hide them. */
-export const emptySlots = 2;

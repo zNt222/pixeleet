@@ -1,0 +1,23 @@
+"use client";
+
+import Link from "next/link";
+import { TitleBar } from "@/components/title-bar";
+import { useWords } from "@/lib/i18n";
+
+export function Lost() {
+  const { lost } = useWords();
+  return (
+    <main data-sky className="fixed inset-x-0 top-0 bottom-(--bar) grid place-items-center p-4">
+      <div data-window className="window raised w-full max-w-[30rem] bg-chrome p-[3px]">
+        <TitleBar icon="hazard" label={lost.window} />
+        <div className="pressed mt-[3px] bg-pane px-6 py-8">
+          <h1 className="text-[1.25rem] font-medium">{lost.title}</h1>
+          <p className="mt-2">{lost.text}</p>
+          <Link href="/home/" className="button mt-6">
+            {lost.go}
+          </Link>
+        </div>
+      </div>
+    </main>
+  );
+}
