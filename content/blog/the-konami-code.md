@@ -3,6 +3,9 @@ title: The cheat that was left in by accident
 excerpt: Up, up, down, down. How a shortcut for a tired developer became the most famous sequence in games.
 date: 2026-11-30
 topic: History
+poster: "↑↑↓↓←→←→BA"
+posterBackground: "#1b2fbf"
+posterColor: "#ffffff"
 ---
 
 Up, up, down, down, left, right, left, right, B, A. If your thumbs moved while you read that, welcome.

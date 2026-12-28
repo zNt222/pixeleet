@@ -3,6 +3,9 @@ title: The leet in our name
 excerpt: Before it was a joke, 1337 was a way to say you belonged. A short guide to the alphabet of the early internet.
 date: 2026-12-20
 topic: Culture
+poster: "1337"
+posterBackground: "#0a0b14"
+posterColor: "#7cff6b"
 ---
 
 Pixeleet is two words sharing a letter or two: pixel, and leet. The first needs no introduction. The second has a story.

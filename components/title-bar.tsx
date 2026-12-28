@@ -12,7 +12,7 @@ export function TitleBar({ icon, label, labelId, children, className = "", ...re
     <div
       onPointerDown={dragWindow}
       {...rest}
-      className={`flex min-h-9 shrink-0 touch-none items-center gap-2.5 bg-linear-to-r from-title to-[#1084d0] pl-2.5 font-mono text-[0.9375rem] text-white select-none ${className}`}
+      className={`flex min-h-9 shrink-0 touch-none items-center gap-2.5 bg-linear-to-r from-title to-[#1084d0] pl-2.5 text-[1.0625rem] font-bold text-white select-none ${className}`}
     >
       <Icon name={icon} className="size-[18px]" />
       <span id={labelId} className="min-w-0 flex-1 truncate">

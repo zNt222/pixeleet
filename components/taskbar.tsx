@@ -52,7 +52,7 @@ export function Taskbar() {
   useEffect(() => void close(), [pathname]);
 
   return (
-    <header className="fixed inset-x-0 bottom-0 z-40 h-(--bar) border-t border-white bg-chrome font-mono text-[0.9375rem] text-black">
+    <header className="fixed inset-x-0 bottom-0 z-40 h-(--bar) border-t border-white bg-chrome text-[1.0625rem] leading-tight text-black">
       <div className="flex h-full items-center gap-2 px-1.5">
         <button type="button" popoverTarget="start" className="raised flex h-9 items-center gap-2 px-3 font-bold whitespace-nowrap hover:bg-[#dcdcdc] active:pressed focus-visible:outline-black">
           <Icon name="joystick" className="size-[18px]" />

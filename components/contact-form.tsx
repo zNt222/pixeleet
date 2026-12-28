@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Icon } from "@/components/icon";
 import { useWords } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
@@ -67,52 +68,61 @@ export function ContactForm() {
   const props = (field: Field) => ({
     id: field,
     name: field,
-    className: "field",
+    className: "w-full bg-white px-4 py-3 text-[1.125rem] text-black outline-none focus:bg-[#e9ffe6] aria-invalid:bg-[#ffe3f3]",
     "aria-invalid": errors[field] ? true : undefined,
     "aria-describedby": errors[field] ? `${field}-error` : undefined,
     onInput: () => errors[field] && setErrors((all) => ({ ...all, [field]: undefined })),
   });
-
-  const label = (field: Field, text: string) => (
-    <label htmlFor={field} className="mb-2 block font-mono text-[0.9375rem] text-ink">
-      {text}
-    </label>
-  );
   const error = (field: Field) =>
     errors[field] && (
-      <p id={`${field}-error`} className="mt-2 text-[0.9375rem] text-[#ff9ed6]">
+      <p id={`${field}-error`} className="bg-[#ffe3f3] px-4 pb-2.5 leading-snug font-semibold text-[#a3005f]">
         {problems[field]}
       </p>
     );
+  const line = "grid border-b border-black sm:grid-cols-[8rem_minmax(0,1fr)]";
+  const label = "bg-[#e4e4e4] px-4 font-bold max-sm:pt-2 max-sm:pb-1 sm:border-r sm:border-black sm:py-3";
 
+  // Laid out like a message in an email program: who, then what, then the button.
   return (
-    <form onSubmit={submit} noValidate className="space-y-7">
-      <div className="grid gap-7 sm:grid-cols-2">
+    <form onSubmit={submit} noValidate className="flex flex-col max-lg:border-y max-lg:border-black lg:min-h-0 lg:flex-1">
+      <div className={line}>
+        <label htmlFor="name" className={label}>
+          {words.name}
+        </label>
         <div>
-          {label("name", words.name)}
           <input type="text" autoComplete="name" {...props("name")} />
           {error("name")}
         </div>
+      </div>
+      <div className={line}>
+        <label htmlFor="email" className={label}>
+          {words.email}
+        </label>
         <div>
-          {label("email", words.email)}
           <input type="email" autoComplete="email" {...props("email")} />
           {error("email")}
         </div>
       </div>
-      <div>
-        {label("message", words.message)}
-        <textarea rows={7} {...props("message")} />
-        {error("message")}
+      <div className="flex flex-1 flex-col md:grid md:grid-cols-[8rem_minmax(0,1fr)]">
+        <label htmlFor="message" className={label}>
+          {words.message}
+        </label>
+        <div className="flex min-h-60 flex-1 flex-col">
+          <textarea {...props("message")} className={`${props("message").className} flex-1 resize-none leading-normal`} />
+          {error("message")}
+        </div>
       </div>
-      <button type="submit" disabled={status === "sending"} className="button">
-        {status === "sending" ? words.sending : words.send}
-      </button>
-      <p role="status" className="min-h-7 text-ink">
-        {status === "sent" && words.sent}
-        {status === "handed-off" &&
-          `${words.handed} ${site.email}`}
-        {status === "failed" && `${words.failed} ${site.email}`}
-      </p>
+      <div className="flex min-h-14 flex-wrap items-center gap-x-4 gap-y-2 border-t border-black bg-chrome px-2 py-1.5">
+        <button type="submit" disabled={status === "sending"} className="button">
+          <Icon name="letter" className="size-5" />
+          {status === "sending" ? words.sending : words.send}
+        </button>
+        <p role="status" className="min-w-0 flex-1 leading-tight max-sm:basis-full empty:hidden">
+          {status === "sent" && words.sent}
+          {status === "handed-off" && `${words.handed} ${site.email}`}
+          {status === "failed" && `${words.failed} ${site.email}`}
+        </p>
+      </div>
     </form>
   );
 }

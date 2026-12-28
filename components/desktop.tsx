@@ -96,14 +96,14 @@ export function Desktop() {
           className="pressed scroll-pane mt-[3px] min-h-0 bg-pane px-5 py-5 font-mono text-[0.9375rem] md:px-9 md:py-8"
         >
           <p className="text-faint">C:\&gt;society</p>
-          <h1 className="mt-4 text-[clamp(2rem,min(8.6vw,9svh),4.25rem)] leading-[1.02] font-normal tracking-[-0.065em] md:mt-6">
+          <h1 className="display mt-4 text-ink [--lead:0.86] [--shrink:1] [--size:clamp(3.25rem,min(16.5vw,16svh),7.25rem)] md:mt-5">
             The Pixeleet
             <br />
             Society
           </h1>
-          <p className="mt-4 max-w-[31rem] font-sans text-[1.0625rem] leading-relaxed text-pretty md:mt-6 md:text-[1.125rem]">{land.tagline}</p>
+          <p className="mt-4 max-w-[31rem] font-sans text-[1.1875rem] leading-snug text-pretty md:mt-5 md:text-[1.3125rem]">{land.tagline}</p>
           <div className="mt-5 flex flex-wrap gap-2 md:mt-7">
-            <Link href="/home/" className="button font-bold">
+            <Link href="/home/" className="button bg-acid hover:bg-white">
               {land.enter}
             </Link>
             <Follow />

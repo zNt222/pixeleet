@@ -75,7 +75,7 @@ export function LanguageWindow() {
       </div>
 
       <div className="px-3 pt-3 pb-3">
-        <p className="font-mono text-[0.9375rem]" role="status">
+        <p className="font-bold" role="status">
           {busy ? words.busy : words.title}
         </p>
         <div className="mt-2 h-5">{busy && <div className="progress" />}</div>
@@ -87,7 +87,7 @@ export function LanguageWindow() {
                 lang={item.locale}
                 aria-pressed={item.id === lang}
                 onClick={() => item.id !== lang && setBusy(item.id)}
-                className="raised flex min-h-11 w-full items-center gap-3 px-3 text-left font-mono text-[0.9375rem] hover:bg-white focus-visible:outline-black aria-pressed:pressed aria-pressed:bg-title aria-pressed:text-white"
+                className="raised flex min-h-11 w-full items-center gap-3 px-3 text-left leading-tight hover:bg-white focus-visible:outline-black aria-pressed:pressed aria-pressed:bg-signal aria-pressed:font-bold"
               >
                 <Flag lang={item.id} />
                 {item.name}

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { controlClass, Glyph, TitleBar } from "@/components/title-bar";
-import { Window } from "@/components/window";
+import { Index, Window } from "@/components/window";
 import { games, type Game } from "@/lib/games";
 import { useLang, useWords } from "@/lib/i18n";
 import { pick } from "@/lib/lang";
@@ -82,74 +82,87 @@ export function Games() {
   ).filter(([, value]) => value);
 
   return (
-    <Window icon="joystick" label="C:\Society\Games" status={`${words.count}: ${games.length}`}>
-      <h1 className="text-[clamp(1.875rem,5vw,3rem)] leading-tight font-normal tracking-[-0.055em]">{words.title}</h1>
-
-      <article className="mt-7 grid gap-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-10">
-        <div>
-          <Cover game={first} onPlay={() => open({ game: first })} />
-          <button type="button" onClick={() => open({ game: first })} className="button mt-3 min-h-14 w-full text-[1.125rem] font-bold md:hidden">
-            {words.now}
-          </button>
-          <ul className="mt-3 flex gap-3">
-            {first.shots?.map((item, index) => (
-              <li key={item.src} className="w-20">
-                <button
-                  type="button"
-                  onClick={() => open({ game: first, shot: index })}
-                  aria-label={`${words.enlarge} ${index + 1}, ${first.title}`}
-                  className="block w-full border border-line hover:border-hot"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={asset(item.src)} alt={item.alt} loading="lazy" className="block aspect-[3/4] w-full object-cover" />
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="text-[clamp(1.75rem,4vw,2.5rem)] leading-tight font-normal tracking-[-0.05em]">{first.title}</h2>
-          <p className="mt-3 max-w-[32rem] text-pretty">{pick(first.description, lang)}</p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <button type="button" onClick={() => open({ game: first })} className="button min-h-12 px-8 text-[1.0625rem] font-bold max-md:hidden">
-              {words.now}
-            </button>
-            {first.itchUrl && (
-              <a href={first.itchUrl} target="_blank" rel="noreferrer" className="link">
-                {words.itch}
-              </a>
-            )}
+    <Window
+      icon="joystick"
+      label="C:\Society\Games"
+      status={`${words.count}: ${games.length}`}
+      picture="joystick"
+      title={words.title}
+      index={
+        <Index
+          label={words.title}
+          items={games.map((game) => ({
+            key: game.slug,
+            name: game.title,
+            note: game.embed ? game.size : words.soon,
+            onClick: game.embed && (() => open({ game })),
+          }))}
+        />
+      }
+      indexOnPhone={false}
+    >
+      <article className="shrink-0 border-b border-black">
+        <Cover game={first} onPlay={() => open({ game: first })} className="aspect-[5/4] border-black max-lg:border-t sm:aspect-[21/10]" />
+        <div className="grid gap-x-10 gap-y-7 px-4 pt-5 pb-8 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:px-8 md:pt-7 md:pb-10">
+          <div>
+            <h2 className="display [--shrink:1] [--size:clamp(3.75rem,17vw,5rem)] md:[--size:5.5rem]">{first.title}</h2>
+            <p className="mt-3 max-w-[34rem] text-[1.1875rem] text-pretty">{pick(first.description, lang)}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <button type="button" onClick={() => open({ game: first })} className="button min-h-14 bg-acid px-9 text-[1.375rem] hover:bg-signal max-sm:w-full">
+                {words.now}
+              </button>
+              {first.itchUrl && (
+                <a href={first.itchUrl} target="_blank" rel="noreferrer" className="link">
+                  {words.itch}
+                </a>
+              )}
+            </div>
           </div>
-          <dl className="mt-7 border-t border-line text-[0.9375rem]">
-            {facts.map(([label, value]) => (
-              <div key={label} className="flex justify-between gap-6 border-b border-line py-1.5">
-                <dt className="font-mono text-faint">{label}</dt>
-                <dd className="text-right text-ink">{pick(value!, lang)}</dd>
-              </div>
-            ))}
-          </dl>
+          <div>
+            <dl className="border-t border-black">
+              {facts.map(([label, value]) => (
+                <div key={label} className="flex justify-between gap-6 border-b border-black py-1.5 leading-tight">
+                  <dt>{label}</dt>
+                  <dd className="text-right font-bold">{pick(value!, lang)}</dd>
+                </div>
+              ))}
+            </dl>
+            <ul className="mt-4 flex gap-3">
+              {first.shots?.map((item, index) => (
+                <li key={item.src} className="w-24">
+                  <button
+                    type="button"
+                    onClick={() => open({ game: first, shot: index })}
+                    aria-label={`${words.enlarge} ${index + 1}, ${first.title}`}
+                    className="block w-full border border-black outline-offset-0 hover:outline-4 hover:outline-signal hover:outline-solid"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={asset(item.src)} alt={item.alt} loading="lazy" className="block aspect-[3/4] w-full object-cover" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </article>
 
-      <ul className="mt-14 grid gap-x-8 gap-y-12 border-t border-line pt-10 sm:grid-cols-2">
+      <ul className="grid shrink-0 gap-px border-b border-black bg-black sm:grid-cols-2 lg:grid-cols-3">
         {others.map((game) => (
-          <li key={game.slug} className="flex flex-col">
-            <Cover game={game} onPlay={game.embed && (() => open({ game }))} />
-            <h2 className="mt-4 text-[1.375rem] leading-snug font-normal tracking-[-0.045em]">{game.title}</h2>
-            <p className="mt-1.5 mb-4 text-pretty">{pick(game.description, lang)}</p>
-            <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3">
-              {game.embed ? (
-                <button type="button" onClick={() => open({ game })} className="button font-bold max-sm:min-h-13 max-sm:w-full">
-                  {words.now}
-                </button>
-              ) : (
-                <span className="inline-flex min-h-11 items-center border border-dashed border-lit px-5 font-mono text-[0.9375rem]">{words.soon}</span>
-              )}
-              {game.size && (
-                <span className="text-[0.9375rem] text-faint">
-                  {words.size}: {game.size}
-                </span>
-              )}
+          <li key={game.slug} className="flex flex-col bg-white">
+            <Cover game={game} onPlay={game.embed && (() => open({ game }))} className="aspect-[63/50] border-b border-black" />
+            <div className="flex flex-1 flex-col px-4 pt-4 pb-6 md:px-5">
+              <h2 className="display [--shrink:1] [--size:2.375rem]">{game.title}</h2>
+              <p className="mt-2 mb-5 leading-snug text-pretty">{pick(game.description, lang)}</p>
+              <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2">
+                {game.embed ? (
+                  <button type="button" onClick={() => open({ game })} className="button bg-acid hover:bg-signal max-sm:min-h-13 max-sm:w-full">
+                    {words.now}
+                  </button>
+                ) : (
+                  <span className="inline-flex min-h-11 items-center border border-dashed border-black px-5 font-bold">{words.soon}</span>
+                )}
+                {game.size && <span className="text-mute">{game.size}</span>}
+              </div>
             </div>
           </li>
         ))}
@@ -183,16 +196,18 @@ export function Games() {
 }
 
 /** The cover is a large play button too. */
-function Cover({ game, onPlay }: { game: Game; onPlay?: () => void }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  const picture = <img src={asset(game.cover.src)} alt={game.cover.alt} width={630} height={500} className="block aspect-[63/50] h-auto w-full object-cover" />;
+function Cover({ game, onPlay, className }: { game: Game; onPlay?: () => void; className: string }) {
+  const picture = (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={asset(game.cover.src)} alt={game.cover.alt} width={630} height={500} className={`block h-auto w-full object-cover object-[50%_5%] ${className}`} />
+  );
   return onPlay ? (
     // The labelled button next to it does the same, so this one stays out of the tab order.
-    <button type="button" tabIndex={-1} onClick={onPlay} className="block w-full border border-lit hover:border-hot">
+    <button type="button" tabIndex={-1} onClick={onPlay} className="block w-full">
       {picture}
     </button>
   ) : (
-    <div className="border border-line">{picture}</div>
+    picture
   );
 }
 
@@ -226,19 +241,19 @@ function Player({ game, embed, onClose }: PlayerProps) {
         style={{ ["--shape" as string]: embed.ratio }}
       >
         {!started && (
-          <div className="absolute inset-0 grid place-content-center justify-items-center gap-4 px-6 text-center">
-            <button type="button" autoFocus className="button min-h-13 px-8 text-[1.0625rem] font-bold" onClick={() => setStarted(true)}>
+          <div className="absolute inset-0 grid place-content-center justify-items-center gap-4 px-6 text-center text-ink">
+            <button type="button" autoFocus className="button min-h-13 bg-acid px-8 text-[1.25rem] hover:bg-signal" onClick={() => setStarted(true)}>
               {words.launch}
             </button>
             {game.size && (
-              <p className="text-[0.9375rem]">
+              <p>
                 {words.size}: {game.size}
               </p>
             )}
           </div>
         )}
         {started && !loaded && (
-          <div role="status" className="absolute inset-0 grid place-content-center gap-3 font-mono text-[0.9375rem] text-ink">
+          <div role="status" className="absolute inset-0 grid place-content-center gap-3 text-ink">
             {words.loading} {game.title}
             <span className="progress" aria-hidden />
           </div>

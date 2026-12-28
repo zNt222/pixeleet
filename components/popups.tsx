@@ -32,7 +32,7 @@ const popups: Record<string, Popup> = {
         <p className="marquee bg-black py-1 font-mono text-hot">
           <span>{words.marquee}</span>
         </p>
-        <p className="mt-4 font-mono text-[1.5rem] leading-tight">{words.visitor}</p>
+        <p className="display mt-4 [--size:2.5rem]">{words.visitor}</p>
         <p className="mt-2 leading-snug">{words.prize}</p>
         <button type="button" onClick={close} className="button mt-4">
           {words.claim}
@@ -46,7 +46,7 @@ const popups: Record<string, Popup> = {
     body: (close, words) => (
       <div className="bg-chrome p-4 text-black">
         <p className="leading-snug">
-          <strong className="font-mono">NOSTALGIA.1991</strong> {words.virus}
+          <strong>NOSTALGIA.1991</strong> {words.virus}
         </p>
         <div className="mt-4 flex gap-2">
           <button type="button" onClick={close} className="button flex-1 px-2">
@@ -66,8 +66,8 @@ const popups: Record<string, Popup> = {
     icon: "folder",
     body: (close, words) => (
       <div className="bg-pane p-4 text-center">
-        <p className="font-mono text-[0.9375rem] text-ink">{words.links}</p>
-        <ul className="mt-3 grid grid-cols-2 justify-items-center gap-2 font-mono text-[0.8125rem] leading-none">
+        <p className="font-bold text-ink">{words.links}</p>
+        <ul className="mt-3 grid grid-cols-2 justify-items-center gap-2 text-[0.9375rem] leading-none font-bold">
           {socials.map((social) => (
             <li key={social.key}>
               <a href={social.href} target="_blank" rel="noreferrer" className="raised grid h-11 w-28 place-items-center bg-hot text-black hover:bg-white">
@@ -182,7 +182,7 @@ export function Popups() {
       aria-label={popup.title}
       data-window
       style={open.style}
-      className="window raised fixed z-30 w-[17.5rem] bg-chrome p-[3px] text-[0.9375rem]"
+      className="window raised fixed z-30 w-[17.5rem] bg-chrome p-[3px] text-[1.0625rem]"
     >
       <TitleBar icon={popup.icon} label={popup.title}>
         <button type="button" aria-label={ui.close} onClick={() => setOpen(null)} className={controlClass}>

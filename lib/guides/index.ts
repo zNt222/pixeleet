@@ -35,8 +35,8 @@ export type Guide = {
   emulator: string;
   /** The name of the "file" in the reader. */
   file: string;
-  /** The book: cover colour, height in the shelf (percent), width compared to the others, and a title broken in lines if it is long. */
-  book: { color: string; height: number; width: number; spine?: string };
+  /** The cover: its colour, the colour of its letters, and one for the drawing (components/manual.tsx). */
+  book: { background: string; color: string; accent: string };
   bios: "none" | "optional" | "required" | "firmware";
   /** 1: any computer, 2: a recent one, 3: a powerful one. */
   power: 1 | 2 | 3;
@@ -60,7 +60,7 @@ export const guides: Guide[] = [
     system: "NES, SNES, Mega Drive",
     emulator: "RetroArch",
     file: "RETROARCH.PDF",
-    book: { color: "#7a1f2b", height: 100, width: 1.25, spine: "NES, SNES,\nMega Drive" },
+    book: { background: "#e8313a", color: "#fff", accent: "#c0c0c0" },
     bios: "none",
     power: 1,
     site: "https://www.retroarch.com/",
@@ -71,7 +71,7 @@ export const guides: Guide[] = [
     system: "Game Boy, GBA",
     emulator: "mGBA",
     file: "GBA.PDF",
-    book: { color: "#4b3a8c", height: 82, width: 0.9 },
+    book: { background: "#5a3fd0", color: "#fff", accent: "#7cff6b" },
     bios: "none",
     power: 1,
     site: "https://mgba.io/",
@@ -82,7 +82,7 @@ export const guides: Guide[] = [
     system: "Nintendo 64",
     emulator: "ares",
     file: "N64.PDF",
-    book: { color: "#1f6b3a", height: 94, width: 1 },
+    book: { background: "#0f7a43", color: "#fff", accent: "#ffe01b" },
     bios: "none",
     power: 2,
     site: "https://ares-emu.net/",
@@ -93,7 +93,7 @@ export const guides: Guide[] = [
     system: "PlayStation",
     emulator: "DuckStation",
     file: "PS1.PDF",
-    book: { color: "#4a4f57", height: 88, width: 1.1 },
+    book: { background: "#c4c8d2", color: "#000", accent: "#ff6ac1" },
     bios: "required",
     power: 1,
     site: "https://github.com/stenzek/duckstation",
@@ -109,7 +109,7 @@ export const guides: Guide[] = [
     system: "Dreamcast",
     emulator: "Flycast",
     file: "DREAMCAST.PDF",
-    book: { color: "#b04a12", height: 78, width: 0.85 },
+    book: { background: "#ff7a1a", color: "#000", accent: "#ff7a1a" },
     bios: "optional",
     power: 2,
     site: "https://github.com/flyinghead/flycast",
@@ -125,7 +125,7 @@ export const guides: Guide[] = [
     system: "PlayStation 2",
     emulator: "PCSX2",
     file: "PS2.PDF",
-    book: { color: "#16305f", height: 100, width: 1.2 },
+    book: { background: "#1b2fbf", color: "#fff", accent: "#5f9bff" },
     bios: "required",
     power: 2,
     site: "https://pcsx2.net/",
@@ -136,7 +136,7 @@ export const guides: Guide[] = [
     system: "GameCube, Wii",
     emulator: "Dolphin",
     file: "GAMECUBE.PDF",
-    book: { color: "#0a6277", height: 90, width: 1.05 },
+    book: { background: "#8f7bff", color: "#000", accent: "#5a3fd0" },
     bios: "none",
     power: 2,
     site: "https://dolphin-emu.org/",
@@ -152,7 +152,7 @@ export const guides: Guide[] = [
     system: "Nintendo DS",
     emulator: "melonDS",
     file: "NDS.PDF",
-    book: { color: "#8a2f63", height: 80, width: 0.85 },
+    book: { background: "#ff6ac1", color: "#000", accent: "#46d3e8" },
     bios: "optional",
     power: 1,
     site: "https://melonds.kuribo64.net/",
@@ -168,7 +168,7 @@ export const guides: Guide[] = [
     system: "PSP",
     emulator: "PPSSPP",
     file: "PSP.PDF",
-    book: { color: "#1c5fa8", height: 86, width: 0.9 },
+    book: { background: "#46b7f0", color: "#000", accent: "#ff5b49" },
     bios: "none",
     power: 1,
     site: "https://www.ppsspp.org/",
@@ -179,7 +179,7 @@ export const guides: Guide[] = [
     system: "PlayStation 3",
     emulator: "RPCS3",
     file: "PS3.PDF",
-    book: { color: "#23232b", height: 98, width: 1.35 },
+    book: { background: "#15151c", color: "#fff", accent: "#e8313a" },
     bios: "firmware",
     power: 3,
     site: "https://rpcs3.net/",
@@ -196,7 +196,7 @@ export const guides: Guide[] = [
     system: "MS-DOS",
     emulator: "DOSBox Staging",
     file: "MSDOS.PDF",
-    book: { color: "#00665e", height: 92, width: 1.1 },
+    book: { background: "#008080", color: "#fff", accent: "#ffe01b" },
     bios: "none",
     power: 1,
     site: "https://www.dosbox-staging.org/",
@@ -207,7 +207,7 @@ export const guides: Guide[] = [
     system: "Point & click",
     emulator: "ScummVM",
     file: "SCUMM.PDF",
-    book: { color: "#5e5a14", height: 84, width: 1 },
+    book: { background: "#ffe01b", color: "#000", accent: "#7cff6b" },
     bios: "none",
     power: 1,
     site: "https://www.scummvm.org/",

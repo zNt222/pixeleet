@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
-import { GeistSans } from "geist/font/sans";
 import type { ReactNode } from "react";
 import { DesktopIcons } from "@/components/desktop-icons";
 import { LanguageWindow } from "@/components/language-window";
@@ -8,6 +7,8 @@ import { Popups } from "@/components/popups";
 import { Sky } from "@/components/sky";
 import { Taskbar } from "@/components/taskbar";
 import { site, siteUrl } from "@/lib/site";
+import "@fontsource-variable/sofia-sans";
+import "@fontsource-variable/sofia-sans-extra-condensed";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -28,7 +29,7 @@ export const viewport: Viewport = { themeColor: "#c0c0c0", colorScheme: "dark" }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" className={GeistMono.variable}>
       <body>
         <Sky />
         <DesktopIcons />

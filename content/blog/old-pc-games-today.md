@@ -3,6 +3,9 @@ title: Getting an old PC game to run today
 excerpt: The disk is from 1994 and your laptop has no idea what to do with it. Where to begin, without needing to be a technician.
 date: 2026-11-15
 topic: How-to
+poster: "C:\\>_"
+posterBackground: "#008a8a"
+posterColor: "#ffffff"
 ---
 
 Your old PC games are closer than you think. Most of what ran under DOS can run on a modern computer, and you do not need to know much to get there. You need the right helper for the game.

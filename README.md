@@ -28,7 +28,11 @@ npm run build    # writes the finished site to /out
 | Pop-ups | `components/popups.tsx`, timing at the top |
 | Terminal commands | `components/desktop.tsx` |
 | Icons | `components/color-icon.tsx` on the desktop, `components/icon.tsx` elsewhere |
-| Colours | top of `app/globals.css` |
+| Colours and typefaces | top of `app/globals.css` |
+| The layout every page shares | `components/window.tsx` |
+| Covers of the manuals | colours in `lib/guides/index.ts`, drawings in `components/manual.tsx` |
+
+Every page uses the same window: a yellow panel with the headline and the index of the section on the left, the content on the right. Headlines are Sofia Sans Extra Condensed (class `display`, size with `[--size:3rem]`), text is Sofia Sans, and only commands use a monospaced face.
 
 The email address in `lib/site.ts` is still a placeholder. Social links stay hidden until you give them an address.
 
@@ -45,6 +49,9 @@ topic: Culture
 featured: true            # optional, only in the English file
 cover: /games/file.jpg    # optional, only in the English file
 coverAlt: What the image shows
+poster: "1337"            # without a cover: a few characters drawn huge (arrows work too)
+posterBackground: "#0a0b14"
+posterColor: "#7cff6b"
 ---
 
 Text in Markdown.
@@ -56,7 +63,7 @@ To put a new video in the television, copy a line in `lib/videos.ts`. The `id` i
 
 ### Guides
 
-Commands, links, book colours and requirements are in `lib/guides/index.ts`; the texts are in `lib/guides/en.ts` and in one file per language. There are no PDF files to keep: the reader makes one from the page when someone presses Save as PDF.
+Commands, links, cover colours and requirements are in `lib/guides/index.ts`; the texts are in `lib/guides/en.ts` and in one file per language. There are no PDF files to keep: the reader makes one from the page when someone presses Save as PDF.
 
 Emulators move often. The commands and links were checked in December 2026.
 

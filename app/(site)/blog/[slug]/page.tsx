@@ -19,5 +19,5 @@ export default async function Page({ params }: Props) {
   const posts = getPosts();
   const index = posts.findIndex((item) => item.slug === slug);
   if (index < 0) notFound();
-  return <Article post={posts[index]} next={getSummaries()[(index + 1) % posts.length]} />;
+  return <Article posts={getSummaries()} post={posts[index]} next={getSummaries()[(index + 1) % posts.length]} />;
 }

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Follow } from "@/components/follow";
 import { Icon } from "@/components/icon";
+import { Window } from "@/components/window";
 import { useWords } from "@/lib/i18n";
 import { asset, site } from "@/lib/site";
 import { playSky, sky, skyWanted } from "@/lib/sky";
@@ -84,17 +85,46 @@ export function Television() {
   const number = channel === null ? "--" : String(channel + 1).padStart(2, "0");
 
   return (
-    <>
-      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-        <div>
-          <h1 className="text-[clamp(1.875rem,5vw,3rem)] leading-tight font-normal tracking-[-0.055em]">{tv.title}</h1>
-          <p className="mt-2 max-w-[34rem] text-[1.0625rem] text-pretty">{tv.intro}</p>
-        </div>
-        <Follow />
-      </div>
-
-      {/* The set */}
-      <div className="mt-7 grid items-end gap-x-6 gap-y-7 md:grid-cols-[minmax(0,1fr)_17.5rem]">
+    <Window
+      icon="tv"
+      label="C:\Society\TV"
+      status={`${tv.count}: ${videos.length}`}
+      picture="tv"
+      title={tv.title}
+      intro={tv.intro}
+      dark
+      index={
+        <section aria-labelledby="shelf" className="px-4 pb-6 md:px-5">
+          <h2 id="shelf" className="sr-only">
+            {tv.shelf}
+          </h2>
+        <ul className="overflow-x-clip">
+          {videos.map((item, index) => {
+            const look = cases[item.system];
+            return (
+              <li key={item.id} style={{ paddingLeft: nudge[index % nudge.length], paddingRight: 10 - nudge[index % nudge.length] }}>
+                <button
+                  type="button"
+                  aria-pressed={index === channel}
+                  onClick={() => {
+                    tune(index, true);
+                    set.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+                  }}
+                  className={`flex w-full items-stretch border border-black text-left text-[1rem] leading-none font-semibold transition-transform duration-150 hover:-translate-x-1.5 focus-visible:-outline-offset-3 aria-pressed:-translate-x-2.5 aria-pressed:outline aria-pressed:outline-2 aria-pressed:-outline-offset-2 aria-pressed:outline-hot max-md:min-h-11 md:min-h-[2.1875rem] ${look.box}`}
+                >
+                  <span className={`grid w-10 shrink-0 place-items-center text-[0.875rem] font-bold ${look.band}`}>{item.system}</span>
+                  <span className="min-w-0 flex-1 self-center truncate px-2.5 py-1">{item.title}</span>
+                  <span className="self-center pr-2 text-[0.875rem] font-normal">{item.length}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+          <div className="h-2.5 border border-black bg-[#8a5a30]" aria-hidden />
+        </section>
+      }
+    >
+      <div className="mx-auto flex w-full flex-1 flex-col justify-center px-2 py-4 sm:p-7 lg:max-w-[max(36rem,calc((100svh-23rem)*1.78))]">
       <div ref={set} className="raised scroll-mt-3 bg-chrome p-2 text-black sm:p-3.5">
         <div className="pressed bg-[#1b1c22] p-2 sm:p-3">
           <div data-playing={playing || undefined} className="tube relative aspect-video overflow-hidden bg-black">
@@ -155,43 +185,13 @@ export function Television() {
           </div>
         </div>
       </div>
-
-      {/* The pile of games */}
-      <section aria-labelledby="shelf" className="min-w-0">
-        <h2 id="shelf" className="sr-only">
-          {tv.shelf}
-        </h2>
-        <ul className="overflow-x-clip">
-          {videos.map((item, index) => {
-            const look = cases[item.system];
-            return (
-              <li key={item.id} style={{ paddingLeft: nudge[index % nudge.length], paddingRight: 10 - nudge[index % nudge.length] }}>
-                <button
-                  type="button"
-                  aria-pressed={index === channel}
-                  onClick={() => {
-                    tune(index, true);
-                    set.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-                  }}
-                  className={`flex w-full items-stretch border border-black text-left font-mono text-[0.875rem] leading-none transition-transform duration-150 hover:-translate-x-1.5 focus-visible:-outline-offset-3 aria-pressed:-translate-x-2.5 aria-pressed:outline aria-pressed:outline-2 aria-pressed:-outline-offset-2 aria-pressed:outline-hot max-md:min-h-11 md:min-h-[2.125rem] ${look.box}`}
-                >
-                  <span className={`grid w-10 shrink-0 place-items-center text-[0.8125rem] ${look.band}`}>{item.system}</span>
-                  <span className="min-w-0 flex-1 self-center truncate px-2.5 py-1">{item.title}</span>
-                  <span className="self-center pr-2 text-[0.75rem] opacity-75">{item.length}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-        <div className="raised h-2.5 bg-chrome" aria-hidden />
-      </section>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 text-ink">
+          <Follow />
+          <a href={video ? `https://www.youtube.com/watch?v=${video.id}` : site.youtube} target="_blank" rel="noreferrer" className="link">
+            {tv.watch}
+          </a>
+        </div>
       </div>
-
-      <p className="mt-6">
-        <a href={video ? `https://www.youtube.com/watch?v=${video.id}` : site.youtube} target="_blank" rel="noreferrer" className="link">
-          {tv.watch}
-        </a>
-      </p>
-    </>
+    </Window>
   );
 }

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { Fragment, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Icon } from "@/components/icon";
+import { Drawing } from "@/components/manual";
+import { ManualIndex } from "@/components/pages/library";
 import { Window } from "@/components/window";
 import { guides, guideWords, systems, type Guide, type Step, type System } from "@/lib/guides";
 import type { GuideWords } from "@/lib/guides/en";
@@ -29,7 +31,8 @@ const choose = (system: System) => {
   dispatchEvent(new Event(EVENT));
 };
 
-const tool = "raised flex min-h-9 items-center justify-center gap-2 bg-chrome px-3 whitespace-nowrap hover:bg-[#dcdcdc] focus-visible:-outline-offset-3 focus-visible:outline-black";
+const tool =
+  "raised flex min-h-11 items-center justify-center gap-2 bg-chrome px-3 font-bold whitespace-nowrap hover:bg-[#dcdcdc] focus-visible:-outline-offset-3 focus-visible:outline-black";
 
 const Address = ({ href }: { href: string }) => (
   <a href={href} target="_blank" rel="noreferrer">
@@ -39,9 +42,11 @@ const Address = ({ href }: { href: string }) => (
 
 /** Turns `code` and {link} into the real thing. */
 const rich = (text: string, link?: string): ReactNode =>
-  text.split(/(`[^`]+`|\{link\})/).map((part, index) => (
-    <Fragment key={index}>{part === "{link}" && link ? <Address href={link} /> : part.startsWith("`") ? <code>{part.slice(1, -1)}</code> : part}</Fragment>
-  ));
+  text
+    .split(/(`[^`]+`|\{link\})/)
+    .map((part, index) => (
+      <Fragment key={index}>{part === "{link}" && link ? <Address href={link} /> : part.startsWith("`") ? <code>{part.slice(1, -1)}</code> : part}</Fragment>
+    ));
 
 /** One manual on white paper, in a reader that can also save it as a PDF. */
 export function Reader({ slug }: { slug: string }) {
@@ -59,54 +64,69 @@ export function Reader({ slug }: { slug: string }) {
     [words.site, <Address key="site" href={guide.site} />],
   ] as const;
 
-  return (
-    <Window icon="book" label={guide.file} pane="bg-[#808080]" status={`${guide.system}, ${guide.emulator}`}>
-      <div className="sticky top-0 z-10 flex flex-wrap gap-1 border-b border-[#4a4a4a] bg-chrome p-1 font-mono text-[0.875rem] text-black print:hidden">
-        <Link href="/guides/" className={tool}>
-          <Icon name="book" className="size-[18px]" />
-          {words.all}
-        </Link>
-        <button type="button" onClick={() => print()} className={`${tool} max-md:ml-auto md:order-last`}>
-          <Icon name="print" className="size-[18px]" />
-          {words.pdf}
-        </button>
-        <div role="group" aria-label={words.os} className="grid grid-cols-4 gap-px max-md:w-full md:mr-auto md:ml-3">
-          {systems.map((item) => (
-            <button
-              key={item}
-              type="button"
-              aria-pressed={item === system}
-              onClick={() => choose(item)}
-              className={`${tool} max-md:min-h-11 max-md:px-1 aria-pressed:pressed aria-pressed:bg-signal`}
-            >
-              {systemNames[item]}
-            </button>
-          ))}
-        </div>
+  const bar = (
+    <div data-noprint className="sticky top-0 z-10 flex shrink-0 gap-1 border-y border-black bg-chrome p-1 leading-tight text-black lg:border-t-0">
+      <div role="group" aria-label={words.os} className="grid min-w-0 flex-1 grid-cols-4 gap-1 md:flex-none">
+        {systems.map((item) => (
+          <button
+            key={item}
+            type="button"
+            aria-pressed={item === system}
+            onClick={() => choose(item)}
+            className={`${tool} max-md:px-0 max-sm:text-[1rem] aria-pressed:pressed aria-pressed:bg-signal`}
+          >
+            {systemNames[item]}
+          </button>
+        ))}
       </div>
+      <button type="button" aria-label={words.pdf} title={words.pdf} onClick={() => print()} className={`${tool} md:ml-auto`}>
+        <Icon name="print" className="size-5" />
+        <span className="max-md:hidden">{words.pdf}</span>
+      </button>
+    </div>
+  );
 
-      <article className="paper mx-auto my-4 max-w-[47rem] border border-black bg-white text-black max-md:mx-2 md:my-8">
-        <header style={{ background: guide.book.color }} className="px-5 py-7 text-white sm:px-12 sm:py-10">
-          <h1 className="text-[clamp(1.875rem,6vw,3.25rem)] leading-[1.05] font-normal tracking-[-0.055em] text-white">{guide.system}</h1>
-          <p className="mt-3 max-w-[34rem] text-[1.125rem] leading-relaxed text-pretty">{text.about}</p>
-        </header>
-        <div className="px-5 pt-6 pb-10 sm:px-12 sm:pb-14">
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-b border-[#b5b5b5] pb-6 sm:grid-cols-[repeat(3,auto)_minmax(0,1.6fr)]">
+  return (
+    <Window
+      icon="book"
+      label={guide.file}
+      status={`${guide.system}, ${guide.emulator}`}
+      picture="book"
+      title={guide.system}
+      long
+      intro={
+        <>
+          <p>{text.about}</p>
+          <dl className="mt-4 grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-3 leading-tight gap-y-1 text-[1.0625rem]">
             {facts.map(([label, value]) => (
-              <div key={label} className="min-w-0">
-                <dt className="text-[0.875rem] text-[#5a5a5a]">{label}</dt>
-                <dd className="leading-snug break-words">{value}</dd>
+              <div key={label} className="contents">
+                <dt>{label}</dt>
+                <dd className="font-bold [overflow-wrap:anywhere] [&_a]:link">{value}</dd>
               </div>
             ))}
           </dl>
+        </>
+      }
+      index={<ManualIndex label={words.index} current={slug} />}
+      bar={bar}
+    >
+      <div data-noprint style={{ background: guide.book.background }} className="grid shrink-0 place-items-center border-b border-black py-5">
+        <Drawing guide={guide} className="h-40 md:h-52" />
+      </div>
 
+      <article className="px-4 pt-7 pb-12 md:px-12 md:pt-9 md:pb-14">
+        <div className="prose">
           {/* Paper has no tabs: the PDF gets all four systems. */}
           {systems.map((item) => (
             <section key={item} className={item === system ? "" : "hidden print:block"}>
-              <h2>
+              <h2 className={item === system ? "mt-0!" : ""}>
                 {words.install}, {systemNames[item]}
               </h2>
-              <Steps items={guide.install[item].map((step, index) => <Installation key={index} step={step} guide={guide} words={words} />)} />
+              <Steps
+                items={guide.install[item].map((step, index) => (
+                  <Installation key={index} step={step} guide={guide} words={words} />
+                ))}
+              />
             </section>
           ))}
 
@@ -116,19 +136,28 @@ export function Reader({ slug }: { slug: string }) {
           <h2>{words.tip}</h2>
           <p className="text-pretty">{rich(text.tip, guide.link)}</p>
 
-          <aside className="mt-9 border-l-[5px] pl-4 text-[1rem] leading-relaxed text-pretty" style={{ borderColor: guide.book.color }}>
-            <strong className="font-mono font-medium">{words.rule}</strong>
-            <br />
+          <aside className="mt-10 border border-black bg-acid p-4 text-[1.0625rem] leading-snug text-pretty md:p-5">
+            <strong className="display mb-1.5 block [--size:1.75rem]">{words.rule}</strong>
             {words.ruleText}
           </aside>
         </div>
       </article>
 
-      <p className="mx-auto mb-8 flex max-w-[47rem] justify-end px-2 md:px-0 print:hidden">
-        <Link href={`/guides/${next.slug}/`} className="button">
-          {words.next}: {next.system}
-        </Link>
-      </p>
+      <Link
+        data-noprint
+        href={`/guides/${next.slug}/`}
+        className="group mt-auto grid shrink-0 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] border-t border-black focus-visible:-outline-offset-4 focus-visible:outline-black"
+      >
+        <span style={{ background: next.book.background }} className="grid place-items-center border-r border-black py-4">
+          <Drawing guide={next} className="h-24 max-w-full md:h-28" />
+        </span>
+        <span className="self-center px-4 py-6 md:px-8">
+          <span className="block font-bold">{words.next}</span>
+          <span className="display mt-1 block [--shrink:1] [--size:2.375rem]">
+            <span className="group-hover:bg-signal">{next.system}</span>
+          </span>
+        </span>
+      </Link>
     </Window>
   );
 }
@@ -149,8 +178,7 @@ function Installation({ step, guide, words }: { step: Step; guide: Guide; words:
   const sentence = words.how[how].replace("{name}", step.name ?? guide.emulator).replace("{value}", value);
   return (
     <>
-      <span className="text-pretty">{sentence}</span>{" "}
-      {value.startsWith("https:") && <Address href={value} />}
+      <span className="text-pretty">{sentence}</span> {value.startsWith("https:") && <Address href={value} />}
       {/^(winget|brew|flatpak) /.test(value) && <Command line={value} words={words} />}
     </>
   );
@@ -164,12 +192,17 @@ function Command({ line, words }: { line: string; words: GuideWords }) {
     return () => clearTimeout(timer);
   }, [copied]);
   return (
-    <span className="mt-3 flex items-stretch bg-pane font-mono text-[0.9375rem] print:border print:border-black print:bg-white">
+    <span className="mt-3 flex items-stretch bg-pane font-mono text-[1rem] print:border print:border-black print:bg-white">
       <span className="min-w-0 flex-1 px-4 py-3 leading-relaxed [overflow-wrap:anywhere] text-signal select-all print:text-black">{line}</span>
       <button
         type="button"
-        onClick={() => navigator.clipboard?.writeText(line).then(() => setCopied(true), () => {})}
-        className="raised m-1 min-w-24 bg-chrome px-3 text-black hover:bg-[#dcdcdc] focus-visible:-outline-offset-3 focus-visible:outline-black print:hidden"
+        onClick={() =>
+          navigator.clipboard?.writeText(line).then(
+            () => setCopied(true),
+            () => {},
+          )
+        }
+        className="raised m-1 min-w-24 bg-chrome px-3 font-sans font-bold text-black hover:bg-[#dcdcdc] focus-visible:-outline-offset-3 focus-visible:outline-black print:hidden"
       >
         <span aria-live="polite">{copied ? words.copied : words.copy}</span>
       </button>

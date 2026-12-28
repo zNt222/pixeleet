@@ -10,7 +10,7 @@ import { useWords } from "@/lib/i18n";
 import { nav } from "@/lib/site";
 
 const tile =
-  "group flex w-full flex-col items-center gap-1 text-center font-mono text-[0.8125rem] leading-snug text-white outline-none";
+  "group flex w-full flex-col items-center gap-1 text-center text-[0.9375rem] leading-snug text-white outline-none";
 
 /** The name turns green when its icon is pointed at, pressed, focused or open. */
 function Tile({ icon, children }: { icon: ColorIconName; children: ReactNode }) {

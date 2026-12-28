@@ -18,6 +18,8 @@ export type Post = {
   featured: boolean;
   cover?: string;
   coverAlt: string;
+  /** Without a cover, a few huge characters stand in for it. Arrows are drawn. */
+  poster?: { text: string; background: string; color: string };
   text: { en: PostText } & Partial<Record<Lang, PostText>>;
 };
 export type PostSummary = Omit<Post, "text"> & { text: { en: Omit<PostText, "html"> } & Partial<Record<Lang, Omit<PostText, "html">>> };
@@ -52,6 +54,7 @@ export function getPosts(): Post[] {
         featured: Boolean(data.featured),
         cover: data.cover,
         coverAlt: data.coverAlt ?? "",
+        poster: data.poster && { text: String(data.poster), background: data.posterBackground, color: data.posterColor },
         text: { ...Object.fromEntries(translations), en: text },
       };
     })

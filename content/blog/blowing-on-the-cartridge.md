@@ -3,6 +3,9 @@ title: Blowing on the cartridge never fixed it
 excerpt: Everyone did it, everyone swore by it. What was really happening, and how to clean a cartridge properly.
 date: 2026-12-12
 topic: Hardware
+poster: "Pffff!"
+posterBackground: "#ff6ac1"
+posterColor: "#000000"
 ---
 
 The screen flickers. You pull the cartridge out, blow across the bottom, push it back in, and the game starts. Everyone who owned a console with cartridges knew this ritual, and nobody had to be taught it.

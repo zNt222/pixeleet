@@ -9,30 +9,39 @@ import { socials } from "@/lib/site";
 export function Contact() {
   const { contact } = useWords();
   return (
-    <Window icon="letter" label={contact.window}>
-      <h1 className="text-[clamp(1.875rem,5vw,3rem)] leading-tight font-normal tracking-[-0.055em]">{contact.title}</h1>
-      <p className="mt-3 max-w-[36rem] text-[1.125rem] leading-relaxed text-pretty">{contact.intro}</p>
-      <div className="mt-9 grid gap-12 md:grid-cols-[minmax(0,1fr)_17rem] md:gap-12">
-        <ContactForm />
+    <Window
+      icon="letter"
+      label={contact.window}
+      picture="letter"
+      title={contact.title}
+      intro={contact.intro}
+      index={
         <section aria-labelledby="elsewhere">
-          <h2 id="elsewhere" className="text-[1rem] font-medium">
+          <h2 id="elsewhere" className="px-4 pb-2 font-bold md:px-5">
             {contact.find}
           </h2>
-          <ul className="mt-3 border-t border-line">
+          <ul className="border-b border-black">
             {socials.map((social) => (
-              <li key={social.key} className="border-b border-line">
-                <a href={social.href} target="_blank" rel="noreferrer" className="group flex items-center gap-3 px-2 py-3 hover:bg-title hover:text-white focus-visible:-outline-offset-2">
-                  <Icon name={social.icon} className="size-6 text-lit group-hover:text-white" />
+              <li key={social.key} className="border-t border-black">
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-3 px-4 py-2.5 leading-tight hover:bg-black hover:text-white focus-visible:-outline-offset-2 focus-visible:outline-black md:px-5"
+                >
+                  <Icon name={social.icon} className="size-7" />
                   <span>
-                    <span className="block font-mono leading-snug text-ink group-hover:text-white">{social.label}</span>
-                    <span className="block text-[0.9375rem] leading-snug">{contact.notes[social.key]}</span>
+                    <span className="block font-bold">{social.label}</span>
+                    <span className="block text-[1rem]">{contact.notes[social.key]}</span>
                   </span>
                 </a>
               </li>
             ))}
           </ul>
         </section>
-      </div>
+      }
+    >
+      <ContactForm />
     </Window>
   );
 }
