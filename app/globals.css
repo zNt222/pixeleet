@@ -3,245 +3,165 @@
 /* ---------- Tokens. Change these to re-skin the site. ---------- */
 
 @theme {
-  --color-night: #0a0a0c; /* page background */
-  --color-panel: #101114; /* raised surfaces */
-  --color-line: #24262b; /* hairlines */
-  --color-ink: #eceeea; /* main text */
-  --color-soft: #a7aca9; /* secondary text */
-  --color-faint: #7f8582; /* dates, captions */
-  --color-signal: #00ff9f; /* the accent, used sparingly */
-  --color-moss: #0c5a41; /* the accent in shadow */
+  --color-desk: #0c1719; /* the desktop behind the windows */
+  --color-pane: #090f10; /* inside a window */
+  --color-line: #2b4245; /* thin lines */
+  --color-lit: #5d8184; /* the lit edge of a button or window */
+  --color-ink: #e9efed; /* main text */
+  --color-soft: #a9b8b6; /* secondary text */
+  --color-faint: #809593; /* dates, captions */
+  --color-title: #1b2c86; /* title bars and selections */
+  --color-signal: #00ff9f; /* prompt, cursor, focus. Used sparingly */
 
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-pixel: var(--font-geist-pixel-square), var(--font-geist-mono), monospace;
 
   --radius-*: initial; /* square corners everywhere */
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-
-/* ---------- Base ---------- */
 
 @layer base {
   :root {
     color-scheme: dark;
+    --bar: 3rem; /* taskbar height */
   }
-
   html {
-    background: var(--color-night);
-    scrollbar-color: var(--color-line) var(--color-night);
+    background: var(--color-desk);
+    scrollbar-color: var(--color-line) var(--color-desk);
     -webkit-text-size-adjust: 100%;
   }
-
-  /* Pages that scroll keep room for the bar, so opening a dialog never shifts them. */
-  html:has(#content) {
-    scrollbar-gutter: stable;
-  }
-
   html:has(dialog[open]) {
     overflow: hidden;
   }
-
   body {
-    @apply bg-night font-sans text-[1.0625rem] leading-[1.7] text-soft antialiased;
+    @apply bg-desk font-sans text-[1.0625rem] leading-[1.7] text-soft antialiased;
   }
-
   h1,
   h2,
   h3 {
-    @apply text-balance text-ink;
+    @apply font-mono text-balance text-ink;
   }
-
   ::selection {
-    @apply bg-signal text-night;
+    @apply bg-title text-white;
   }
-
   :focus-visible {
-    outline: 2px solid var(--color-signal);
-    outline-offset: 4px;
+    outline: 1px dotted var(--color-signal);
+    outline-offset: 3px;
   }
 
-  /* A pixel arrow instead of the system one. Same size, same speed. */
+  /* The old arrow, same size and speed as the system one. */
   @media (pointer: fine) {
     html {
       cursor: url("./cursor.svg") 2 2, auto;
     }
     a,
-    button,
-    summary {
+    button {
       cursor: url("./cursor-action.svg") 2 2, pointer;
     }
   }
 }
 
-/* ---------- Atmosphere: grain and scanlines, barely there ---------- */
-
-.atmosphere {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
+/* A raised surface: one lit edge, one dark edge, one pixel each. */
+@utility raised {
+  border: 1px solid;
+  border-color: var(--color-lit) var(--color-line) var(--color-line) var(--color-lit);
 }
-.atmosphere::before,
-.atmosphere::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.atmosphere::before {
-  background: url("./grain.png");
-  opacity: 0.035;
-}
-.atmosphere::after {
-  background: repeating-linear-gradient(#000 0 1px, transparent 1px 3px);
-  opacity: 0.08;
+@utility pressed {
+  border: 1px solid;
+  border-color: var(--color-line) var(--color-lit) var(--color-lit) var(--color-line);
 }
 
-/* ---------- Pieces ---------- */
-
-@utility shell {
-  @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-12;
-}
-
-@utility pixelated {
-  image-rendering: pixelated;
-}
-
-/* Page titles, set in the pixel cut of the family. */
-@utility display {
-  @apply font-pixel text-[clamp(2.5rem,7vw,4.75rem)] leading-[1] font-normal tracking-[-0.03em];
-}
-
-/* Buttons fill by dithering: a few pixels, a checkerboard, solid. */
 .button {
-  @apply inline-flex min-h-12 items-center justify-center border border-soft/50 px-6 font-mono text-[0.9375rem] text-ink transition-colors duration-150;
-}
-.button-solid {
-  @apply border-signal bg-signal text-night;
-}
-@media (hover: hover) {
-  .button:hover {
-    @apply border-ink bg-ink text-night;
-    animation: dither-fill 220ms steps(1);
-  }
-}
-.button:active {
-  @apply border-signal bg-signal text-night;
-}
-@keyframes dither-fill {
-  0% {
-    background: conic-gradient(var(--color-ink) 25%, transparent 0) 0 0 / 6px 6px;
-    color: var(--color-ink);
-  }
-  50% {
-    background: repeating-conic-gradient(var(--color-ink) 0 25%, var(--color-soft) 0 50%) 0 0 / 6px 6px;
-    color: var(--color-night);
-  }
+  @apply raised inline-flex min-h-11 items-center justify-center bg-desk px-5 font-mono text-[0.9375rem] text-ink hover:bg-title hover:text-white active:pressed;
 }
 
-.link {
-  @apply text-ink underline decoration-soft/40 decoration-1 underline-offset-[5px] transition-colors duration-150 hover:text-signal hover:decoration-signal;
+@utility link {
+  @apply text-ink underline decoration-lit decoration-1 underline-offset-[5px] hover:bg-title hover:text-white hover:decoration-white;
 }
 
 .field {
-  @apply w-full border border-line bg-panel px-4 py-3 text-base text-ink transition-colors duration-150 placeholder:text-faint hover:border-faint focus:border-signal focus:outline-none aria-invalid:border-[#ff9d8a];
+  @apply pressed w-full bg-desk px-3 py-2.5 text-base text-ink focus:border-signal focus:outline-none aria-invalid:border-[#ffa08c];
 }
 
-/* Dialogs open like a shutter, from the middle line outward. */
-dialog {
-  @apply text-soft;
+/* Windows open quickly, from just below full size. */
+.window {
+  animation: open 130ms ease-out;
 }
-dialog::backdrop {
-  background: rgb(5 5 6 / 0.88);
-}
-dialog[open] {
-  animation: shutter 260ms var(--ease-out);
-}
-dialog[open]::backdrop {
-  animation: appear 200ms ease-out;
-}
-@keyframes shutter {
+@keyframes open {
   from {
-    clip-path: inset(49.5% 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
-@keyframes appear {
-  from {
+    transform: scale(0.985);
     opacity: 0;
   }
 }
+dialog::backdrop {
+  background: rgb(4 9 10 / 0.82);
+}
 
-/* Loading: eight bits, filling in turn. */
-.bits {
-  @apply flex gap-1.5;
+/* The Start menu sits on top of the taskbar. */
+.start-menu {
+  inset: auto auto calc(var(--bar) - 1px) 0;
+  margin: 0;
 }
-.bits i {
-  @apply block size-2.5 bg-moss;
-  animation: bit 1.6s steps(1) infinite;
-  animation-delay: calc(var(--i) * 0.1s);
+
+/* Loading: blocks filling a groove. */
+.progress {
+  @apply pressed h-5 w-52 p-[3px];
 }
-@keyframes bit {
-  0%,
-  60% {
-    background: var(--color-moss);
+.progress::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--color-title) 0 9px, transparent 9px 11px);
+  animation: fill 1.6s steps(18) infinite;
+}
+@keyframes fill {
+  from {
+    width: 0;
   }
-  10% {
-    background: var(--color-signal);
+  to {
+    width: 100%;
   }
 }
 
 /* ---------- Article text (rendered from Markdown) ---------- */
 
 .article {
-  @apply text-[1.125rem] leading-[1.75] text-[#c3c7c4];
+  @apply text-[1.125rem] leading-[1.75] text-[#c5d0ce];
 }
 .article > * + * {
-  margin-top: 1.4em;
+  margin-top: 1.35em;
 }
 .article > p:first-child {
-  @apply text-[1.3125rem] leading-[1.6] text-ink;
+  @apply text-[1.25rem] leading-[1.6] text-ink;
 }
 .article h2 {
-  @apply mt-14 font-mono text-[1.375rem] leading-snug font-medium tracking-[-0.02em];
+  @apply mt-12 text-[1.25rem] leading-snug font-medium;
 }
 .article a {
-  @apply text-ink underline decoration-signal/60 decoration-1 underline-offset-4 hover:decoration-signal;
+  @apply link;
 }
 .article strong {
   @apply font-medium text-ink;
 }
 .article :is(ul, ol) {
-  @apply list-outside list-[square] space-y-2 pl-5 marker:text-signal;
+  @apply list-outside list-[square] space-y-2 pl-5 marker:text-lit;
 }
 .article ol {
   list-style-type: decimal;
 }
-.article blockquote {
-  @apply border-y border-line py-6 font-mono text-[1.125rem] leading-relaxed text-ink;
-}
 .article code {
-  @apply bg-panel px-1.5 py-0.5 font-mono text-[0.9em] text-ink;
+  @apply bg-desk px-1.5 py-0.5 font-mono text-[0.9em] text-ink;
 }
 .article pre {
-  @apply overflow-x-auto border border-line bg-panel p-5 text-[0.9375rem] leading-relaxed;
+  @apply pressed overflow-x-auto bg-desk p-4 text-[0.9375rem] leading-relaxed;
 }
 .article pre code {
   @apply bg-transparent p-0;
 }
-.article img {
-  @apply w-full border border-line;
-}
-
-/* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after,
-  ::backdrop {
+  *::after {
     animation: none !important;
     transition: none !important;
   }

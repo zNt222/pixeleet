@@ -1,5 +1,5 @@
-import { Threshold } from "@/components/threshold";
+import { Desktop } from "@/components/desktop";
 
 export default function LandingPage() {
-  return <Threshold />;
+  return <Desktop />;
 }

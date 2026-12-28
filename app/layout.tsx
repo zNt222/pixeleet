@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
-import { GeistPixelSquare } from "geist/font/pixel";
 import { GeistSans } from "geist/font/sans";
 import type { ReactNode } from "react";
-import { Dissolve } from "@/components/dissolve";
+import { Taskbar } from "@/components/taskbar";
 import { site, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -16,23 +15,19 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: site.name,
     description: site.description,
-    images: [{ url: `${siteUrl}/art/og.png`, width: 1200, height: 630 }],
+    images: [{ url: `${siteUrl}/og.png`, width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#0a0a0c", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#0c1719", colorScheme: "dark" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable} ${GeistPixelSquare.variable}`}
-    >
-      <body>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <body className="pb-(--bar)">
         {children}
-        <Dissolve />
-        <div className="atmosphere" aria-hidden />
+        <Taskbar />
       </body>
     </html>
   );

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Art } from "@/components/art";
-import { PageTitle } from "@/components/page-title";
-import { games } from "@/lib/games";
+import { Icon } from "@/components/icon";
+import { Window } from "@/components/window";
 import { formatDate, getPosts } from "@/lib/posts";
+import { asset } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Home",
-  description: "Notes from the society on making small games, pixel art and design.",
+  description: "Stories, tips and old tricks from people who have been playing since the early nineties.",
 };
 
 export default function HomePage() {
@@ -16,87 +16,59 @@ export default function HomePage() {
   const recent = posts.filter((post) => post !== featured);
 
   return (
-    <div className="shell">
-      <PageTitle title="Field notes">
-        What we learn while making small games: drawing with few pixels, cutting good ideas, and knowing when a thing is
-        finished.
-      </PageTitle>
+    <Window icon="folder" label="C:\Society\Home" status={`${posts.length} articles`}>
+      <h1 className="text-[clamp(1.875rem,5vw,3rem)] leading-tight font-normal tracking-[-0.055em]">What we know</h1>
+      <p className="mt-4 max-w-[36rem] text-[1.125rem] leading-relaxed text-pretty">
+        Stories, tips and old tricks, written down so they don&apos;t get lost.
+      </p>
 
-      <article className="group relative grid gap-8 lg:grid-cols-12 lg:items-end">
+      <article className="group relative mt-12 grid items-center gap-7 md:grid-cols-2 md:gap-10">
         {featured.cover && (
-          <Art
-            src={featured.cover}
-            alt={featured.coverAlt ?? ""}
-            eager
-            className="transition-colors duration-150 group-hover:border-faint lg:col-span-7"
-          />
+          <div className="pressed aspect-[16/10] overflow-hidden p-1 group-hover:border-signal">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset(featured.cover)} alt={featured.coverAlt} className="size-full object-cover object-[50%_47%]" />
+          </div>
         )}
-        <div className="lg:col-span-5 lg:pl-4">
-          <h2 className="font-mono text-[clamp(1.625rem,3vw,2.25rem)] leading-[1.2] font-medium tracking-[-0.04em]">
-            <Link href={`/blog/${featured.slug}/`} className="transition-colors group-hover:text-signal after:absolute after:inset-0">
+        <div>
+          <h2 className="text-[clamp(1.375rem,3vw,1.75rem)] leading-snug font-normal tracking-[-0.045em]">
+            <Link href={`/blog/${featured.slug}/`} className="group-hover:bg-title group-hover:text-white after:absolute after:inset-0">
               {featured.title}
             </Link>
           </h2>
-          <p className="mt-5 text-[1.125rem] leading-relaxed text-pretty">{featured.excerpt}</p>
-          <p className="mt-6 text-[0.9375rem] text-faint">
-            <time dateTime={featured.date}>{formatDate(featured.date)}</time>, {featured.minutes} min read
+          <p className="mt-3 text-pretty">{featured.excerpt}</p>
+          <p className="mt-4 text-[0.9375rem] text-faint">
+            <time dateTime={featured.date}>{formatDate(featured.date)}</time>
           </p>
         </div>
       </article>
 
-      <section aria-labelledby="recent" className="mt-24 lg:mt-32">
-        <h2 id="recent" className="font-mono text-[1.0625rem] font-medium">
-          Recent
+      <section aria-labelledby="recent" className="mt-14">
+        <h2 id="recent" className="text-[1rem] font-medium">
+          Recent articles
         </h2>
-        <ul className="mt-6 border-t border-line">
+        <ul className="mt-4 border-t border-line">
           {recent.map((post) => (
-            <li
-              key={post.slug}
-              className="group relative grid gap-x-8 gap-y-3 border-b border-line py-8 md:grid-cols-12 lg:py-10"
-            >
-              <div className="text-[0.9375rem] text-faint md:col-span-3 md:pt-1">
-                <time dateTime={post.date} className="md:block">
+            <li key={post.slug} className="border-b border-line">
+              <Link
+                href={`/blog/${post.slug}/`}
+                className="group grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-4 px-2 py-5 hover:bg-title sm:px-3 md:grid-cols-[1.75rem_minmax(0,1fr)_7.5rem]"
+              >
+                <Icon name="note" className="size-7 text-lit group-hover:text-white" />
+                <span>
+                  <span className="block font-mono text-[1.0625rem] leading-snug text-ink group-hover:text-white">{post.title}</span>
+                  <span className="mt-1 block text-pretty group-hover:text-white">{post.excerpt}</span>
+                </span>
+                <time
+                  dateTime={post.date}
+                  className="text-[0.9375rem] text-faint group-hover:text-white max-md:col-start-2 max-md:mt-2 md:text-right"
+                >
                   {formatDate(post.date)}
                 </time>
-                <span className="md:hidden">, </span>
-                <span>{post.minutes} min read</span>
-              </div>
-              <div className="md:col-span-7">
-                <h3 className="font-mono text-[1.375rem] leading-snug font-medium tracking-[-0.03em]">
-                  <Link href={`/blog/${post.slug}/`} className="transition-colors group-hover:text-signal after:absolute after:inset-0">
-                    {post.title}
-                  </Link>
-                </h3>
-                <p className="mt-2 max-w-[38rem] text-pretty">{post.excerpt}</p>
-              </div>
-              <p className="text-[0.9375rem] text-soft md:col-span-2 md:pt-1 md:text-right">{post.topic}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="play" className="mt-24 lg:mt-32">
-        <div className="flex items-baseline justify-between gap-6">
-          <h2 id="play" className="font-mono text-[1.0625rem] font-medium">
-            Something to play
-          </h2>
-          <Link href="/games/" className="link">
-            All games
-          </Link>
-        </div>
-        <ul className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-          {games.map((game) => (
-            <li key={game.slug}>
-              <Link href="/games/" className="group block">
-                <Art src={game.cover} alt="" className="transition-colors duration-150 group-hover:border-faint" />
-                <span className="mt-3 block font-mono text-[0.9375rem] text-ink transition-colors group-hover:text-signal">
-                  {game.title}
-                </span>
               </Link>
             </li>
           ))}
         </ul>
       </section>
-    </div>
+    </Window>
   );
 }

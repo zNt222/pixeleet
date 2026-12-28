@@ -1,21 +1,24 @@
 import type { ReactNode } from "react";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { site } from "@/lib/site";
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col">
-      <a
-        href="#content"
-        className="button button-solid fixed top-2 left-2 z-50 -translate-y-20 focus:translate-y-0"
-      >
-        Skip to content
-      </a>
-      <SiteHeader />
-      <main id="content" tabIndex={-1} className="flex-1 outline-none">
-        {children}
-      </main>
-      <SiteFooter />
-    </div>
+    <>
+      <main className="px-2 pt-2 sm:px-6 sm:pt-6 lg:pt-10">{children}</main>
+      <footer className="mx-auto flex max-w-[1080px] flex-wrap justify-between gap-x-8 gap-y-1 px-4 py-8 font-mono text-[0.875rem] text-faint sm:px-6">
+        <p>
+          © {new Date().getFullYear()} {site.name}
+        </p>
+        <ul className="flex gap-6">
+          {site.socials.map((social) => (
+            <li key={social.label}>
+              <a href={social.href} target="_blank" rel="noreferrer" className="hover:bg-title hover:text-white">
+                {social.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </footer>
+    </>
   );
 }

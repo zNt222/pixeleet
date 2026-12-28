@@ -77,7 +77,7 @@ export function ContactForm() {
   );
   const error = (field: Field) =>
     errors[field] && (
-      <p id={`${field}-error`} className="mt-2 text-[0.9375rem] text-[#ff9d8a]">
+      <p id={`${field}-error`} className="mt-2 text-[0.9375rem] text-[#ffa08c]">
         {errors[field]}
       </p>
     );
@@ -101,11 +101,11 @@ export function ContactForm() {
         <textarea rows={7} {...props("message")} />
         {error("message")}
       </div>
-      <button type="submit" disabled={status === "sending"} className="button button-solid">
+      <button type="submit" disabled={status === "sending"} className="button border-signal! text-signal hover:text-white">
         {status === "sending" ? "Sending message" : "Send message"}
       </button>
       <p role="status" className="min-h-7 text-ink">
-        {status === "sent" && "Message sent. We read everything, and reply when we surface."}
+        {status === "sent" && "Message sent. We will write back."}
         {status === "handed-off" &&
           `Your email app should now have the message ready to send. If nothing opened, write to ${site.email}.`}
         {status === "failed" && `The message did not go through. Try again, or write to ${site.email}.`}

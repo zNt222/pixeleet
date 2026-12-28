@@ -1,20 +1,20 @@
 # Pubblicare il sito con GitHub
 
-Alla fine il sito sarà online su `https://TUO-UTENTE.github.io/pixel-leet-society/` e si aggiornerà da solo a ogni modifica. Non serve il terminale.
+Alla fine il sito sarà online su `https://TUO-UTENTE.github.io/pixeleet/` e si aggiornerà da solo a ogni modifica. Non serve il terminale.
 
 ## 1. Prepara il necessario
 
 1. Crea un account su [github.com](https://github.com), se non lo hai.
 2. Installa [GitHub Desktop](https://desktop.github.com) e accedi con lo stesso account.
-3. Estrai lo zip del progetto in una cartella stabile, per esempio `Documenti/pixel-leet-society`.
+3. Estrai lo zip del progetto in una cartella stabile, per esempio `Documenti/pixeleet`.
 
 Non trascinare i file sul sito di GitHub: la cartella `.github` è nascosta, è facile dimenticarla, e senza quella il sito non si pubblica.
 
 ## 2. Carica il progetto
 
-1. In GitHub Desktop: **File > Add local repository** e scegli la cartella `pixel-leet-society`, quella che contiene `package.json`.
+1. In GitHub Desktop: **File > Add local repository** e scegli la cartella `pixeleet`, quella che contiene `package.json`.
 2. Ti dirà che non è ancora un repository: clicca **create a repository**.
-3. Lascia il nome `pixel-leet-society`. In **Git ignore** lascia **None**, perché il file c'è già. Clicca **Create repository**.
+3. Lascia il nome `pixeleet`. In **Git ignore** lascia **None**, perché il file c'è già. Clicca **Create repository**.
 4. Se in basso a sinistra vedi dei file in attesa, scrivi `Prima versione` e clicca **Commit to main**.
 5. Clicca **Publish repository** in alto e togli la spunta da **Keep this code private**.
 
@@ -45,16 +45,16 @@ Dopo la spunta verde in **Actions**, la modifica è online. Per ritocchi veloci 
 | --- | --- |
 | Nome, frase iniziale, email, link social | `lib/site.ts` |
 | Giochi | `lib/games.ts` |
-| Articoli | cartella `content/posts` |
-| Copertine | cartella `public/art` |
+| Articoli | cartella `content/blog` |
+| Immagini dei giochi | cartella `public/games` |
 | Colori | prime righe di `app/globals.css` |
 
-## 5. Inserisci un tuo gioco da itch.io
+## 5. Aggiungi un gioco da itch.io
 
-1. Su itch.io apri la dashboard del gioco: **More > Distribute > Embed game**.
-2. Dal codice che ti dà, copia solo l'indirizzo dentro `src="..."`.
-3. In `lib/games.ts` incollalo in `embed.src` del gioco che vuoi sostituire, poi aggiorna titolo, descrizione, copertina, comandi e `itchUrl`.
-4. Scegli `mode: "page"` se il gioco deve partire subito, o `mode: "launch"` se vuoi prima la copertina con il pulsante di avvio.
+1. Metti una o due immagini del gioco in `public/games`.
+2. Apri `lib/games.ts`, copia il blocco di [SCOR(i)E] sotto l'originale e cambia testi, immagini e `itchUrl`.
+
+Così il pulsante apre la pagina su itch.io. Per giocare dentro il sito, la pagina itch deve essere pubblica: le bozze e i giochi con password non si possono incorporare. Poi vai in **More > Distribute > Embed game**, copia l'indirizzo dentro `src="..."` e aggiungi `embed` come spiegato all'inizio del file.
 
 ## 6. Dominio personale (facoltativo)
 

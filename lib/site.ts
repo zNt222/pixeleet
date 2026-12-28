@@ -3,13 +3,11 @@
  * Edit here and the whole site follows.
  */
 export const site = {
-  name: "The Pixel Leet Society",
-  /** How the name breaks across lines on the landing page. */
-  nameLines: ["The Pixel", "Leet Society"],
+  name: "The Pixeleet Society",
   handle: "thepixeleetsociety",
-  tagline: "Small games, drawn by hand and finished with care. Someone left the light on for you.",
+  tagline: "Gamers since the early nineties. Still playing, and happy to share what we know.",
   description:
-    "A small collective of indie developers and retro-gaming enthusiasts making small, polished games with a light pixel-art touch.",
+    "A collective of gamers, active since the early 1990s. Enthusiasts who share what they know about games, old and new.",
 
   /** PLACEHOLDER: replace with an address you own. */
   email: "hello@example.com",
@@ -21,19 +19,19 @@ export const site = {
   formEndpoint: "",
 
   nav: [
-    { label: "Home", href: "/home/" },
-    { label: "Our Games", href: "/games/" },
-    { label: "About", href: "/about/" },
-    { label: "Contact", href: "/contact/" },
+    { label: "Home", href: "/home/", icon: "folder" },
+    { label: "Our Games", href: "/games/", icon: "joystick" },
+    { label: "About", href: "/about/", icon: "computer" },
+    { label: "Contact", href: "/contact/", icon: "letter" },
   ],
 
-  /** PLACEHOLDERS: point these at your real profiles. */
+  /** Add an address between the quotes and the link appears on the site. */
   socials: [
-    { label: "Discord", href: "https://discord.com", note: "Where we talk" },
-    { label: "itch.io", href: "https://itch.io", note: "Where the games live" },
-    { label: "X", href: "https://x.com", note: "Work in progress" },
-    { label: "YouTube", href: "https://youtube.com", note: "Longer looks" },
-  ],
+    { label: "itch.io", href: "https://thepixeleetsociety.itch.io", note: "Our games" },
+    { label: "Discord", href: "", note: "Come and talk" },
+    { label: "Instagram", href: "", note: "Pictures and clips" },
+    { label: "YouTube", href: "", note: "Videos" },
+  ].filter((social) => social.href),
 } as const;
 
 /** The public address, without a trailing slash. */

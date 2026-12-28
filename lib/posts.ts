@@ -4,7 +4,7 @@ import matter from "gray-matter";
 import { marked } from "marked";
 
 /**
- * Articles are Markdown files in /content/posts.
+ * Articles are Markdown files in /content/blog.
  * The file name becomes the address: my-post.md is served at /blog/my-post/.
  */
 export type Post = {
@@ -16,12 +16,11 @@ export type Post = {
   topic: string;
   featured: boolean;
   cover?: string;
-  coverAlt?: string;
-  minutes: number;
+  coverAlt: string;
   html: string;
 };
 
-const DIR = path.join(process.cwd(), "content/posts");
+const DIR = path.join(process.cwd(), "content/blog");
 
 const isoDate = (value: unknown) =>
   value instanceof Date ? value.toISOString().slice(0, 10) : String(value);
@@ -42,7 +41,6 @@ export function getPosts(): Post[] {
         featured: Boolean(data.featured),
         cover: data.cover,
         coverAlt: data.coverAlt ?? "",
-        minutes: Math.max(1, Math.round(content.split(/\s+/).length / 220)),
         html: marked.parse(content, { async: false }),
       };
     })
@@ -52,7 +50,7 @@ export function getPosts(): Post[] {
 export const formatDate = (iso: string) =>
   new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
-    month: "long",
+    month: "short",
     year: "numeric",
     timeZone: "UTC",
   }).format(new Date(iso));

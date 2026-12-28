@@ -1,0 +1,23 @@
+/** Desktop icons, redrawn with a single thin line on a 32px grid. */
+const paths = {
+  folder: "M3.5 8.5v17h25v-14h-14l-2-3h-9zM3.5 14.5h25",
+  joystick: "M4.5 21.5h23v6h-23zM16 21V11M16 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20.500 24.500h3M9.500 21.500v-2h4v2",
+  computer: "M5.500 4.500h21v16h-21zM8.500 7.500h15v10h-15zM3.500 23.500h25v4h-25zM22.500 25.500h3M11.500 20.500v3M20.500 20.500v3",
+  letter: "M3.500 7.500h25v18h-25zM3.500 7.500l12.500 10 12.500-10M3.500 25.500l9-9.500M28.500 25.500l-9-9.500",
+  note: "M7.500 3.500h12l6 6v19h-18zM19.500 3.500v6h6M11.500 14.500h10M11.500 18.500h10M11.500 22.500h6",
+  prompt: "M3.500 5.500h25v21h-25zM3.500 10.500h25M7.500 15l3.500 2.500L7.500 20M13.500 20.500h5",
+  hazard: "M16 4.500l12.500 22h-25zM16 12.500v7M16 22v1.500",
+  globe: "M16 4a12 12 0 1 0 0 24 12 12 0 0 0 0-24M4 16h24M16 4c-8 7-8 17 0 24M16 4c8 7 8 17 0 24",
+  power: "M16 4v12M10 7.500a10 10 0 1 0 12 0",
+  disk: "M4.500 4.500h20l3 3v20h-23zM9.500 4.500v8h12v-8M8.500 27.500v-10h15v10M17.500 6.500v4",
+} as const;
+
+export type IconName = keyof typeof paths;
+
+export function Icon({ name, className = "size-8" }: { name: IconName; className?: string }) {
+  return (
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-hidden className={`shrink-0 ${className}`}>
+      <path d={paths[name]} vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}

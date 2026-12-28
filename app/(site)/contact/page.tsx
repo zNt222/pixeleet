@@ -1,52 +1,43 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
-import { PageTitle } from "@/components/page-title";
+import { Window } from "@/components/window";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Write to the society, or find us elsewhere.",
+  description: "Write to The Pixeleet Society.",
 };
 
 export default function ContactPage() {
   return (
-    <div className="shell">
-      <PageTitle title="Write to us">
-        A bug, a question, a game you think we should play. Short messages are welcome, and so are long ones.
-      </PageTitle>
-
-      <div className="grid gap-16 border-t border-line pt-12 lg:grid-cols-12 lg:gap-8 lg:pt-16">
-        <div className="lg:col-span-7">
-          <ContactForm />
-        </div>
-
-        <section aria-labelledby="elsewhere" className="lg:col-span-4 lg:col-start-9">
-          <h2 id="elsewhere" className="font-mono text-[1.0625rem] font-medium">
-            Elsewhere
+    <Window icon="letter" label="New message">
+      <h1 className="text-[clamp(1.875rem,5vw,3rem)] leading-tight font-normal tracking-[-0.055em]">Write to us</h1>
+      <p className="mt-4 max-w-[36rem] text-[1.125rem] leading-relaxed text-pretty">
+        A question, a memory, a game we should all be playing. Say hello.
+      </p>
+      <div className="mt-10 grid gap-12 md:grid-cols-[minmax(0,1fr)_16rem] md:gap-14">
+        <ContactForm />
+        <section aria-labelledby="elsewhere">
+          <h2 id="elsewhere" className="text-[1rem] font-medium">
+            Find us on
           </h2>
-          <ul className="mt-5 border-t border-line">
+          <ul className="mt-3 border-t border-line">
             {site.socials.map((social) => (
               <li key={social.label} className="border-b border-line">
                 <a
                   href={social.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-baseline justify-between gap-4 py-4"
+                  className="group flex justify-between gap-4 px-2 py-3 hover:bg-title hover:text-white"
                 >
-                  <span className="font-mono text-ink transition-colors group-hover:text-signal">{social.label}</span>
+                  <span className="font-mono text-ink group-hover:text-white">{social.label}</span>
                   <span className="text-[0.9375rem]">{social.note}</span>
                 </a>
               </li>
             ))}
           </ul>
-          <p className="mt-8">
-            Or by email, at{" "}
-            <a href={`mailto:${site.email}`} className="link">
-              {site.email}
-            </a>
-          </p>
         </section>
       </div>
-    </div>
+    </Window>
   );
 }
