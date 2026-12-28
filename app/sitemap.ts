@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/` },
     ...nav.map(({ href }) => ({ url: siteUrl + href })),
     ...guides.map(({ slug }) => ({ url: `${siteUrl}/guides/${slug}/` })),
+    { url: `${siteUrl}/terms/` },
+    { url: `${siteUrl}/privacy/` },
     ...getPosts().map(({ slug, date }) => ({ url: `${siteUrl}/blog/${slug}/`, lastModified: date })),
   ];
 }

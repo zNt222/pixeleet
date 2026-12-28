@@ -61,6 +61,14 @@ const icons = {
       <circle cx="16" cy="18" r="3.500" fill="#e8313a" />
     </>
   ),
+  paper: (
+    <>
+      <path d="M6.500 2.500h13l6 6v21h-19z" fill="#fffdf2" />
+      <path d="M19.500 2.500v6h6z" fill="#b9b198" />
+      <path d="M10 13h12M10 16.500h12M10 20h12M10 23.500h7" stroke="#2f63c8" />
+      <circle cx="21.500" cy="25" r="3" fill="#e8313a" />
+    </>
+  ),
   words: (
     <>
       <circle cx="13" cy="15" r="11.500" fill="#3f8df0" />

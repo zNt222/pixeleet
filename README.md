@@ -23,6 +23,8 @@ npm run build    # writes the finished site to /out
 | Games | `lib/games.ts`, covers in `public/games`, files in `public/play` |
 | Guides in the library | `lib/guides/index.ts`, texts in one file per language next to it |
 | The television | `lib/videos.ts` |
+| Terms and privacy policy | `lib/legal`, one file per language |
+| The welcome window (language and terms) | `components/setup.tsx`: how often it returns is set at the top |
 | Articles | `content/blog/*.md`, translations in `content/blog/<language>` |
 | Background video | files in `public/video` |
 | Pop-ups | `components/popups.tsx`, timing at the top |
@@ -56,6 +58,10 @@ posterColor: "#7cff6b"
 
 Text in Markdown.
 ```
+
+### Terms and privacy
+
+The texts in `lib/legal` are defaults that describe how the site works today. Have them checked, and update them (with the date) if you add statistics, a form service (`formEndpoint`) or anything else that handles data.
 
 ### Videos
 

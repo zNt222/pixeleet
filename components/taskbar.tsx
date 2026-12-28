@@ -10,6 +10,7 @@ import { surprise } from "@/components/popups";
 import { games } from "@/lib/games";
 import { useLang, useWords } from "@/lib/i18n";
 import { sky, toggleSky } from "@/lib/sky";
+import { legal } from "@/lib/legal";
 import { nav, site, socials } from "@/lib/site";
 
 const subscribe = (tick: () => void) => {
@@ -161,7 +162,14 @@ export function Taskbar() {
             <Icon name="power" className="size-6" />
             {ui.off}
           </button>
-          <p className="px-4 pt-2 pb-1 text-[0.8125rem] text-[#404040]">
+          <p className="flex flex-wrap gap-x-4 px-4 pt-1 text-[0.9375rem]">
+            {(["terms", "privacy"] as const).map((item) => (
+              <Link key={item} href={`/${item}/`} onClick={close} className="py-1 text-black underline underline-offset-2 hover:bg-signal focus-visible:outline-black">
+                {legal[lang][item]}
+              </Link>
+            ))}
+          </p>
+          <p className="px-4 pt-1 pb-1 text-[0.8125rem] text-[#404040]">
             © {new Date().getFullYear()} {site.name}
           </p>
         </nav>

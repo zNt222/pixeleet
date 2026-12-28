@@ -109,6 +109,6 @@ export const games: Game[] = [
       ja: "夜の街、黒いフード、手の届くすべての Wi-Fi。通りを歩き、端末を見つけ、入り込め。",
       ru: "Ночной город, чёрный капюшон и каждый Wi-Fi в пределах досягаемости. Бродите по улицам, ищите терминалы, входите.",
     },
-    cover: { src: "/games/nighthack.jpg", alt: "NIGHThack: a small window with a green command prompt" },
+    cover: { src: "/games/nighthack.jpg", alt: "NIGHThack: the title drawn in letters and symbols, over a city at night" },
   },
 ];

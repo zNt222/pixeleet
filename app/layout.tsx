@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { DesktopIcons } from "@/components/desktop-icons";
 import { LanguageWindow } from "@/components/language-window";
 import { Popups } from "@/components/popups";
+import { Setup } from "@/components/setup";
 import { Sky } from "@/components/sky";
 import { Taskbar } from "@/components/taskbar";
 import { site, siteUrl } from "@/lib/site";
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Popups />
         <LanguageWindow />
         <Taskbar />
+        <Setup />
       </body>
     </html>
   );
