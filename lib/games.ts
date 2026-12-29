@@ -121,4 +121,22 @@ export const games: Game[] = [
     size: "48 MB",
     embed: { src: "/play/nighthack/index.html", mode: "launch", ratio: 16 / 9 },
   },
+  {
+    slug: "rising-of-the-qg",
+    title: "RISING of the QG",
+    description: {
+      en: "First you defend the pub, with towers that fire by themselves. Then you lead an army of metalheads against hundreds of soldiers, all the way to their base. In Italian.",
+      it: "Prima difendi il pub, con torri che sparano da sole. Poi guidi un esercito di metallari contro centinaia di soldati, fino alla loro base.",
+      es: "Primero defiendes el pub, con torres que disparan solas. Luego guías un ejército de metaleros contra cientos de soldados, hasta su base. En italiano.",
+      zh: "先用自动开火的炮塔守住酒吧，再率领一支金属党大军迎战数百名士兵，一路杀到他们的基地。意大利语版。",
+      ja: "まずは自動で撃つタワーでパブを守る。次はメタラーの軍団を率いて、何百人もの兵士を蹴散らし、敵の基地へ。イタリア語版。",
+      ru: "Сначала вы защищаете паб: башни стреляют сами. Потом ведёте армию металлистов против сотен солдат, до самой их базы. На итальянском.",
+    },
+    cabinet: { body: "#4a1f6b", trim: "#ffb620" },
+    genre: { en: "Tower defense, action", it: "Tower defense, azione", es: "Tower defense, acción", zh: "塔防、动作", ja: "タワーディフェンス、アクション", ru: "Tower defense, экшен" },
+    languages: "IT",
+    size: "5 MB",
+    cover: { src: "/games/rising-of-the-qg.jpg", alt: "RISING of the QG: an army of long-haired metalheads faces rows of soldiers in black at sunset" },
+    embed: { src: "/play/rising-of-the-qg/index.html", mode: "page", ratio: 9 / 16 },
+  },
 ];
