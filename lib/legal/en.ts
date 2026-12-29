@@ -4,7 +4,7 @@ export const en = {
   terms: "Terms of use", privacy: "Privacy policy", updated: "Last updated: 29 December 2026",
   accept: "I accept the terms of use and I have read the privacy policy.", need: "Tick the box to continue.", enter: "Enter the site",
   termsText: [
-    ["Who we are", "This is the site of The Pixeleet Society, a collective of gamers. It is a non-commercial, amateur project. By using it you accept these terms."],
+    ["Who we are", "This is the site of The Pixeleet Society, a club of gamers. It is a non-commercial, amateur project. By using it you accept these terms."],
     ["What you can do", "You can read, play and share links freely. Don't try to break the site, get around its protections, or use it for anything unlawful."],
     ["Games", "The games are free and come as they are. They may have bugs, change or disappear, and saved games may be lost. If you are sensitive to flashing lights, take care: some scenes have fast effects."],
     ["Guides and emulators", "The guides are for use with copies made from games and consoles you own. We don't host or link to games or BIOS files. You are responsible for what you install, so download programs only from their official sites."],

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { controlClass, Glyph, TitleBar } from "@/components/title-bar";
 import { Index, Window } from "@/components/window";
@@ -101,8 +102,16 @@ export function Games() {
       }
       indexOnPhone={false}
     >
+      <aside aria-label={words.beta} className="flex shrink-0 flex-col items-start gap-x-6 gap-y-3 border-b border-black bg-pane px-4 py-4 text-ink sm:flex-row sm:items-center md:px-8">
+        <p className="display text-signal [--size:3rem]">{words.beta}</p>
+        <p className="min-w-0 flex-1 leading-snug text-pretty">{words.betaText}</p>
+        <Link href="/contact/" className="button shrink-0 bg-hot hover:bg-signal">
+          {words.feedback}
+        </Link>
+      </aside>
+
       <article className="shrink-0 border-b border-black">
-        <Cover game={first} onPlay={() => open({ game: first })} className="aspect-[5/4] border-black max-lg:border-t sm:aspect-[21/10]" />
+        <Cover game={first} onPlay={() => open({ game: first })} className="aspect-[5/4] sm:aspect-[21/10]" />
         <div className="grid gap-x-10 gap-y-7 px-4 pt-5 pb-8 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:px-8 md:pt-7 md:pb-10">
           <div>
             <h2 className="display [--shrink:1] [--size:clamp(3.75rem,17vw,5rem)] md:[--size:5.5rem]">{first.title}</h2>

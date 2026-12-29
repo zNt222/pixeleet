@@ -110,5 +110,7 @@ export const games: Game[] = [
       ru: "Ночной город, чёрный капюшон и каждый Wi-Fi в пределах досягаемости. Бродите по улицам, ищите терминалы, входите.",
     },
     cover: { src: "/games/nighthack.jpg", alt: "NIGHThack: the title drawn in letters and symbols, over a city at night" },
+    size: "48 MB",
+    embed: { src: "/play/nighthack/index.html", mode: "launch", ratio: 16 / 9 },
   },
 ];

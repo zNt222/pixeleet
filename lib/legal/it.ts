@@ -5,7 +5,7 @@ export const it: Legal = {
   terms: "Termini e condizioni", privacy: "Privacy policy", updated: "Ultimo aggiornamento: 29 dicembre 2026",
   accept: "Accetto i termini e condizioni e ho letto la privacy policy.", need: "Spunta la casella per continuare.", enter: "Entra nel sito",
   termsText: [
-    ["Chi siamo", "Questo è il sito di The Pixeleet Society, un collettivo di gamer. È un progetto amatoriale e senza scopo commerciale. Usandolo accetti questi termini."],
+    ["Chi siamo", "Questo è il sito di The Pixeleet Society, un club di gamer. È un progetto amatoriale e senza scopo commerciale. Usandolo accetti questi termini."],
     ["Cosa puoi fare", "Puoi leggere, giocare e condividere i link liberamente. Non tentare di danneggiare il sito, di aggirarne le protezioni o di usarlo per scopi illeciti."],
     ["Giochi", "I giochi sono gratuiti e vengono offerti così come sono. Possono avere difetti, cambiare o sparire, e i salvataggi possono andare persi. Se sei sensibile alle luci lampeggianti fai attenzione: alcune scene hanno effetti rapidi."],
     ["Guide ed emulatori", "Le guide valgono per copie fatte da giochi e console che possiedi. Non ospitiamo giochi o BIOS e non indichiamo dove trovarli. Quello che installi è sotto la tua responsabilità: scarica i programmi solo dai siti ufficiali."],
