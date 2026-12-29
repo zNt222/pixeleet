@@ -21,6 +21,10 @@ Guards and cameras have a field of view, and you can see it drawn on the ground.
 
 At the end of the level the power trembles, then goes. That is when the visor comes down over your eyes, the glove lights up and the rules change. Waiting on the other side is LILL PAGLIACCIO, a very small clown. Do not be fooled by the size.
 
+## Next stop, the hypermarket
+
+The second level takes you to the car park of a hypermarket. You can go into the supermarket and the shopping mall, push the trolleys around and try new ways of hacking. The boss here is called DON CARRELLO. Yes, he is a trolley.
+
 ## Still in beta
 
-This is the first level of a larger city, and we are still building it. [Play it here](../../games/#play-nighthack), on a phone or a computer. It is a 48 MB download, so use Wi-Fi if you can.
+The city is getting bigger, and we are still building it. [Play it here](../../games/#play-nighthack), on a phone or a computer. It is a 50 MB download, so use Wi-Fi if you can.

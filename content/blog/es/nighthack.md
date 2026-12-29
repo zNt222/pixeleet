@@ -18,6 +18,10 @@ Guardias y cámaras tienen un campo de visión, y lo ves dibujado en el suelo. Q
 
 Al final del nivel la corriente tiembla y se corta. Entonces el visor baja sobre tus ojos, el guante se enciende y las reglas cambian. Al otro lado espera LILL PAGLIACCIO, un payaso muy pequeño. Que no te engañe el tamaño.
 
+## Próxima parada, el hipermercado
+
+El segundo nivel te lleva al aparcamiento de un hipermercado. Puedes entrar en el supermercado y en el centro comercial, usar los carritos y probar nuevas formas de hackear. Aquí el jefe se llama DON CARRELLO. Sí, es un carrito.
+
 ## Todavía en beta
 
-Este es el primer nivel de una ciudad más grande, y aún la estamos construyendo. [Juégalo aquí](../../games/#play-nighthack), desde el móvil o el ordenador. La descarga es de 48 MB: si puedes, usa Wi-Fi.
+La ciudad crece, y aún la estamos construyendo. [Juégalo aquí](../../games/#play-nighthack), desde el móvil o el ordenador. La descarga es de 50 MB: si puedes, usa Wi-Fi.
