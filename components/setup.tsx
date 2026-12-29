@@ -38,8 +38,13 @@ export function Setup() {
   const text = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const greet = () => {
+      // Whoever comes from the first page sees the glitch through before being asked.
+      if (window.document.querySelector("[data-glitch]")) timer = setTimeout(greet, 80);
+      else if (!accepted() && !dialog.current?.open) dialog.current?.showModal();
+    };
     // A moment later, so that it lands on top of a game opened from a direct link.
-    const timer = setTimeout(() => !accepted() && !dialog.current?.open && dialog.current?.showModal(), 60);
+    let timer = setTimeout(greet, 60);
     return () => clearTimeout(timer);
   }, []);
 

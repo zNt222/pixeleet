@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Flag } from "@/components/flag";
 import { controlClass, Glyph, TitleBar } from "@/components/title-bar";
 import { setLang, useLang, useWords } from "@/lib/i18n";
-import { languages, localeOf, type Lang } from "@/lib/lang";
+import { languages, type Lang } from "@/lib/lang";
 
 const EVENT = "languages";
 export const openLanguages = () => dispatchEvent(new Event(EVENT));
@@ -16,10 +16,6 @@ export function LanguageWindow() {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState<Lang | null>(null);
   const list = useRef<HTMLUListElement>(null);
-
-  useEffect(() => {
-    document.documentElement.lang = localeOf(lang);
-  }, [lang]);
 
   useEffect(() => {
     const show = () => setOpen(true);

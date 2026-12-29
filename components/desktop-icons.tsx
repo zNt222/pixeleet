@@ -28,7 +28,7 @@ function Tile({ icon, children }: { icon: ColorIconName; children: ReactNode }) 
 export function DesktopIcons() {
   const { nav: names, ui } = useWords();
   const pathname = usePathname();
-  const landing = pathname === "/";
+  const landing = pathname.startsWith("/desktop");
   const game = games[0];
 
   return (

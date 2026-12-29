@@ -14,6 +14,13 @@ npm run dev      # http://localhost:3000
 npm run build    # writes the finished site to /out
 ```
 
+## Two versions
+
+The first page (`/`, `components/gate.tsx`) asks which version to open.
+
+- `/desktop/` is the real site, reached through a glitch (`lib/glitch.ts`). Its pages keep their own addresses, such as `/games/`, and can be linked directly.
+- `/institutional/` is a plain black on white blog with the same contents (`components/plain.tsx`, and the `.plain` styles in `app/globals.css`). It updates by itself when you change articles, games, guides or texts.
+
 ## Where things are
 
 | To change | Edit |

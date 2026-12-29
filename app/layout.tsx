@@ -1,12 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
 import type { ReactNode } from "react";
-import { DesktopIcons } from "@/components/desktop-icons";
-import { LanguageWindow } from "@/components/language-window";
-import { Popups } from "@/components/popups";
-import { Setup } from "@/components/setup";
-import { Sky } from "@/components/sky";
-import { Taskbar } from "@/components/taskbar";
+import { Shell } from "@/components/shell";
 import { site, siteUrl } from "@/lib/site";
 import "@fontsource-variable/sofia-sans";
 import "@fontsource-variable/sofia-sans-extra-condensed";
@@ -32,13 +27,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={GeistMono.variable}>
       <body>
-        <Sky />
-        <DesktopIcons />
-        {children}
-        <Popups />
-        <LanguageWindow />
-        <Taskbar />
-        <Setup />
+        <Shell>{children}</Shell>
       </body>
     </html>
   );

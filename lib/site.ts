@@ -23,6 +23,10 @@ export const site = {
   youtube: "https://www.youtube.com/@pixeleet",
 };
 
+/** Where the two versions of the site begin. The page at / asks which one. */
+export const DESK = "/desktop/";
+export const PLAIN = "/institutional/";
+
 type NavItem = { key: "home" | "games" | "guides" | "tv" | "about" | "contact"; href: string; icon: ColorIconName & IconName };
 export const nav: NavItem[] = [
   { key: "home", href: "/home/", icon: "folder" },

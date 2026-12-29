@@ -7,6 +7,7 @@ export const en = {
     full: "Full screen", pause: "Pause the background video", resume: "Play the background video", command: "Command",
     instagram: "Follow on Instagram", youtube: "Subscribe on YouTube",
   },
+  gate: { choose: "choose which version of the site to browse", institutional: "institutional version", pixeleet: "pixeleet version", change: "Change version", more: "Read more" },
   land: {
     tagline: "A club of gamers since the early nineties. For those who remember a livelier internet, and games without a battle pass.",
     enter: "Enter the Society", help: "Type a name and press Enter:", bad: "Bad command or file name. Type help.",

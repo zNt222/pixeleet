@@ -9,6 +9,7 @@ export const zh: Dict = {
     full: "全屏", pause: "暂停背景视频", resume: "播放背景视频", command: "命令",
     instagram: "在 Instagram 关注我们", youtube: "订阅 YouTube 频道",
   },
+  gate: { choose: "请选择要浏览的网站版本", institutional: "官方版", pixeleet: "pixeleet 版", change: "切换版本", more: "继续阅读" },
   land: {
     tagline: "从九十年代初走来的玩家俱乐部。献给还记得那个更有活力的互联网、那些没有战斗通行证的游戏的人。",
     enter: "进入 Society", help: "输入名称并按回车：", bad: "错误的命令或文件名。请输入 help。",

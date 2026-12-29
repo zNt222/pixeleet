@@ -130,7 +130,7 @@ export function Popups() {
   const { pop: words, ui } = useWords();
   const pathname = usePathname();
   const reading = pathname.startsWith("/blog/");
-  const landing = pathname === "/";
+  const landing = pathname.startsWith("/desktop");
   const [open, setOpen] = useState<{ name: string; style: CSSProperties } | null>(null);
   const busy = useRef(false);
 

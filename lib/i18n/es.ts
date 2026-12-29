@@ -9,6 +9,7 @@ export const es: Dict = {
     full: "Pantalla completa", pause: "Pausar el fondo", resume: "Reanudar el fondo", command: "Comando",
     instagram: "Síguenos en Instagram", youtube: "Suscríbete en YouTube",
   },
+  gate: { choose: "elige qué versión del sitio navegar", institutional: "versión institucional", pixeleet: "versión pixeleet", change: "Cambiar de versión", more: "Seguir leyendo" },
   land: {
     tagline: "Un club de gamers desde principios de los noventa. Para quien recuerda un internet más vivo, y juegos sin pase de batalla.",
     enter: "Entra en la Society", help: "Escribe un nombre y pulsa Intro:", bad: "Comando o nombre de archivo incorrecto. Escribe help.",

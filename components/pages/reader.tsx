@@ -10,7 +10,7 @@ import { guides, guideWords, systems, type Guide, type Step, type System } from 
 import type { GuideWords } from "@/lib/guides/en";
 import { useLang } from "@/lib/i18n";
 
-const systemNames: Record<System, string> = { windows: "Windows", mac: "macOS", linux: "Linux", android: "Android" };
+export const systemNames: Record<System, string> = { windows: "Windows", mac: "macOS", linux: "Linux", android: "Android" };
 
 /* The system starts as the visitor's own, and a choice stays while they browse. */
 let chosen: System | null = null;
@@ -34,14 +34,14 @@ const choose = (system: System) => {
 const tool =
   "raised flex min-h-11 items-center justify-center gap-2 bg-chrome px-3 font-bold whitespace-nowrap hover:bg-[#dcdcdc] focus-visible:-outline-offset-3 focus-visible:outline-black";
 
-const Address = ({ href }: { href: string }) => (
+export const Address = ({ href }: { href: string }) => (
   <a href={href} target="_blank" rel="noreferrer">
     {href.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")}
   </a>
 );
 
 /** Turns `code` and {link} into the real thing. */
-const rich = (text: string, link?: string): ReactNode =>
+export const rich = (text: string, link?: string): ReactNode =>
   text
     .split(/(`[^`]+`|\{link\})/)
     .map((part, index) => (
@@ -162,7 +162,7 @@ export function Reader({ slug }: { slug: string }) {
   );
 }
 
-const Steps = ({ items }: { items: ReactNode[] }) =>
+export const Steps = ({ items }: { items: ReactNode[] }) =>
   items.length === 1 ? (
     <div>{items[0]}</div>
   ) : (

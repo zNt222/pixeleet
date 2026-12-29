@@ -9,6 +9,7 @@ export const ja: Dict = {
     full: "全画面", pause: "背景動画を一時停止", resume: "背景動画を再生", command: "コマンド",
     instagram: "Instagram でフォロー", youtube: "YouTube でチャンネル登録",
   },
+  gate: { choose: "閲覧するサイトのバージョンを選んでください", institutional: "公式版", pixeleet: "pixeleet 版", change: "バージョンを切り替える", more: "続きを読む" },
   land: {
     tagline: "90年代はじめから続くゲーマーのクラブ。もっと生き生きしていたインターネットと、バトルパスのないゲームを覚えている人へ。",
     enter: "Society に入る", help: "名前を入力して Enter キーを押してください：", bad: "コマンドまたはファイル名が違います。help と入力してください。",

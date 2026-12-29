@@ -27,7 +27,7 @@ const rule = "mx-1 my-1 border-t-[#808080] border-b border-b-white";
 export function Taskbar() {
   const pathname = usePathname();
   const lang = useLang();
-  const { nav: names, ui } = useWords();
+  const { nav: names, ui, gate } = useWords();
   const menu = useRef<HTMLDivElement>(null);
   const off = useRef<HTMLDialogElement>(null);
   const clock = useSyncExternalStore(subscribe, readClock, () => "");
@@ -143,6 +143,10 @@ export function Taskbar() {
             <Icon name="spark" className="size-6" />
             {ui.surprise}
           </button>
+          <Link href="/" onClick={close} className={row}>
+            <Icon name="note" className="size-6" />
+            {gate.change}
+          </Link>
           <hr className={rule} />
           {socials.map((social) => (
             <a key={social.key} href={social.href} target="_blank" rel="noreferrer" className={row}>

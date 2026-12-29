@@ -6,6 +6,7 @@ import { ColorIcon, type ColorIconName } from "@/components/color-icon";
 import type { IconName } from "@/components/icon";
 import { controlClass, Glyph, TitleBar } from "@/components/title-bar";
 import { useWords } from "@/lib/i18n";
+import { DESK } from "@/lib/site";
 
 type Props = {
   icon: IconName;
@@ -64,13 +65,13 @@ export function Window({ icon, label, status, picture, title, long, intro, slim,
         className={`window pointer-events-auto raised flex h-full min-h-0 w-full flex-col bg-chrome p-[3px] ${wide ? "" : "max-h-[58rem] max-w-[72rem]"}`}
       >
         <TitleBar icon={icon} label={label} onDoubleClick={resize} data-noprint>
-          <Link href="/" aria-label={ui.minimize} className={controlClass}>
+          <Link href={DESK} aria-label={ui.minimize} className={controlClass}>
             <Glyph name="minimize" />
           </Link>
           <button type="button" aria-label={wide ? ui.restore : ui.maximize} onClick={resize} className={`${controlClass} max-md:hidden`}>
             <Glyph name={wide ? "restore" : "maximize"} />
           </button>
-          <Link href="/" aria-label={ui.close} className={controlClass}>
+          <Link href={DESK} aria-label={ui.close} className={controlClass}>
             <Glyph name="close" />
           </Link>
         </TitleBar>
