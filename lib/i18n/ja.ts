@@ -3,6 +3,7 @@ import type { Dict } from "@/lib/i18n/en";
 export const ja: Dict = {
   nav: { home: "ホーム", games: "ゲーム", guides: "ガイド", tv: "YouTube", about: "私たち", contact: "お問い合わせ" },
   ui: {
+    dark: "ダークモード", light: "ライトモード",
     language: "言語", start: "スタート", play: "プレイ：", surprise: "おどろかせて", off: "シャットダウン",
     off1: "コンピュータの電源を切る", off2: "準備ができました。", off3: "クリックすると遊び続けます",
     minimize: "デスクトップに最小化", maximize: "ウィンドウを最大化", restore: "ウィンドウを元に戻す", close: "ウィンドウを閉じる",
@@ -16,9 +17,10 @@ export const ja: Dict = {
     opening: "開いています：", welcome: "おかえりなさい。", popup: "ご希望どおりに。",
   },
   home: {
-    title: "おかえりなさい", intro: "ここは The Pixeleet Society のホーム。90年代はじめから続くゲーマーのクラブです。記事、自作のゲーム、昔のゲーム機をよみがえらせるガイドがあります。ごゆっくりどうぞ。",
+    intro: "ここは The Pixeleet Society のホーム。90年代はじめから続くゲーマーのクラブです。記事、自作のゲーム、昔のゲーム機をよみがえらせるガイドがあります。ごゆっくりどうぞ。",
     articles: "記事", rest: "そのほか", recent: "最近の記事", count: "記事" },
   games: {
+    article: "記事を読む", shots: "スクリーンショット",
     intro: "筐体を選んで、コインを入れて、遊ぼう。コインは私たちのおごりです。", previous: "前のゲーム", next: "次のゲーム",
     beta: "ベータ版", betaText: "私たちのゲームはすべてまだベータ版で、更新を続けています。良かったところ、動かないところ、足りないところをぜひ教えてください。", feedback: "感想を送る",
     title: "私たちのゲーム", now: "今すぐプレイ", itch: "itch.io のページ", soon: "近日公開", loading: "読み込み中", launch: "ゲームを起動",

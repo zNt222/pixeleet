@@ -12,7 +12,7 @@ export function TitleBar({ icon, label, labelId, children, className = "", ...re
     <div
       onPointerDown={dragWindow}
       {...rest}
-      className={`flex min-h-9 shrink-0 touch-none items-center gap-2.5 bg-linear-to-r from-title to-[#1084d0] pl-2.5 text-[1.0625rem] font-bold text-white select-none ${className}`}
+      className={`flex min-h-9 shrink-0 touch-none items-center gap-2.5 bg-linear-to-r from-title to-[#1084d0] pl-2.5 text-[1.0625rem] font-bold text-[#fff] select-none ${className}`}
     >
       <Icon name={icon} className="size-[18px]" />
       <span id={labelId} className="min-w-0 flex-1 truncate">
@@ -25,7 +25,7 @@ export function TitleBar({ icon, label, labelId, children, className = "", ...re
 
 /** Small silver buttons, with a touch area larger than they look. */
 export const controlClass =
-  "raised relative grid h-[30px] w-8 place-items-center bg-chrome text-black after:absolute after:-inset-y-2 after:inset-x-0 hover:bg-[#dcdcdc] active:pressed focus-visible:-outline-offset-4 focus-visible:outline-black";
+  "raised relative grid h-[30px] w-8 place-items-center bg-chrome text-black after:absolute after:-inset-y-2 after:inset-x-0 hover:bg-lift active:pressed focus-visible:-outline-offset-4 focus-visible:outline-black";
 
 const glyphs = {
   minimize: "M3 10.500h8",

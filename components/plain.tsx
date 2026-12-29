@@ -165,10 +165,17 @@ export function PlainGames() {
         <article key={game.slug}>
           <h2>{game.title}</h2>
           <p>{pick(game.description, lang)}</p>
+          {game.more && <p>{pick(game.more, lang)}</p>}
           <p>
             {/* The game alone, on a page of its own. */}
             {game.embed ? <a href={asset(game.embed.src)}>{words.now}</a> : words.soon}
             {game.size && ` (${game.size})`}
+            {game.post && (
+              <>
+                {". "}
+                <Link href={`${PLAIN}blog/${game.post}/`}>{words.article}</Link>
+              </>
+            )}
           </p>
         </article>
       ))}

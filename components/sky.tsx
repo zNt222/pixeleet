@@ -29,7 +29,7 @@ export function Sky() {
     <div aria-hidden className="fixed inset-0 -z-10 h-lvh bg-sky">
       <picture>
         <source media="(orientation: portrait)" srcSet={asset("/video/sky-tall.jpg")} />
-        <img src={asset("/video/sky.jpg")} alt="" className="absolute inset-0 size-full object-cover" />
+        <img id="sky-still" src={asset("/video/sky.jpg")} alt="" className="absolute inset-0 size-full object-cover" />
       </picture>
       <video ref={video} id="sky" muted loop playsInline preload="none" className="absolute inset-0 size-full object-cover" />
     </div>

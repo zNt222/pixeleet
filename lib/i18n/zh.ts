@@ -3,6 +3,7 @@ import type { Dict } from "@/lib/i18n/en";
 export const zh: Dict = {
   nav: { home: "首页", games: "我们的游戏", guides: "指南", tv: "YouTube", about: "关于我们", contact: "联系" },
   ui: {
+    dark: "深色模式", light: "浅色模式",
     language: "语言", start: "开始", play: "玩", surprise: "给我惊喜", off: "关闭系统",
     off1: "现在可以安全地", off2: "关闭计算机了。", off3: "或者点击继续玩",
     minimize: "最小化到桌面", maximize: "最大化窗口", restore: "还原窗口", close: "关闭窗口",
@@ -16,9 +17,10 @@ export const zh: Dict = {
     opening: "正在打开", welcome: "欢迎回来。", popup: "这可是你要的。",
   },
   home: {
-    title: "欢迎回家", intro: "这里是 The Pixeleet Society 的首页，一个从九十年代初走来的玩家俱乐部。这里有我们的文章、我们做的游戏，还有让老主机重新开机的指南。慢慢逛。",
+    intro: "这里是 The Pixeleet Society 的首页，一个从九十年代初走来的玩家俱乐部。这里有我们的文章、我们做的游戏，还有让老主机重新开机的指南。慢慢逛。",
     articles: "文章", rest: "还有这些", recent: "最近的文章", count: "文章" },
   games: {
+    article: "阅读文章", shots: "游戏截图",
     intro: "选一台街机，投币，开玩。游戏币我们请。", previous: "上一个游戏", next: "下一个游戏",
     beta: "测试版", betaText: "我们的游戏都还处于测试阶段，会持续更新。你的反馈很重要：告诉我们哪里好玩、哪里出错、还缺什么。", feedback: "留下反馈",
     title: "我们的游戏", now: "立即开玩", itch: "itch.io 页面", soon: "即将推出", loading: "正在加载", launch: "启动游戏",

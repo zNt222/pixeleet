@@ -12,6 +12,7 @@ import { useLang, useWords } from "@/lib/i18n";
 import { sky, toggleSky } from "@/lib/sky";
 import { legal } from "@/lib/legal";
 import { nav, site, socials } from "@/lib/site";
+import { setDark, useDark } from "@/lib/theme";
 
 const subscribe = (tick: () => void) => {
   const timer = setInterval(tick, 5000);
@@ -20,7 +21,7 @@ const subscribe = (tick: () => void) => {
 const readClock = () => new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 
 const row = "flex w-full items-center gap-4 px-4 py-2 text-left text-black hover:bg-signal focus-visible:-outline-offset-2 focus-visible:bg-signal focus-visible:outline-black";
-const tray = "grid h-full w-9 place-items-center hover:bg-title hover:text-white focus-visible:-outline-offset-3 focus-visible:outline-black";
+const tray = "grid h-full w-9 place-items-center hover:bg-title hover:text-[#fff] focus-visible:-outline-offset-3 focus-visible:outline-black";
 const rule = "mx-1 my-1 border-t-[#808080] border-b border-b-white";
 
 /** The navigation bar: a taskbar, with a Start menu that doubles as the mobile menu. */
@@ -28,6 +29,7 @@ export function Taskbar() {
   const pathname = usePathname();
   const lang = useLang();
   const { nav: names, ui, gate } = useWords();
+  const dark = useDark();
   const menu = useRef<HTMLDivElement>(null);
   const off = useRef<HTMLDialogElement>(null);
   const clock = useSyncExternalStore(subscribe, readClock, () => "");
@@ -55,7 +57,7 @@ export function Taskbar() {
   return (
     <header className="fixed inset-x-0 bottom-0 z-40 h-(--bar) border-t border-white bg-chrome text-[1.0625rem] leading-tight text-black">
       <div className="flex h-full items-center gap-2 px-1.5">
-        <button type="button" popoverTarget="start" className="raised flex h-9 items-center gap-2 px-3 font-bold whitespace-nowrap hover:bg-[#dcdcdc] active:pressed focus-visible:outline-black">
+        <button type="button" popoverTarget="start" className="raised flex h-9 items-center gap-2 px-3 font-bold whitespace-nowrap hover:bg-lift active:pressed focus-visible:outline-black">
           <Icon name="joystick" className="size-[18px]" />
           {ui.start}
         </button>
@@ -67,7 +69,7 @@ export function Taskbar() {
                 <Link
                   href={item.href}
                   aria-current={item === current ? "page" : undefined}
-                  className="raised flex h-9 items-center gap-2 px-3 whitespace-nowrap hover:bg-[#dcdcdc] focus-visible:outline-black aria-[current=page]:pressed aria-[current=page]:bg-[#e4e4e4] aria-[current=page]:font-bold xl:min-w-32"
+                  className="raised flex h-9 items-center gap-2 px-3 whitespace-nowrap hover:bg-lift focus-visible:outline-black aria-[current=page]:pressed aria-[current=page]:bg-well aria-[current=page]:font-bold xl:min-w-32"
                 >
                   <Icon name={item.icon} className="size-[18px]" />
                   <span className="truncate">{names[item.key]}</span>
@@ -87,6 +89,9 @@ export function Taskbar() {
           <button type="button" onClick={openLanguages} aria-label={ui.language} title={ui.language} className={tray}>
             <Flag lang={lang} className="h-3.5 w-[21px]" />
           </button>
+          <button type="button" onClick={() => setDark(!dark)} aria-label={dark ? ui.light : ui.dark} title={dark ? ui.light : ui.dark} className={tray}>
+            <Icon name={dark ? "sun" : "moon"} className="size-[18px]" />
+          </button>
           <button type="button" onClick={toggleSky} aria-label={moving ? ui.pause : ui.resume} title={moving ? ui.pause : ui.resume} className={tray}>
             <Icon name={moving ? "pause" : "play"} className="size-[18px]" />
           </button>
@@ -97,7 +102,7 @@ export function Taskbar() {
       </div>
 
       <div ref={menu} id="start" popover="auto" className="start-menu raised max-h-[calc(100dvh-3.25rem)] w-[min(20.5rem,100vw)] overflow-y-auto bg-chrome p-[3px] open:flex">
-        <p aria-hidden className="flex w-10 shrink-0 items-center justify-end bg-linear-to-t from-title to-[#1084d0] py-4 text-white [writing-mode:vertical-rl]">
+        <p aria-hidden className="flex w-10 shrink-0 items-center justify-end bg-linear-to-t from-title to-[#1084d0] py-4 text-[#fff] [writing-mode:vertical-rl]">
           <span className="mb-4 rotate-180">{site.name}</span>
         </p>
         <nav aria-label={ui.start} className="flex-1 py-1">
@@ -143,6 +148,17 @@ export function Taskbar() {
             <Icon name="spark" className="size-6" />
             {ui.surprise}
           </button>
+          <button
+            type="button"
+            className={row}
+            onClick={() => {
+              close();
+              setDark(!dark);
+            }}
+          >
+            <Icon name={dark ? "sun" : "moon"} className="size-6" />
+            {dark ? ui.light : ui.dark}
+          </button>
           <Link href="/" onClick={close} className={row}>
             <Icon name="note" className="size-6" />
             {gate.change}
@@ -179,7 +195,7 @@ export function Taskbar() {
         </nav>
       </div>
 
-      <dialog ref={off} aria-label={ui.off} className="h-dvh max-h-none w-screen max-w-none bg-black">
+      <dialog ref={off} aria-label={ui.off} className="h-dvh max-h-none w-screen max-w-none bg-[#000]">
         <button
           type="button"
           onClick={() => off.current?.close()}

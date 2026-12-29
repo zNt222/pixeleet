@@ -282,7 +282,7 @@ export function Arcade({ games, index, onIndex, onPlay, zoom, onZoom }: Props) {
       </div>
 
       {/* The control panel: everything a thumb needs, in one row. */}
-      <div className="flex gap-1.5 border-y border-black bg-chrome p-1.5">
+      <div className="flex gap-1.5 border-y border-line bg-chrome p-1.5">
         <Arrow label={words.previous} onClick={() => move(-1)} />
         <button type="button" onClick={play} disabled={!game.embed} className="button min-h-14 min-w-0 flex-1 bg-acid px-2 text-[1.375rem] max-[22rem]:text-[1.125rem] hover:bg-signal disabled:bg-chrome">
           {game.embed ? words.now : words.soon}

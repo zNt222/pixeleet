@@ -3,6 +3,7 @@ import type { Dict } from "@/lib/i18n/en";
 export const it: Dict = {
   nav: { home: "Home", games: "I nostri giochi", guides: "Guide", tv: "YouTube", about: "Chi siamo", contact: "Contatti" },
   ui: {
+    dark: "Modalità scura", light: "Modalità chiara",
     language: "Lingua", start: "Start", play: "Gioca a", surprise: "Sorprendimi", off: "Chiudi sessione",
     off1: "Ora è possibile spegnere", off2: "il computer.", off3: "Oppure clicca per continuare a giocare",
     minimize: "Riduci sul desktop", maximize: "Ingrandisci la finestra", restore: "Ripristina la finestra", close: "Chiudi la finestra",
@@ -16,9 +17,10 @@ export const it: Dict = {
     opening: "Apro", welcome: "Bentornato.", popup: "L'hai voluto tu.",
   },
   home: {
-    title: "Ciao, sei a casa", intro: "Questa è la home di The Pixeleet Society, un club di gamer dai primi anni Novanta. Qui trovi i nostri articoli, i giochi che facciamo e le guide per riaccendere le vecchie console. Fai con calma.",
+    intro: "Questa è la home di The Pixeleet Society, un club di gamer dai primi anni Novanta. Qui trovi i nostri articoli, i giochi che facciamo e le guide per riaccendere le vecchie console. Fai con calma.",
     articles: "Articoli", rest: "E tutto il resto", recent: "Articoli recenti", count: "Articoli" },
   games: {
+    article: "Leggi l'articolo", shots: "Screenshot",
     intro: "Scegli un cabinato, inserisci il gettone e gioca. I gettoni li offriamo noi.", previous: "Gioco precedente", next: "Gioco successivo",
     beta: "Beta", betaText: "Tutti i nostri giochi sono ancora in beta. Li aggiorniamo di continuo e il tuo feedback ci serve: dicci cosa funziona, cosa si rompe e cosa manca.", feedback: "Lascia un feedback",
     title: "I nostri giochi", now: "Gioca ora", itch: "Pagina su itch.io", soon: "In arrivo", loading: "Carico", launch: "Avvia il gioco",

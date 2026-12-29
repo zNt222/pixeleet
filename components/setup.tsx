@@ -72,7 +72,7 @@ export function Setup() {
     >
       <TitleBar icon="words" label={words.window} />
       <div className="pressed mt-[3px] flex min-h-0 flex-1 flex-col bg-white [@media(max-height:520px)]:overflow-y-auto">
-        <div className="flex shrink-0 items-center gap-4 border-b border-black bg-acid px-4 py-2.5 sm:py-4">
+        <div className="flex shrink-0 items-center gap-4 border-b border-line bg-acid px-4 py-2.5 sm:py-4">
           <ColorIcon name="words" className="size-10 sm:size-14" />
           <div>
             <h2 id="setup-title" className="display [--size:2.25rem] sm:[--size:3.25rem]">
@@ -82,7 +82,7 @@ export function Setup() {
           </div>
         </div>
 
-        <ul className="grid shrink-0 grid-cols-2 gap-px border-b border-black bg-black sm:grid-cols-3">
+        <ul className="grid shrink-0 grid-cols-2 gap-px border-b border-line bg-line sm:grid-cols-3">
           {languages.map((item) => (
             <li key={item.id}>
               <button
@@ -90,7 +90,7 @@ export function Setup() {
                 lang={item.locale}
                 aria-pressed={item.id === lang}
                 onClick={() => setLang(item.id)}
-                className="flex min-h-11 w-full items-center gap-3 bg-white px-3 text-left leading-tight hover:bg-[#e4e4e4] focus-visible:-outline-offset-3 focus-visible:outline-black aria-pressed:bg-signal aria-pressed:font-bold sm:min-h-12 sm:px-4"
+                className="flex min-h-11 w-full items-center gap-3 bg-white px-3 text-left leading-tight hover:bg-well focus-visible:-outline-offset-3 focus-visible:outline-black aria-pressed:bg-signal aria-pressed:font-bold sm:min-h-12 sm:px-4"
               >
                 <Flag lang={item.id} />
                 {item.name}
@@ -99,7 +99,7 @@ export function Setup() {
           ))}
         </ul>
 
-        <div role="group" aria-label={`${words.terms}, ${words.privacy}`} className="grid shrink-0 grid-cols-2 border-b border-black">
+        <div role="group" aria-label={`${words.terms}, ${words.privacy}`} className="grid shrink-0 grid-cols-2 border-b border-line">
           {(["terms", "privacy"] as const).map((item) => (
             <button
               key={item}
@@ -109,7 +109,7 @@ export function Setup() {
                 setDocument(item);
                 text.current?.scrollTo(0, 0);
               }}
-              className="min-h-11 min-w-0 bg-[#d4d4d4] px-1.5 text-[1.0625rem] leading-tight break-words hyphens-auto max-sm:text-[1rem] font-bold not-first:border-l not-first:border-black hover:bg-[#e4e4e4] focus-visible:-outline-offset-3 focus-visible:outline-black aria-pressed:bg-white aria-pressed:underline aria-pressed:decoration-hot aria-pressed:decoration-[3px] aria-pressed:underline-offset-4"
+              className="min-h-11 min-w-0 bg-[#d4d4d4] px-1.5 text-[1.0625rem] leading-tight break-words hyphens-auto max-sm:text-[1rem] font-bold not-first:border-l not-first:border-line hover:bg-well focus-visible:-outline-offset-3 focus-visible:outline-black aria-pressed:bg-white aria-pressed:underline aria-pressed:decoration-hot aria-pressed:decoration-[3px] aria-pressed:underline-offset-4"
             >
               {words[item]}
             </button>

@@ -22,4 +22,4 @@ Empiezas en la Piana di Vetro, la Llanura de Cristal. Aguanta diez minutos y se 
 
 Mira tu equipo antes de elegir una mejora. La pantalla de nivel te dice qué objeto le falta a un arma, y elegir con eso en mente funciona mejor que coger lo que parece más fuerte.
 
-[Juégalo aquí mismo](../../games/#play-scorie), en el móvil o en el ordenador. La descarga ocupa unos 9 MB: con datos móviles, dale unos segundos.
+[Juégalo aquí mismo](../../games/#play-scorie), en el móvil o en el ordenador. La descarga ocupa unos 10 MB: con datos móviles, dale unos segundos.

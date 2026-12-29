@@ -3,8 +3,10 @@ import { GeistMono } from "geist/font/mono";
 import type { ReactNode } from "react";
 import { Shell } from "@/components/shell";
 import { site, siteUrl } from "@/lib/site";
+import { themeScript } from "@/lib/theme-script";
 import "@fontsource-variable/sofia-sans";
 import "@fontsource-variable/sofia-sans-extra-condensed";
+import "@fontsource-variable/roboto-mono";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -18,6 +20,8 @@ export const metadata: Metadata = {
     description: site.description,
     images: [{ url: `${siteUrl}/og.png`, width: 1200, height: 630 }],
   },
+  // The name under the icon on a phone.
+  appleWebApp: { capable: false, title: "pixeleet" },
   twitter: { card: "summary_large_image" },
 };
 
@@ -25,8 +29,9 @@ export const viewport: Viewport = { themeColor: "#c0c0c0", colorScheme: "dark" }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={GeistMono.variable}>
+    <html lang="en" className={GeistMono.variable} suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <Shell>{children}</Shell>
       </body>
     </html>

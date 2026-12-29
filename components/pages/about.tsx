@@ -16,9 +16,9 @@ export function About() {
       picture="computer"
       title={nav.about}
       index={
-        <dl className="border-b border-black">
+        <dl className="border-b border-line">
           {about.props.map(([label, value]) => (
-            <div key={label} className="flex min-h-10 items-center justify-between gap-4 border-t border-black px-4 py-1.5 leading-tight md:px-5">
+            <div key={label} className="flex min-h-10 items-center justify-between gap-4 border-t border-line px-4 py-1.5 leading-tight md:px-5">
               <dt>{label}</dt>
               <dd className="text-right font-bold">{value}</dd>
             </div>
@@ -26,10 +26,10 @@ export function About() {
         </dl>
       }
     >
-      <div className="grid shrink-0 overflow-hidden border-y border-black bg-hot sm:grid-cols-[minmax(0,1fr)_auto] lg:border-t-0">
+      <div className="grid shrink-0 overflow-hidden border-y border-line bg-hot sm:grid-cols-[minmax(0,1fr)_auto] lg:border-t-0">
         <h2 className="display px-4 pt-7 pb-7 [--size:clamp(3.25rem,14vw,4rem)] sm:self-center md:px-8 md:[--size:4.75rem]">{about.title}</h2>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset("/head.png")} alt="" width={450} height={582} className="h-64 w-full bg-black object-contain object-bottom pt-4 max-sm:border-t max-sm:border-black sm:h-full sm:min-h-80 sm:w-64 md:w-72 sm:border-l sm:border-black sm:px-4" />
+        <img src={asset("/head.png")} alt="" width={450} height={582} className="h-64 w-full bg-[#000] object-contain object-bottom pt-4 max-sm:border-t max-sm:border-line sm:h-full sm:min-h-80 sm:w-64 md:w-72 sm:border-l sm:border-line sm:px-4" />
       </div>
 
       <div className="shrink-0 px-4 py-8 md:px-8 md:py-10">
@@ -43,7 +43,7 @@ export function About() {
         </Link>
       </div>
 
-      <dl className="grid shrink-0 gap-px border-y border-black bg-black sm:grid-cols-2">
+      <dl className="grid shrink-0 gap-px border-y border-line bg-line sm:grid-cols-2">
         {about.beliefs.map(([title, text]) => (
           <div key={title} className="bg-white px-4 pt-5 pb-7 md:px-8 md:pt-6 md:pb-8">
             <dt className="display [--size:2.5rem]">{title}</dt>

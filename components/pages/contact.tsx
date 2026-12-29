@@ -20,9 +20,9 @@ export function Contact() {
           <h2 id="elsewhere" className="px-4 pb-2 font-bold md:px-5">
             {contact.find}
           </h2>
-          <ul className="border-b border-black">
+          <ul className="border-b border-line">
             {socials.map((social) => (
-              <li key={social.key} className="border-t border-black">
+              <li key={social.key} className="border-t border-line">
                 <a
                   href={social.href}
                   target="_blank"

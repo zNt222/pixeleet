@@ -1,6 +1,7 @@
 export const en = {
   nav: { home: "Home", games: "Our Games", guides: "Guides", tv: "YouTube", about: "About", contact: "Contact" },
   ui: {
+    dark: "Dark mode", light: "Light mode",
     language: "Language", start: "Start", play: "Play", surprise: "Surprise me", off: "Shut down",
     off1: "It's now safe to turn off", off2: "your computer.", off3: "Or click to keep playing",
     minimize: "Minimize to the desktop", maximize: "Maximize window", restore: "Restore window", close: "Close window",
@@ -14,9 +15,10 @@ export const en = {
     opening: "Opening", welcome: "Welcome back.", popup: "You asked for it.",
   },
   home: {
-    title: "Welcome home", intro: "You are in the home of The Pixeleet Society, a club of gamers since the early nineties. Here are our articles, the games we make, and guides to bring old consoles back to life. Take your time.",
+    intro: "You are in the home of The Pixeleet Society, a club of gamers since the early nineties. Here are our articles, the games we make, and guides to bring old consoles back to life. Take your time.",
     articles: "Articles", rest: "And the rest", recent: "Recent articles", count: "Articles" },
   games: {
+    article: "Read the article", shots: "Screenshots",
     intro: "Pick a cabinet, drop a coin and play. The coins are on us.", previous: "Previous game", next: "Next game",
     beta: "Beta", betaText: "All our games are still in beta. We keep updating them, and your feedback helps: tell us what works, what breaks and what's missing.", feedback: "Leave feedback",
     title: "Our games", now: "Play now", itch: "Page on itch.io", soon: "Coming soon", loading: "Loading", launch: "Launch game",

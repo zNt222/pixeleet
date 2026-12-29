@@ -32,7 +32,7 @@ const choose = (system: System) => {
 };
 
 const tool =
-  "raised flex min-h-11 items-center justify-center gap-2 bg-chrome px-3 font-bold whitespace-nowrap hover:bg-[#dcdcdc] focus-visible:-outline-offset-3 focus-visible:outline-black";
+  "raised flex min-h-11 items-center justify-center gap-2 bg-chrome px-3 font-bold whitespace-nowrap hover:bg-lift focus-visible:-outline-offset-3 focus-visible:outline-black";
 
 export const Address = ({ href }: { href: string }) => (
   <a href={href} target="_blank" rel="noreferrer">
@@ -65,7 +65,7 @@ export function Reader({ slug }: { slug: string }) {
   ] as const;
 
   const bar = (
-    <div data-noprint className="sticky top-0 z-10 flex shrink-0 gap-1 border-y border-black bg-chrome p-1 leading-tight text-black lg:border-t-0">
+    <div data-noprint className="sticky top-0 z-10 flex shrink-0 gap-1 border-y border-line bg-chrome p-1 leading-tight text-black lg:border-t-0">
       <div role="group" aria-label={words.os} className="grid min-w-0 flex-1 grid-cols-4 gap-1 md:flex-none">
         {systems.map((item) => (
           <button
@@ -110,7 +110,7 @@ export function Reader({ slug }: { slug: string }) {
       index={<ManualIndex label={words.index} current={slug} />}
       bar={bar}
     >
-      <div data-noprint style={{ background: guide.book.background }} className="grid shrink-0 place-items-center border-b border-black py-5">
+      <div data-noprint style={{ background: guide.book.background }} className="grid shrink-0 place-items-center border-b border-line py-5">
         <Drawing guide={guide} className="h-40 md:h-52" />
       </div>
 
@@ -136,7 +136,7 @@ export function Reader({ slug }: { slug: string }) {
           <h2>{words.tip}</h2>
           <p className="text-pretty">{rich(text.tip, guide.link)}</p>
 
-          <aside className="mt-10 border border-black bg-acid p-4 text-[1.0625rem] leading-snug text-pretty md:p-5">
+          <aside className="mt-10 border border-line bg-acid p-4 text-[1.0625rem] leading-snug text-pretty md:p-5">
             <strong className="display mb-1.5 block [--size:1.75rem]">{words.rule}</strong>
             {words.ruleText}
           </aside>
@@ -146,9 +146,9 @@ export function Reader({ slug }: { slug: string }) {
       <Link
         data-noprint
         href={`/guides/${next.slug}/`}
-        className="group mt-auto grid shrink-0 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] border-t border-black focus-visible:-outline-offset-4 focus-visible:outline-black"
+        className="group mt-auto grid shrink-0 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] border-t border-line focus-visible:-outline-offset-4 focus-visible:outline-black"
       >
-        <span style={{ background: next.book.background }} className="grid place-items-center border-r border-black py-4">
+        <span style={{ background: next.book.background }} className="grid place-items-center border-r border-line py-4">
           <Drawing guide={next} className="h-24 max-w-full md:h-28" />
         </span>
         <span className="self-center px-4 py-6 md:px-8">
@@ -202,7 +202,7 @@ function Command({ line, words }: { line: string; words: GuideWords }) {
             () => {},
           )
         }
-        className="raised m-1 min-w-24 bg-chrome px-3 font-sans font-bold text-black hover:bg-[#dcdcdc] focus-visible:-outline-offset-3 focus-visible:outline-black print:hidden"
+        className="raised m-1 min-w-24 bg-chrome px-3 font-sans font-bold text-black hover:bg-lift focus-visible:-outline-offset-3 focus-visible:outline-black print:hidden"
       >
         <span aria-live="polite">{copied ? words.copied : words.copy}</span>
       </button>

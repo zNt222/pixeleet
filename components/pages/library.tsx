@@ -25,7 +25,7 @@ export function Library() {
       index={<ManualIndex label={words.index} />}
       indexOnPhone={false}
     >
-      <ul aria-label={words.shelf} className="grid shrink-0 grid-cols-2 border-black pb-8 max-lg:border-t sm:grid-cols-3 lg:grid-cols-4">
+      <ul aria-label={words.shelf} className="grid shrink-0 grid-cols-2 border-line pb-8 max-lg:border-t sm:grid-cols-3 lg:grid-cols-4">
         {guides.map((guide) => (
           <li key={guide.slug} className="flex items-end px-3.5 pt-6 md:px-4 md:pt-7">
             <Link

@@ -14,6 +14,9 @@
   --color-hot: #ff6ac1; /* web pink */
   --color-acid: #ffe01b; /* the yellow panel of every page */
   --color-mute: #555555; /* dates and captions on white */
+  --color-line: #000000; /* the lines between things */
+  --color-lift: #dcdcdc; /* silver under the pointer */
+  --color-well: #e4e4e4; /* silver pressed in */
 
   /* The second part of each list covers Japanese and Chinese. */
   --font-sans: "Sofia Sans Variable", system-ui, "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -28,6 +31,10 @@
   :root {
     color-scheme: dark;
     --bar: 3rem; /* taskbar height */
+    --panel: var(--color-acid);
+    --edge-light: #fff;
+    --edge-dark: #4a4a4a;
+    --edge-low: #6d6d6d;
   }
   /* The desktop never scrolls. Windows do, on the inside. */
   html,
@@ -62,7 +69,7 @@
   }
 
   ::selection {
-    @apply bg-title text-white;
+    @apply bg-title text-[#fff];
   }
   :focus-visible {
     outline: 1px dotted var(--color-signal);
@@ -81,14 +88,64 @@
   }
 }
 
+/*
+  Dark mode. "Black" and "white" trade places, silver becomes slate, the yellow
+  panel goes dark with a yellow headline, and night falls on the sky.
+  Printed guides stay black on white.
+*/
+@media not print {
+  html[data-theme="dark"] {
+    --color-white: #171922;
+    --color-black: #eceef6;
+    --color-chrome: #2d303c;
+    --color-mute: #a4a9bb;
+    --color-line: #474b5b;
+    --color-lift: #3c404f;
+    --color-well: #22242e;
+    --panel: #20222d;
+    --edge-light: #5d6275;
+    --edge-dark: #0c0d12;
+    --edge-low: #0c0d12;
+  }
+  html[data-theme="dark"] .panel h1 {
+    color: var(--color-acid);
+  }
+  /* On the bright colours, words stay black. */
+  html[data-theme="dark"]
+    :is(
+      .bg-acid,
+      .bg-signal,
+      .bg-hot,
+      .link:hover,
+      .prose a:hover,
+      .hover\:bg-signal:hover,
+      .focus-visible\:bg-signal:focus-visible,
+      .aria-pressed\:bg-signal[aria-pressed="true"],
+      .group:hover .group-hover\:bg-signal,
+      .group:active .group-active\:bg-signal,
+      .group:focus-visible .group-focus-visible\:bg-signal
+    ) {
+    --color-black: #000;
+    --color-white: #fff;
+    --color-line: #000;
+    color: #000;
+  }
+  html[data-theme="dark"] :is(#sky, #sky-still) {
+    filter: brightness(0.3) saturate(0.85);
+  }
+}
+.panel {
+  background: var(--panel);
+}
+
 /* Bevels: one light edge, one dark edge, one pixel each. */
 @utility raised {
   border: 1px solid;
-  border-color: #fff #4a4a4a #4a4a4a #fff;
+  border-color: var(--edge-light) var(--edge-dark) var(--edge-dark) var(--edge-light);
 }
 @utility pressed {
   border: 1px solid;
-  border-color: #6d6d6d #fff #fff #6d6d6d;
+  border-color: var(--edge-low) var(--edge-light) var(--edge-light) var(--edge-low);
 }
 
 /* Headlines, like the ones in the magazines we grew up with. Set the size with [--size:3rem]. */
@@ -102,7 +159,7 @@
 
 @layer components {
   .button {
-    @apply raised inline-flex min-h-11 items-center justify-center gap-2.5 bg-chrome px-5 font-sans text-[1.0625rem] leading-tight font-bold text-black hover:bg-[#dcdcdc] active:pressed;
+    @apply raised inline-flex min-h-11 items-center justify-center gap-2.5 bg-chrome px-5 font-sans text-[1.0625rem] leading-tight font-bold text-black hover:bg-lift active:pressed;
   }
 }
 
@@ -187,7 +244,7 @@ dialog::backdrop {
   content: counter(step);
 }
 .prose code {
-  @apply bg-[#e4e4e4] px-1.5 py-0.5 font-mono text-[0.85em];
+  @apply bg-well px-1.5 py-0.5 font-mono text-[0.85em];
 }
 .prose pre {
   @apply overflow-x-auto bg-pane p-5 text-[1rem] leading-relaxed text-signal;
@@ -201,7 +258,7 @@ dialog::backdrop {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: auto;
-  scrollbar-color: #c0c0c0 #e4e4e4;
+  scrollbar-color: var(--color-chrome) var(--color-well);
 }
 
 /* ---------- Television ---------- */
@@ -273,31 +330,38 @@ html:has(.plain) body {
   outline: 2px solid #000;
 }
 
-/* A blog of 2010 with everything taken away. No colours, no boxes, one typeface. */
+/*
+  A blog of 2010 with everything taken away: one typewriter face, black on white.
+  Links, headlines that lead somewhere and bold words turn pink under the pointer.
+*/
 .plain-page {
-  max-width: 38rem;
+  max-width: 46rem;
   margin: 0 auto;
-  padding: clamp(2rem, 7vw, 4.5rem) 1.25rem 3rem;
-  font: 1.0625rem/1.6 Arial, Helvetica, "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", "PingFang SC", "Microsoft YaHei", sans-serif;
+  padding: clamp(2rem, 7vw, 5rem) 1.25rem 3rem;
+  font: 400 1rem/1.7 "Roboto Mono Variable", ui-monospace, "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", "PingFang SC", "Microsoft YaHei", monospace;
   overflow-wrap: break-word;
 }
 .plain-page a {
   text-decoration: underline;
-  text-underline-offset: 0.18em;
+  text-underline-offset: 0.25em;
 }
-.plain-page a:hover {
-  background: #000;
-  color: #fff;
+.plain-page :is(a, button, strong, b):hover {
+  color: var(--color-hot);
+}
+.plain-page :is(h1, h2, h3, strong, b, [aria-current], [aria-pressed="true"]) {
+  font-weight: 700;
 }
 .plain-page :is(h1, h2, h3) {
-  font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.35;
 }
 .plain-page h1 {
-  font-size: 1.75rem;
+  font-size: clamp(1.375rem, 5.6vw, 1.75rem);
 }
 .plain-page h2 {
-  font-size: 1.375rem;
+  font-size: 1.1875rem;
+}
+.plain-page h3 {
+  font-size: 1rem;
 }
 .plain-page :is(header, footer, article > h2) a:not(:hover) {
   text-decoration: none;
@@ -311,8 +375,10 @@ html:has(.plain) body {
 }
 .plain-page .plain-name {
   margin: 0;
-  font: 800 clamp(1.75rem, 8.4vw, 2.5rem) / 1 var(--font-sans);
-  letter-spacing: -0.03em;
+  font-size: clamp(1.375rem, 6.6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
 }
 .plain-page header p + p {
   margin-top: 0.75rem;
@@ -320,37 +386,33 @@ html:has(.plain) body {
 .plain-page :is(header, footer) ul {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 1.25rem;
+  column-gap: 1.5rem;
 }
 .plain-page :is(header, footer) :is(li > a, li > button) {
   display: inline-block;
   padding-block: 0.4rem; /* room for a thumb */
 }
-.plain-page :is([aria-current], [aria-pressed="true"]) {
-  font-weight: 700;
-}
-.plain-page footer button:hover {
-  text-decoration: underline;
-}
 .plain-page main {
-  margin-top: 1.75rem;
+  margin-top: 1.5rem;
   border-top: 1px solid #000;
   padding-top: 2.25rem;
 }
-.plain-page article + :is(article, nav),
+.plain-page article + article {
+  margin-top: 2.25rem;
+  border-top: 1px solid #ccc;
+  padding-top: 2.25rem;
+}
+.plain-page article + nav,
 .plain-page p + article {
   margin-top: 2.75rem;
 }
 .plain-page :is(article, article > div) > :is(h2, h3):not(:first-child),
 .plain-page section {
-  margin-top: 2rem;
-}
-.plain-page main > nav a:not(:hover) {
-  text-decoration: underline;
+  margin-top: 2.25rem;
 }
 .plain-page main :is(ul, ol) {
-  padding-left: 1.35rem;
-  list-style: disc;
+  padding-left: 1.6rem;
+  list-style: "- ";
 }
 .plain-page main ol {
   list-style: decimal;
@@ -363,7 +425,7 @@ html:has(.plain) body {
   list-style: none;
 }
 .plain-page :is(code, pre) {
-  font-family: "Courier New", monospace;
+  font-family: inherit;
   font-weight: 700;
   overflow-wrap: anywhere;
 }
@@ -378,11 +440,14 @@ html:has(.plain) body {
   border-left: 1px solid #000;
   padding-left: 1rem;
 }
+.plain-page figure {
+  margin-top: 1.25rem;
+}
 .plain-page footer {
   margin-top: 4rem;
   border-top: 1px solid #000;
   padding-top: 0.75rem;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
 }
 .plain-page footer ul {
   margin-top: 0;
@@ -395,19 +460,19 @@ html:has(.plain) body {
   text-transform: uppercase;
   letter-spacing: 0;
   text-shadow:
-    0.035em 0.035em 0 var(--color-acid),
+    0.035em 0.035em 0 var(--panel),
     0.085em 0.085em 0 var(--color-hot);
   animation: attract 1.8s steps(1) infinite;
 }
 @keyframes attract {
   33% {
     text-shadow:
-      0.035em 0.035em 0 var(--color-acid),
+      0.035em 0.035em 0 var(--panel),
       0.085em 0.085em 0 #3f7fd0;
   }
   66% {
     text-shadow:
-      0.035em 0.035em 0 var(--color-acid),
+      0.035em 0.035em 0 var(--panel),
       0.085em 0.085em 0 #fff;
   }
 }

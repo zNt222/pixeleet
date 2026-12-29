@@ -45,11 +45,16 @@ export function Home({ posts }: { posts: PostSummary[] }) {
       label="C:\Society\Home"
       status={`${home.count}: ${posts.length}`}
       picture="folder"
-      title={home.title}
-      intro={home.intro}
+      title={nav.home}
+      intro={
+        <>
+          <span className="block text-[1rem] font-bold">thepixeleetsociety</span>
+          <span className="mt-3 block">{home.intro}</span>
+        </>
+      }
       index={
         <Index
-          label={home.title}
+          label={nav.home}
           items={[
             { key: "games", name: nav.games, note: `${games.length}`, href: "/games/" },
             { key: "guides", name: nav.guides, note: `${guides.length}`, href: "/guides/" },
@@ -64,9 +69,9 @@ export function Home({ posts }: { posts: PostSummary[] }) {
       <Heading>{home.articles}</Heading>
       <Link
         href={`/blog/${lead.slug}/`}
-        className="group grid shrink-0 grid-cols-[minmax(0,1fr)] border-b border-black focus-visible:-outline-offset-4 focus-visible:outline-black md:grid-cols-[1.15fr_1fr]"
+        className="group grid shrink-0 grid-cols-[minmax(0,1fr)] border-b border-line focus-visible:-outline-offset-4 focus-visible:outline-black md:grid-cols-[1.15fr_1fr]"
       >
-        <Poster post={lead} className="aspect-[16/9] max-md:border-b max-md:border-black md:aspect-auto md:h-72 md:border-r md:border-black" />
+        <Poster post={lead} className="aspect-[16/9] max-md:border-b max-md:border-line md:aspect-auto md:h-72 md:border-r md:border-line" />
         <span className="block px-4 pt-4 pb-6 md:self-center md:px-7">
           <Details post={lead} />
           <h3 className="display mt-1.5 [--size:2.75rem]">
@@ -76,11 +81,11 @@ export function Home({ posts }: { posts: PostSummary[] }) {
         </span>
       </Link>
       {/* One-pixel gaps over black make the lines between the tiles. */}
-      <ul className="grid shrink-0 gap-px border-b border-black bg-black sm:grid-cols-2">
+      <ul className="grid shrink-0 gap-px border-b border-line bg-line sm:grid-cols-2">
         {others.map((post) => (
-          <li key={post.slug} className="bg-white">
+          <li key={post.slug} className="bg-white sm:last:odd:col-span-2">
             <Link href={`/blog/${post.slug}/`} className="group flex h-full focus-visible:-outline-offset-4 focus-visible:outline-black">
-              <Poster post={post} className="w-28! shrink-0 border-r border-black" />
+              <Poster post={post} className="w-28! shrink-0 border-r border-line" />
               <span className="block min-w-0 px-4 py-4">
                 <Details post={post} />
                 <h3 className="display mt-1 [--size:1.75rem]">
@@ -94,12 +99,12 @@ export function Home({ posts }: { posts: PostSummary[] }) {
 
       <Heading href="/games/">{nav.games}</Heading>
       {/* A shelf that scrolls sideways. A click opens the game at once. */}
-      <ul className="shelf-row flex shrink-0 gap-3 overflow-x-auto border-b border-black bg-pane px-4 py-5 md:px-7">
+      <ul className="shelf-row flex shrink-0 gap-3 overflow-x-auto border-b border-line bg-pane px-4 py-5 md:px-7">
         {games.map((game) => (
           <li key={game.slug} className="w-44 shrink-0 snap-start">
             <Link href={`/games/#play-${game.slug}`} aria-label={`${words.now}: ${game.title}`} className="group block text-ink">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={asset(game.cover.src)} alt="" loading="lazy" className="block aspect-[5/4] w-full border border-black object-cover group-hover:outline-4 group-hover:outline-signal" />
+              <img src={asset(game.cover.src)} alt="" loading="lazy" className="block aspect-[5/4] w-full border border-line object-cover group-hover:outline-4 group-hover:outline-signal" />
               <span className="mt-2 block truncate font-bold group-hover:text-signal">{game.title}</span>
               <span className="block truncate text-[1rem] leading-tight">{game.genre && pick(game.genre, lang)}</span>
             </Link>
@@ -108,7 +113,7 @@ export function Home({ posts }: { posts: PostSummary[] }) {
       </ul>
 
       <Heading>{home.rest}</Heading>
-      <ul className="grid shrink-0 gap-px border-b border-black bg-black sm:grid-cols-2">
+      <ul className="grid shrink-0 gap-px border-b border-line bg-line sm:grid-cols-2">
         {rest.map(({ key, href, icon, text }) => (
           <li key={key} className="bg-white">
             <Link href={href} className="group flex h-full items-start gap-4 px-4 py-4 focus-visible:-outline-offset-4 focus-visible:outline-black md:px-5">
@@ -131,7 +136,7 @@ export function Home({ posts }: { posts: PostSummary[] }) {
 /** The band that opens each part of the page. */
 function Heading({ children, href }: { children: string; href?: string }) {
   return (
-    <h2 className="display shrink-0 border-b border-black bg-signal px-4 py-2.5 [--size:2rem] md:px-7">
+    <h2 className="display shrink-0 border-b border-line bg-signal px-4 py-2.5 [--size:2rem] md:px-7">
       {href ? (
         <Link href={href} className="underline decoration-2 underline-offset-4 hover:no-underline">
           {children}

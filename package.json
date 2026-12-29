@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource-variable/roboto-mono": "^6.0.1",
     "@fontsource-variable/sofia-sans": "^6.0.0",
     "@fontsource-variable/sofia-sans-extra-condensed": "^6.0.0",
     "geist": "^1.10.0",

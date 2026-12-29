@@ -17,7 +17,7 @@ export const it: Legal = {
   privacyText: [
     ["Chi tratta i tuoi dati", "The Pixeleet Society. Per domande o richieste scrivi a {email}."],
     ["In breve", "Niente account, pubblicità, statistiche o profilazione. Non usiamo cookie di tracciamento."],
-    ["Cosa resta sul tuo dispositivo", "Il browser ricorda la lingua, se lo sfondo è in pausa, se hai disabilitato i pop-up, che hai accettato questi testi durante la visita e i salvataggi dei giochi. Sono informazioni necessarie al funzionamento del sito e non ci vengono inviate. Puoi cancellarle dalle impostazioni del browser."],
+    ["Cosa resta sul tuo dispositivo", "Il browser ricorda la lingua, se lo sfondo è in pausa, se hai disabilitato i pop-up, se usi la modalità scura, che hai accettato questi testi durante la visita e i salvataggi dei giochi. Sono informazioni necessarie al funzionamento del sito e non ci vengono inviate. Puoi cancellarle dalle impostazioni del browser."],
     ["Quando ci scrivi", "Il modulo contatti prepara un messaggio nella tua app di posta. Se lo invii, riceviamo nome, indirizzo e testo, e li usiamo solo per risponderti. Li conserviamo per il tempo necessario alla conversazione."],
     ["Hosting", "Il sito è ospitato su GitHub Pages. GitHub può registrare dati tecnici come l'indirizzo IP per motivi di sicurezza, secondo la propria informativa, e può trattarli fuori dall'Unione Europea."],
     ["YouTube e Google", "I video si caricano solo quando ne avvii uno, nella modalità con privacy avanzata di YouTube. Da quel momento Google riceve dati tecnici come il tuo indirizzo IP. Anche Cat Tower Climb, quando lo apri, carica un carattere tipografico da Google."],

@@ -22,4 +22,4 @@ Si comincia dalla Piana di Vetro. Resisti dieci minuti e si apre la Città Morta
 
 Guarda la tua build prima di scegliere un potenziamento. La schermata di livello ti dice quale oggetto manca a un'arma, e scegliere con quello in testa funziona meglio che prendere la cosa più forte.
 
-[Giocalo qui](../../games/#play-scorie), dal telefono o dal computer. Il download è di circa 9 MB: con i dati mobili dagli qualche secondo.
+[Giocalo qui](../../games/#play-scorie), dal telefono o dal computer. Il download è di circa 10 MB: con i dati mobili dagli qualche secondo.

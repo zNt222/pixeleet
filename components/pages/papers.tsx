@@ -22,7 +22,7 @@ export function Papers({ document }: { document: Document }) {
         />
       }
     >
-      <article className="border-black px-4 pt-6 pb-12 max-lg:border-t md:px-12 md:pt-9 md:pb-16">
+      <article className="border-line px-4 pt-6 pb-12 max-lg:border-t md:px-12 md:pt-9 md:pb-16">
         <div className="prose">
           {sections(words, document).map((section) => (
             <section key={section.title} className="first:[&_h2]:mt-0!">

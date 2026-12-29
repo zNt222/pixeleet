@@ -24,6 +24,10 @@ export type Game = {
   slug: string;
   title: string;
   description: Text;
+  /** A second paragraph: what there is to do. */
+  more?: Text;
+  /** The article about it: the name of its file in /content/blog. */
+  post?: string;
   genre?: Text;
   controls?: Text;
   characters?: Text;
@@ -33,7 +37,7 @@ export type Game = {
   cover: { src: string; alt: string };
   /** The colours of its cabinet: the body, and the edges and sign. */
   cabinet?: { body: string; trim: string };
-  shots?: { src: string; alt: string }[];
+  shots?: { src: string; alt: string; width: number; height: number }[];
   itchUrl?: string;
   embed?: { src: string; mode: "page" | "launch"; ratio: number };
 };
@@ -50,6 +54,15 @@ export const games: Game[] = [
       ja: "バンカーの扉が開く。荒野は空っぽではない。誰が出るかを選び、武器が勝手に撃つあいだ動き続け、あと1分生き延びられるだけのビルドを組み上げよう。",
       ru: "Дверь бункера открывается, а пустошь не пуста. Выберите, кто выйдет, двигайтесь, пока оружие стреляет само, и соберите то, с чем можно продержаться ещё минуту.",
     },
+    more: {
+      en: "Nine survivors, each with a weapon and a habit of their own, and three maps that open one after the other: hold out ten minutes on the Glass Plain to reach the Dead City, and then the Crater. The coins you pick up unlock whoever is still missing.",
+      it: "Nove sopravvissuti, ognuno con la sua arma e le sue manie, e tre mappe che si aprono una dopo l'altra: resisti dieci minuti nella Piana di Vetro per arrivare alla Città Morta, e poi al Cratere. Con le monete raccolte sblocchi chi manca ancora.",
+      es: "Nueve supervivientes, cada uno con su arma y sus manías, y tres mapas que se abren uno tras otro: aguanta diez minutos en la Llanura de Cristal para llegar a la Ciudad Muerta, y después al Cráter. Con las monedas desbloqueas a quienes faltan.",
+      zh: "九名幸存者，各有各的武器和脾气；三张地图依次开放：在玻璃平原坚持十分钟，就能进入死城，然后是陨石坑。收集的金币可以解锁其余角色。",
+      ja: "9人の生存者は、それぞれ武器もクセも違います。3つのマップは順番に開放。ガラスの平原で10分耐えれば死の街へ、その先はクレーターへ。集めたコインで残りの仲間を解放しましょう。",
+      ru: "Девять выживших, у каждого свое оружие и свои причуды, и три карты, которые открываются по очереди: продержитесь десять минут на Стеклянной равнине, чтобы попасть в Мертвый город, а затем в Кратер. За монеты открываются остальные герои.",
+    },
+    post: "scorie",
     genre: { en: "Survival action", it: "Azione, sopravvivenza", es: "Acción y supervivencia", zh: "生存动作", ja: "サバイバルアクション", ru: "Экшен на выживание" },
     controls: { en: "One finger is enough", it: "Basta un dito", es: "Basta con un dedo", zh: "一根手指就够", ja: "指一本でOK", ru: "Хватит одного пальца" },
     characters: "9",
@@ -61,8 +74,8 @@ export const games: Game[] = [
       alt: "[SCOR(i)E]: a man with sunglasses and a chain faces the horde at sunset, ruined city behind him",
     },
     shots: [
-      { src: "/games/scorie-1.jpg", alt: "A survivor and two dachshunds fighting raiders and rats across cracked desert ground" },
-      { src: "/games/scorie-2.jpg", alt: "Character selection: Franco, Cugino, Jims, Tiziano, Diego and four more still locked" },
+      { src: "/games/scorie-1.jpg", alt: "A survivor and two dachshunds fighting raiders and rats across cracked desert ground", width: 476, height: 852 },
+      { src: "/games/scorie-2.jpg", alt: "Character selection: Franco, Cugino, Jims, Tiziano, Diego and four more still locked", width: 477, height: 851 },
     ],
     itchUrl: "https://thepixeleetsociety.itch.io/scorie",
     embed: { src: "/play/scorie/index.html", mode: "page", ratio: 9 / 16 },
@@ -78,12 +91,25 @@ export const games: Game[] = [
       ja: "テレビ制作会社を経営しよう。作家と、エゴと、いつも足りない予算。何としても番組を放送にこぎつけよう。イタリア語版。",
       ru: "Управляйте телевизионной студией: авторы, амбиции и вечная нехватка денег. Выпустите передачу в эфир любой ценой. На итальянском.",
     },
+    more: {
+      en: "Build the writers' room, the casting office and the studio, hire tired authors and fake-smiling talents, then choose between two proposals, one worse than the other. There are over a hundred mishaps, twelve hands-on challenges and a producer who says there is no money.",
+      it: "Costruisci stanza autori, casting e studio, assumi autori con le occhiaie e talent dal sorriso falso, poi scegli tra due proposte, una peggio dell'altra. Ci sono più di cento imprevisti, dodici prove da giocare in prima persona e un produttore che ripete che non ci sono soldi.",
+      es: "Construye la sala de guionistas, el casting y el plató, contrata autores con ojeras y talentos de sonrisa falsa, y elige entre dos propuestas, a cual peor. Hay más de cien imprevistos, doce pruebas que juegas tú y un productor que repite que no hay dinero.",
+      zh: "建造编剧室、选角室和演播厅，雇用顶着黑眼圈的编剧和假笑的艺人，再从两个一个比一个糟的提案里挑一个。游戏里有一百多种突发状况、十二种亲自上手的挑战，还有一位总说没钱的制片人。",
+      ja: "作家部屋、キャスティング室、スタジオを建て、目の下にクマのある作家と作り笑いのタレントを雇い、どちらもひどい2つの企画から1つを選びます。100を超えるトラブル、自分で挑む12種類のミニゲーム、そして「金がない」が口ぐせのプロデューサーが待っています。",
+      ru: "Постройте комнату авторов, кастинг и студию, наймите уставших сценаристов и звезд с фальшивой улыбкой, а потом выберите одну из двух идей, одна хуже другой. Больше сотни происшествий, двенадцать испытаний, которые вы проходите сами, и продюсер, который твердит, что денег нет.",
+    },
     cabinet: { body: "#2b4a9b", trim: "#ffcf4a" },
     genre: { en: "Management", it: "Gestionale", es: "Gestión", zh: "经营模拟", ja: "経営シミュレーション", ru: "Стратегия, менеджмент" },
     languages: "IT",
     size: "2 MB",
     cover: { src: "/games/mecojo.jpg", alt: "MECOJO PRODUCTION: ten odd pixel characters in front of a television studio" },
     itchUrl: "https://thepixeleetsociety.itch.io/mecojo-production",
+    shots: [
+      { src: "/games/mecojo-1.jpg", alt: "The studio seen from above, full of rooms, authors and complaints", width: 1200, height: 675 },
+      { src: "/games/mecojo-2.jpg", alt: "The audience queueing at the entrance", width: 1200, height: 675 },
+      { src: "/games/mecojo-3.jpg", alt: "The ratings after a show has aired", width: 1200, height: 675 },
+    ],
     embed: { src: "/play/mecojo/index.html", mode: "page", ratio: 16 / 9 },
   },
   {
@@ -97,11 +123,23 @@ export const games: Game[] = [
       ja: "ねこ一匹と、果てしないキャットタワー。棚から棚へ飛び移り、コインを集め、下を見ないように。",
       ru: "Один кот и бесконечная когтеточка. Прыгайте с полки на полку, собирайте монеты и старайтесь не смотреть вниз.",
     },
+    more: {
+      en: "Some shelves move, some coins sit just out of reach, and the tower always goes a little higher than you did last time. Every day brings a new challenge, and the shop takes the coins you bring back. A run lasts a minute, or that is what you tell yourself.",
+      it: "Alcune mensole si muovono, certe monete stanno appena fuori portata e la torre va sempre un po' più su dell'ultima volta. Ogni giorno c'è una sfida nuova, e nel negozio spendi le monete che riporti giù. Una partita dura un minuto, o almeno è quello che ti racconti.",
+      es: "Algunas baldas se mueven, ciertas monedas quedan justo fuera de alcance y la torre siempre sube un poco más que la última vez. Cada día hay un reto nuevo, y en la tienda gastas las monedas que traes. Una partida dura un minuto, o eso te dices.",
+      zh: "有的搁板会移动，有的金币刚好够不着，而塔总比上次再高一点。每天都有新挑战，带回来的金币可以在商店里花掉。一局只要一分钟，至少你是这么告诉自己的。",
+      ja: "動く棚、あと少しで届かないコイン、そして前回より必ず少し高いタワー。毎日新しいチャレンジがあり、持ち帰ったコインはショップで使えます。1プレイは1分。少なくとも、自分にはそう言い聞かせます。",
+      ru: "Одни полки движутся, до других монет чуть-чуть не дотянуться, а башня всегда немного выше, чем в прошлый раз. Каждый день новое испытание, а монеты можно потратить в магазине. Одна попытка длится минуту, по крайней мере так вы себе говорите.",
+    },
     cabinet: { body: "#128a84", trim: "#ff9b3d" },
     genre: { en: "Platformer", it: "Platform", es: "Plataformas", zh: "平台跳跃", ja: "プラットフォーム", ru: "Платформер" },
     size: "11 MB",
     cover: { src: "/games/cat-tower-climb.jpg", alt: "Cat Tower Climb: a ginger cat sitting on a shelf high above the clouds" },
     itchUrl: "https://thepixeleetsociety.itch.io/cat-tower-climb",
+    shots: [
+      { src: "/games/cat-tower-climb-1.jpg", alt: "The cat climbing past shelves and coins above the city", width: 508, height: 1100 },
+      { src: "/games/cat-tower-climb-2.jpg", alt: "The title screen, with the daily challenge", width: 508, height: 1100 },
+    ],
     embed: { src: "/play/cat-tower-climb/index.html", mode: "page", ratio: 9 / 16 },
   },
   {
@@ -115,10 +153,23 @@ export const games: Game[] = [
       ja: "夜の街、黒いフード、手の届くすべての Wi-\u2060Fi。通りを歩き、端末を見つけ、入り込め。",
       ru: "Ночной город, чёрный капюшон и каждый Wi-\u2060Fi в пределах досягаемости. Бродите по улицам, ищите терминалы, входите.",
     },
+    more: {
+      en: "Guards and cameras show their field of view on the ground: stay out of it, get close to the signal and take out your handheld. At the end of the level the power goes, the visor comes down and somebody very small is waiting for you.",
+      it: "Guardie e telecamere mostrano a terra il loro campo visivo: restane fuori, avvicinati al segnale e tira fuori il palmare. A fine livello salta la corrente, cala il visore e c'è qualcuno di molto piccolo che ti aspetta.",
+      es: "Guardias y cámaras muestran en el suelo su campo de visión: no entres en él, acércate a la señal y saca tu dispositivo. Al final del nivel se va la luz, baja el visor y alguien muy pequeño te espera.",
+      zh: "守卫和摄像头的视野会显示在地面上：避开它们，靠近信号，掏出掌上设备。关卡结束时电力中断，目镜落下，有个非常小的家伙在等你。",
+      ja: "警備員とカメラの視界は地面に表示されます。そこを避け、信号に近づき、端末を取り出しましょう。レベルの終わりに停電し、バイザーが下り、とても小さな誰かが待っています。",
+      ru: "Поле зрения охранников и камер видно на земле: не попадайте в него, подойдите к сигналу и достаньте карманный компьютер. В конце уровня гаснет свет, опускается визор, и вас ждет кто-то очень маленький.",
+    },
+    post: "nighthack",
     cover: { src: "/games/nighthack.jpg", alt: "NIGHThack: the title drawn in letters and symbols, over a city at night" },
     cabinet: { body: "#1b1c26", trim: "#e8a04c" },
     genre: { en: "Hacking, exploration", it: "Hacking, esplorazione", es: "Hacking y exploración", zh: "黑客、探索", ja: "ハッキング、探索", ru: "Хакинг, исследование" },
     size: "48 MB",
+    shots: [
+      { src: "/games/nighthack-1.jpg", alt: "The title screen: the city drawn in letters and symbols", width: 960, height: 540 },
+      { src: "/games/nighthack-2.jpg", alt: "The first mission, called First network", width: 960, height: 540 },
+    ],
     embed: { src: "/play/nighthack/index.html", mode: "launch", ratio: 16 / 9 },
   },
   {
@@ -132,11 +183,25 @@ export const games: Game[] = [
       ja: "まずは自動で撃つタワーでパブを守る。次はメタラーの軍団を率いて、何百人もの兵士を蹴散らし、敵の基地へ。イタリア語版。",
       ru: "Сначала вы защищаете паб: башни стреляют сами. Потом ведёте армию металлистов против сотен солдат, до самой их базы. На итальянском.",
     },
+    more: {
+      en: "You defend La Borchia with beer taps, amplifiers, keg launchers and a Tesla guitar, against soldiers who arrive on foot, then on sidecars, then on dinosaurs. When the pub has become a fortress you march: ten levels, new troops to unlock, and a song of ours setting the beat.",
+      it: "Difendi La Borchia con spillatrici, amplificatori, lanciafusti e una Chitarra Tesla, contro soldati che arrivano a piedi, poi in sidecar, poi sui dinosauri. Quando il pub è diventato una fortezza si marcia: dieci livelli, truppe da sbloccare e una nostra canzone a dare il tempo.",
+      es: "Defiendes La Borchia con grifos de cerveza, amplificadores, lanzabarriles y una guitarra Tesla, contra soldados que llegan a pie, luego en sidecar y luego en dinosaurio. Cuando el pub ya es una fortaleza, se marcha: diez niveles, tropas por desbloquear y una canción nuestra marcando el ritmo.",
+      zh: "用啤酒机、音箱、酒桶发射器和特斯拉吉他守卫 La Borchia，敌人先是步行，然后坐挎斗摩托，最后骑着恐龙来。酒吧变成堡垒后就该出征了：十个关卡、可解锁的部队，还有一首我们自己的歌打着节拍。",
+      ja: "ビールサーバー、アンプ、樽ランチャー、テスラギターで La Borchia を守ります。敵は徒歩で、次はサイドカーで、やがて恐竜に乗って到来。パブが要塞になったら進軍です。10レベル、解放できる部隊、そしてリズムを刻むのは私たちの曲。",
+      ru: "Вы защищаете La Borchia пивными кранами, усилителями, кегометами и гитарой Теслы от солдат, которые приходят пешком, потом приезжают на мотоциклах с коляской, потом верхом на динозаврах. Когда паб становится крепостью, начинается поход: десять уровней, новые отряды и наша песня, задающая ритм.",
+    },
+    post: "rising-of-the-qg",
     cabinet: { body: "#4a1f6b", trim: "#ffb620" },
     genre: { en: "Tower defense, action", it: "Tower defense, azione", es: "Tower defense, acción", zh: "塔防、动作", ja: "タワーディフェンス、アクション", ru: "Tower defense, экшен" },
     languages: "IT",
     size: "5 MB",
     cover: { src: "/games/rising-of-the-qg.jpg", alt: "RISING of the QG: an army of long-haired metalheads faces rows of soldiers in black at sunset" },
+    shots: [
+      { src: "/games/rising-of-the-qg-1.jpg", alt: "Soldiers marching towards the pub, between two beer taps", width: 508, height: 1100 },
+      { src: "/games/rising-of-the-qg-2.jpg", alt: "Choosing a defence: beer tap, amplifier, keg launcher or Tesla guitar", width: 508, height: 1100 },
+      { src: "/games/rising-of-the-qg-3.jpg", alt: "Metalheads meeting a horde in the canyon", width: 508, height: 1100 },
+    ],
     embed: { src: "/play/rising-of-the-qg/index.html", mode: "page", ratio: 9 / 16 },
   },
   {
@@ -150,12 +215,26 @@ export const games: Game[] = [
       ja: "5対5、または全員が敵。エアガンと迷彩を選び、ラウンド制でフィールドへ。",
       ru: "Пять на пять или каждый сам за себя. Выберите привод и камуфляж и выходите на поле по раундам.",
     },
+    more: {
+      en: "Four fields to learn, from the Woods to the Temple, at the time of day you like. Missions earn you tokens for the armoury and the outfit room, and the Community playground is there for when you just want to look around. Teammates and opponents are simulated, so you can play alone.",
+      it: "Quattro campi da imparare, dal Bosco al Tempio, all'ora del giorno che preferisci. Con le missioni guadagni gettoni per armeria e outfit, e il Community playground è lì per quando vuoi solo guardarti intorno. Compagni e avversari sono simulati, quindi puoi giocare da solo.",
+      es: "Cuatro campos que aprender, del Bosque al Templo, a la hora del día que prefieras. Las misiones dan fichas para la armería y la ropa, y el Community playground está ahí para cuando solo quieras pasear. Compañeros y rivales son simulados, así que puedes jugar solo.",
+      zh: "四张地图等你熟悉，从树林到神庙，时间由你选。完成任务可获得代币，用于军械库和服装；只想逛逛时，还有 Community playground。队友和对手都是模拟的，可以独自游玩。",
+      ja: "森から神殿まで4つのフィールドを、好きな時間帯で。ミッションで得たトークンは武器庫と衣装に使えます。ただ歩き回りたいときは Community playground へ。味方も敵もシミュレーションなので、一人で遊べます。",
+      ru: "Четыре поля, от Леса до Храма, в любое время суток. За задания дают жетоны для оружейной и гардероба, а Community playground ждет тех, кто хочет просто осмотреться. Союзники и противники управляются компьютером, так что можно играть одному.",
+    },
+    post: "airsoft-arena",
     cabinet: { body: "#3c4a2c", trim: "#ff7a1a" },
     genre: { en: "Tactical, 5 against 5", it: "Tattico, 5 contro 5", es: "Táctico, 5 contra 5", zh: "战术，5 对 5", ja: "タクティカル、5対5", ru: "Тактика, 5 на 5" },
     languages: "IT",
     size: "72 MB",
     cover: { src: "/games/airsoft-arena.jpg", alt: "Airsoft Arena: players in masks and camouflage lined up in a warehouse" },
     itchUrl: "https://thepixeleetsociety.itch.io/airsoft-arena",
+    shots: [
+      { src: "/games/airsoft-arena-1.jpg", alt: "Three players crossing the Woods", width: 756, height: 600 },
+      { src: "/games/airsoft-arena-2.jpg", alt: "A round in the Woods", width: 756, height: 600 },
+      { src: "/games/airsoft-arena-3.jpg", alt: "The lobby, in the warehouse", width: 1134, height: 900 },
+    ],
     embed: { src: "/play/airsoft-arena/index.html", mode: "launch", ratio: 16 / 9 },
   },
   {
@@ -169,12 +248,23 @@ export const games: Game[] = [
       ja: "インカメラをオンにして、空中に楽器を描き、手で演奏しよう。線は弦、円は太鼓。映像はスマホの外に出ません。イタリア語版。",
       ru: "Включите фронтальную камеру, нарисуйте инструмент в воздухе и играйте на нём руками. Линия — это струна, круг — барабан. Изображение не покидает телефон. На итальянском.",
     },
+    more: {
+      en: "A rectangle becomes a row of keys, a curve a ribbon of sound, a triangle rings like metal. Record a loop, add a clap by clapping your hands, or try the timed challenge. No camera at hand? You can draw and play straight on the screen.",
+      it: "Un rettangolo diventa una fila di tasti, una curva un nastro di suono, un triangolo risuona come il metallo. Registra un loop, aggiungi un clap battendo le mani o prova la sfida a tempo. Niente fotocamera? Puoi disegnare e suonare direttamente sullo schermo.",
+      es: "Un rectángulo se convierte en teclas, una curva en una cinta de sonido, un triángulo suena a metal. Graba un loop, añade una palmada dando palmas o prueba el reto contrarreloj. ¿Sin cámara? Puedes dibujar y tocar en la pantalla.",
+      zh: "矩形变成一排琴键，曲线是一条声音丝带，三角形发出金属声。你可以录制循环，拍手加入掌声，或尝试限时挑战。没有摄像头？直接在屏幕上画和演奏也行。",
+      ja: "四角は鍵盤に、曲線は音のリボンに、三角は金属の響きに。ループを録音したり、手をたたいてクラップを加えたり、タイムチャレンジに挑んだり。カメラがなくても、画面に直接描いて演奏できます。",
+      ru: "Прямоугольник становится клавишами, кривая — лентой звука, треугольник звенит как металл. Запишите луп, добавьте хлопок, хлопнув в ладоши, или попробуйте испытание на время. Нет камеры? Рисуйте и играйте прямо на экране.",
+    },
     cabinet: { body: "#23282b", trim: "#7dffa8" },
     genre: { en: "Music", it: "Musica", es: "Música", zh: "音乐", ja: "音楽", ru: "Музыка" },
     controls: { en: "Hands and camera", it: "Mani e fotocamera", es: "Manos y cámara", zh: "双手和摄像头", ja: "手とカメラ", ru: "Руки и камера" },
     languages: "IT",
     size: "18 MB",
     cover: { src: "/games/airchiller.jpg", alt: "airchilleR: a hand traced in green plucks a string drawn in the air" },
+    shots: [
+      { src: "/games/airchiller-1.jpg", alt: "Strings, drums and a triangle drawn on the screen, ready to play", width: 508, height: 1100 },
+    ],
     embed: { src: "/play/airchiller/index.html", mode: "page", ratio: 9 / 16 },
   },
 ];

@@ -11,10 +11,10 @@ import { videos, type System } from "@/lib/videos";
 
 /** Each system has its own case, like in a real pile of games. */
 const cases: Record<System, { box: string; band: string }> = {
-  PSP: { box: "bg-[#e6e6ec] text-black", band: "bg-black text-white" },
-  GBA: { box: "bg-[#5b3fb0] text-white", band: "bg-[#d8d0f5] text-black" },
-  PS2: { box: "bg-[#10207a] text-white", band: "bg-black text-white" },
-  PS3: { box: "bg-[#17181d] text-white", band: "bg-[#c0c0c0] text-black" },
+  PSP: { box: "bg-[#e6e6ec] text-[#000]", band: "bg-[#000] text-[#fff]" },
+  GBA: { box: "bg-[#5b3fb0] text-[#fff]", band: "bg-[#d8d0f5] text-[#000]" },
+  PS2: { box: "bg-[#10207a] text-[#fff]", band: "bg-[#000] text-[#fff]" },
+  PS3: { box: "bg-[#17181d] text-[#fff]", band: "bg-[#c0c0c0] text-[#000]" },
 };
 
 /** How far each case sticks out, in pixels. Nobody piles games straight. */
@@ -110,7 +110,7 @@ export function Television() {
                     tune(index, true);
                     set.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
                   }}
-                  className={`flex w-full items-stretch border border-black text-left text-[1rem] leading-none font-semibold transition-transform duration-150 hover:-translate-x-1.5 focus-visible:-outline-offset-3 aria-pressed:-translate-x-2.5 aria-pressed:outline aria-pressed:outline-2 aria-pressed:-outline-offset-2 aria-pressed:outline-hot max-md:min-h-11 md:min-h-[2.1875rem] ${look.box}`}
+                  className={`flex w-full items-stretch border border-line text-left text-[1rem] leading-none font-semibold transition-transform duration-150 hover:-translate-x-1.5 focus-visible:-outline-offset-3 aria-pressed:-translate-x-2.5 aria-pressed:outline aria-pressed:outline-2 aria-pressed:-outline-offset-2 aria-pressed:outline-hot max-md:min-h-11 md:min-h-[2.1875rem] ${look.box}`}
                 >
                   <span className={`grid w-10 shrink-0 place-items-center text-[0.875rem] font-bold ${look.band}`}>{item.system}</span>
                   <span className="min-w-0 flex-1 self-center truncate px-2.5 py-1">{item.title}</span>
@@ -120,19 +120,19 @@ export function Television() {
             );
           })}
         </ul>
-          <div className="h-2.5 border border-black bg-[#8a5a30]" aria-hidden />
+          <div className="h-2.5 border border-line bg-[#8a5a30]" aria-hidden />
         </section>
       }
     >
       <div className="mx-auto flex w-full flex-1 flex-col justify-center px-2 py-4 sm:p-7 lg:max-w-[max(36rem,calc((100svh-23rem)*1.78))]">
       <div ref={set} className="raised scroll-mt-3 bg-chrome p-2 text-black sm:p-3.5">
         <div className="pressed bg-[#1b1c22] p-2 sm:p-3">
-          <div data-playing={playing || undefined} className="tube relative aspect-video overflow-hidden bg-black">
+          <div data-playing={playing || undefined} className="tube relative aspect-video overflow-hidden bg-[#000]">
             {video ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" className="absolute inset-0 size-full object-cover" />
             ) : (
-              <div className="absolute inset-0 grid grid-cols-[auto_1fr] items-end gap-4 bg-black sm:gap-8">
+              <div className="absolute inset-0 grid grid-cols-[auto_1fr] items-end gap-4 bg-[#000] sm:gap-8">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={asset("/head.png")} alt="" className="h-[88%] max-h-full self-end pl-[6%]" style={{ height: "100%", objectFit: "contain", objectPosition: "bottom" }} />
                 <p className="self-center pr-4 font-mono text-[clamp(0.9375rem,2.6vw,1.375rem)] leading-snug text-signal">
@@ -172,7 +172,7 @@ export function Television() {
 
         <div className="mt-2.5 flex items-center gap-3 sm:mt-3.5 sm:gap-5">
           <div className="grille hidden h-9 w-20 lg:block" aria-hidden />
-          <p role="status" className="pressed min-w-0 flex-1 truncate bg-black px-3 py-1.5 font-mono text-[0.9375rem] text-signal">
+          <p role="status" className="pressed min-w-0 flex-1 truncate bg-[#000] px-3 py-1.5 font-mono text-[0.9375rem] text-signal">
             {video ? `${number} ${video.title}` : tv.title}
           </p>
           <div className="flex gap-1.5">

@@ -116,55 +116,63 @@ export function Games() {
               onClick: () => setIndex(i),
             }))}
           />
-          <Beta className="border-b border-black lg:px-5" />
+          <Beta className="border-b border-line lg:px-5" />
         </>
       }
       indexOnPhone={false}
     >
       <Arcade games={games} index={index} onIndex={setIndex} zoom={zoom} onZoom={setZoom} onPlay={(item) => open({ game: item })} />
 
-      <article className="grid shrink-0 gap-x-10 gap-y-6 px-4 pt-5 pb-7 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:px-8 md:pt-6 md:pb-8 lg:flex-1">
+      <article className="grid shrink-0 content-start gap-x-10 gap-y-6 px-4 pt-5 pb-7 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:px-8 md:pt-6 md:pb-8 lg:flex-1">
         <div>
           <div aria-live="polite">
             <h2 className="display [--shrink:1] [--size:clamp(2.75rem,12vw,3.5rem)] md:[--size:4rem]">{game.title}</h2>
           </div>
-          <p className="mt-2 max-w-[34rem] leading-snug text-pretty md:text-[1.1875rem]">{pick(game.description, lang)}</p>
-          {game.itchUrl && (
-            <a href={game.itchUrl} target="_blank" rel="noreferrer" className="link mt-3 inline-block">
-              {words.itch}
-            </a>
-          )}
+          <p className="mt-2 max-w-[38rem] leading-normal text-pretty">{pick(game.description, lang)}</p>
+          {game.more && <p className="mt-3 max-w-[38rem] leading-normal text-pretty">{pick(game.more, lang)}</p>}
+          <p className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
+            {game.post && (
+              <Link href={`/blog/${game.post}/`} className="link">
+                {words.article}
+              </Link>
+            )}
+            {game.itchUrl && (
+              <a href={game.itchUrl} target="_blank" rel="noreferrer" className="link">
+                {words.itch}
+              </a>
+            )}
+          </p>
         </div>
         <div>
-          <dl className="border-t border-black">
+          <dl className="border-t border-line">
             {facts.map(([label, value]) => (
-              <div key={label} className="flex justify-between gap-6 border-b border-black py-1.5 leading-tight">
+              <div key={label} className="flex justify-between gap-6 border-b border-line py-1.5 leading-tight">
                 <dt>{label}</dt>
                 <dd className="text-right font-bold">{pick(value!, lang)}</dd>
               </div>
             ))}
           </dl>
-          {game.shots && (
-            <ul className="mt-4 flex gap-3">
-              {game.shots.map((item, shotIndex) => (
-                <li key={item.src} className="w-24">
-                  <button
-                    type="button"
-                    onClick={() => open({ game, shot: shotIndex })}
-                    aria-label={`${words.enlarge} ${shotIndex + 1}, ${game.title}`}
-                    className="block w-full border border-black outline-offset-0 hover:outline-4 hover:outline-signal hover:outline-solid"
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={asset(item.src)} alt={item.alt} loading="lazy" className="block aspect-[3/4] w-full object-cover" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
         </div>
+        {game.shots && (
+          <ul aria-label={words.shots} className="flex gap-3 overflow-x-auto pb-2 md:col-span-2">
+            {game.shots.map((item, shotIndex) => (
+              <li key={item.src} className="shrink-0">
+                <button
+                  type="button"
+                  onClick={() => open({ game, shot: shotIndex })}
+                  aria-label={`${words.enlarge} ${shotIndex + 1}, ${game.title}`}
+                  className="block border border-line hover:border-signal"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={asset(item.src)} alt={item.alt} width={item.width} height={item.height} loading="lazy" className="block h-52 w-auto max-w-none md:h-60" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
       </article>
 
-      <Beta className="border-t border-black sm:flex-row sm:items-center md:px-8 lg:hidden" />
+      <Beta className="border-t border-line sm:flex-row sm:items-center md:px-8 lg:hidden" />
 
       <dialog
         ref={dialog}
@@ -184,7 +192,7 @@ export function Games() {
               </button>
             </TitleBar>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset(shot.src)} alt={shot.alt} className="mt-[3px] block h-[min(852px,calc(100dvh-5rem))] w-auto max-w-full object-contain" />
+            <img src={asset(shot.src)} alt={shot.alt} className="mt-[3px] block max-h-[min(852px,calc(100dvh-5rem))] w-auto max-w-full object-contain" />
           </>
         )}
         {playing && <Player key={view.game.slug} game={view.game} embed={playing} onClose={close} />}
@@ -233,7 +241,7 @@ function Player({ game, embed, onClose }: PlayerProps) {
       </TitleBar>
       <div
         ref={stage}
-        className="relative mt-[3px] w-full bg-black max-md:min-h-0 max-md:flex-1 md:aspect-(--shape) md:w-[min(calc(100vw-3rem),calc((100dvh-5rem)*var(--shape)),84rem)]"
+        className="relative mt-[3px] w-full bg-[#000] max-md:min-h-0 max-md:flex-1 md:aspect-(--shape) md:w-[min(calc(100vw-3rem),calc((100dvh-5rem)*var(--shape)),84rem)]"
         style={{ ["--shape" as string]: embed.ratio }}
       >
         {!started && (

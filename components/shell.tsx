@@ -8,6 +8,7 @@ import { Popups } from "@/components/popups";
 import { Setup } from "@/components/setup";
 import { Sky } from "@/components/sky";
 import { Taskbar } from "@/components/taskbar";
+import { useDark } from "@/lib/theme";
 import { useLang } from "@/lib/i18n";
 import { localeOf } from "@/lib/lang";
 
@@ -15,12 +16,19 @@ import { localeOf } from "@/lib/lang";
 export function Shell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const lang = useLang();
+  const dark = useDark();
   const desk = pathname !== "/" && !pathname.startsWith("/institutional");
 
   useEffect(() => {
     // The first page guesses the language, and says so by itself.
     if (pathname !== "/") document.documentElement.lang = localeOf(lang);
   }, [lang, pathname]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (desk && dark) root.dataset.theme = "dark";
+    else delete root.dataset.theme;
+  }, [desk, dark]);
 
   return (
     <>

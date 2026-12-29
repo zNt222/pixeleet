@@ -31,7 +31,7 @@ const popups: Record<string, Popup> = {
     icon: "globe",
     body: (close, words) => (
       <div className="bg-acid p-4 text-center text-black">
-        <p className="marquee bg-black py-1 font-mono text-hot">
+        <p className="marquee bg-[#000] py-1 font-mono text-hot">
           <span>{words.marquee}</span>
         </p>
         <p className="display mt-4 [--size:2.5rem]">{words.visitor}</p>
@@ -77,8 +77,8 @@ const popups: Record<string, Popup> = {
               </a>
             </li>
           ))}
-          <li className="raised grid h-11 w-28 place-items-center bg-title leading-tight text-white">{words.best}</li>
-          <li className="raised grid h-11 w-28 place-items-center bg-black leading-tight text-signal">{words.made}</li>
+          <li className="raised grid h-11 w-28 place-items-center bg-title leading-tight text-[#fff]">{words.best}</li>
+          <li className="raised grid h-11 w-28 place-items-center bg-[#000] leading-tight text-signal">{words.made}</li>
         </ul>
       </div>
     ),
@@ -120,7 +120,7 @@ function Dialup({ words }: { words: Dict["pop"] }) {
     return () => clearInterval(timer);
   }, []);
   return (
-    <pre className="h-60 overflow-hidden bg-black p-4 font-mono text-[0.9375rem] leading-normal text-signal">
+    <pre className="h-60 overflow-hidden bg-[#000] p-4 font-mono text-[0.9375rem] leading-normal text-signal">
       {text.slice(0, length)}█
     </pre>
   );

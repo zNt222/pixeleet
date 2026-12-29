@@ -3,6 +3,7 @@ import type { Dict } from "@/lib/i18n/en";
 export const es: Dict = {
   nav: { home: "Inicio", games: "Nuestros juegos", guides: "Guías", tv: "YouTube", about: "Quiénes somos", contact: "Contacto" },
   ui: {
+    dark: "Modo oscuro", light: "Modo claro",
     language: "Idioma", start: "Inicio", play: "Jugar a", surprise: "Sorpréndeme", off: "Apagar",
     off1: "Ahora puede apagar", off2: "el equipo.", off3: "O haz clic para seguir jugando",
     minimize: "Minimizar al escritorio", maximize: "Maximizar la ventana", restore: "Restaurar la ventana", close: "Cerrar la ventana",
@@ -16,9 +17,10 @@ export const es: Dict = {
     opening: "Abriendo", welcome: "Hola de nuevo.", popup: "Tú lo has pedido.",
   },
   home: {
-    title: "Hola, estás en casa", intro: "Este es el inicio de The Pixeleet Society, un club de gamers desde principios de los noventa. Aquí tienes nuestros artículos, los juegos que hacemos y guías para revivir viejas consolas. Tómate tu tiempo.",
+    intro: "Este es el inicio de The Pixeleet Society, un club de gamers desde principios de los noventa. Aquí tienes nuestros artículos, los juegos que hacemos y guías para revivir viejas consolas. Tómate tu tiempo.",
     articles: "Artículos", rest: "Y todo lo demás", recent: "Artículos recientes", count: "Artículos" },
   games: {
+    article: "Leer el artículo", shots: "Capturas",
     intro: "Elige una máquina, mete la ficha y juega. Las fichas las ponemos nosotros.", previous: "Juego anterior", next: "Juego siguiente",
     beta: "Beta", betaText: "Todos nuestros juegos siguen en beta. Los actualizamos continuamente y tu opinión nos ayuda: cuéntanos qué funciona, qué falla y qué falta.", feedback: "Danos tu opinión",
     title: "Nuestros juegos", now: "Jugar ahora", itch: "Página en itch.io", soon: "Próximamente", loading: "Cargando", launch: "Iniciar juego",

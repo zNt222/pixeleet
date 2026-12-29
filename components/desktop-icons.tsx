@@ -10,14 +10,14 @@ import { useWords } from "@/lib/i18n";
 import { nav } from "@/lib/site";
 
 const tile =
-  "group flex w-full flex-col items-center gap-1 text-center text-[0.9375rem] leading-snug text-white outline-none";
+  "group flex w-full flex-col items-center gap-1 text-center text-[0.9375rem] leading-snug text-[#fff] outline-none";
 
 /** The name turns green when its icon is pointed at, pressed, focused or open. */
 function Tile({ icon, children }: { icon: ColorIconName; children: ReactNode }) {
   return (
     <>
       <ColorIcon name={icon} />
-      <span className="max-w-full bg-[#17529f] px-1.5 group-hover:bg-signal group-hover:text-black group-focus-visible:bg-signal group-focus-visible:text-black group-active:bg-signal group-active:text-black group-aria-[current=page]:bg-signal group-aria-[current=page]:text-black">
+      <span className="max-w-full bg-[#17529f] px-1.5 group-hover:bg-signal group-hover:text-[#000] group-focus-visible:bg-signal group-focus-visible:text-[#000] group-active:bg-signal group-active:text-[#000] group-aria-[current=page]:bg-signal group-aria-[current=page]:text-[#000]">
         {children}
       </span>
     </>

@@ -79,12 +79,12 @@ export function ContactForm() {
         {problems[field]}
       </p>
     );
-  const line = "grid border-b border-black sm:grid-cols-[8rem_minmax(0,1fr)]";
-  const label = "bg-[#e4e4e4] px-4 font-bold max-sm:pt-2 max-sm:pb-1 sm:border-r sm:border-black sm:py-3";
+  const line = "grid border-b border-line sm:grid-cols-[8rem_minmax(0,1fr)]";
+  const label = "bg-well px-4 font-bold max-sm:pt-2 max-sm:pb-1 sm:border-r sm:border-line sm:py-3";
 
   // Laid out like a message in an email program: who, then what, then the button.
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col max-lg:border-y max-lg:border-black lg:min-h-0 lg:flex-1">
+    <form onSubmit={submit} noValidate className="flex flex-col max-lg:border-y max-lg:border-line lg:min-h-0 lg:flex-1">
       <div className={line}>
         <label htmlFor="name" className={label}>
           {words.name}
@@ -112,7 +112,7 @@ export function ContactForm() {
           {error("message")}
         </div>
       </div>
-      <div className="flex min-h-14 flex-wrap items-center gap-x-4 gap-y-2 border-t border-black bg-chrome px-2 py-1.5">
+      <div className="flex min-h-14 flex-wrap items-center gap-x-4 gap-y-2 border-t border-line bg-chrome px-2 py-1.5">
         <button type="submit" disabled={status === "sending"} className="button">
           <Icon name="letter" className="size-5" />
           {status === "sending" ? words.sending : words.send}

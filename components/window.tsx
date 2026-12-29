@@ -84,12 +84,12 @@ export function Window({ icon, label, status, picture, attract, title, long, int
           tabIndex={-1}
           className={`pressed scroll-pane mt-[3px] min-h-0 flex-auto text-black outline-none lg:grid lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:grid-rows-[auto_minmax(0,1fr)] lg:overflow-hidden ${dark ? "bg-pane" : "bg-white"}`}
         >
-          <div className={`bg-acid px-4 ${slim ? "max-lg:flex max-lg:items-center max-lg:gap-3 max-lg:border-b max-lg:border-black max-lg:py-2 lg:pt-5 [@media(max-height:30rem)]:max-lg:sr-only" : "pt-5 pb-6"} lg:col-start-1 lg:row-start-1 lg:border-r lg:border-black lg:px-5 lg:pb-5`}>
+          <div className={`panel px-4 ${slim ? "max-lg:flex max-lg:items-center max-lg:gap-3 max-lg:border-b max-lg:border-line max-lg:py-2 lg:pt-5 [@media(max-height:30rem)]:max-lg:sr-only" : "pt-5 pb-6"} lg:col-start-1 lg:row-start-1 lg:border-r lg:border-line lg:px-5 lg:pb-5`}>
             {attract ?? <ColorIcon name={picture} className={`${slim ? "size-9" : "size-14"} lg:size-16 [@media(max-height:660px)]:size-10`} />}
             <h1 className={`display ${attract ? "attract" : "hyphens-auto"} ${slim ? "lg:mt-3 [--size:2.25rem] lg:[--size:3.75rem]" : long ? "mt-3 [--size:clamp(2.75rem,11vw,3.25rem)] lg:[--size:2.75rem]" : "mt-3 [--size:clamp(3.5rem,16vw,4.5rem)] lg:[--size:3.75rem]"}`}>
               {title}
             </h1>
-            {intro && <div className={`mt-3 max-w-[30rem] text-[1.125rem] leading-snug text-pretty ${slim ? "max-lg:hidden" : ""}`}>{intro}</div>}
+            {intro && <div className={`mt-2 max-w-[30rem] text-[1.125rem] leading-snug text-pretty ${slim ? "max-lg:hidden" : ""}`}>{intro}</div>}
           </div>
 
           <div
@@ -103,7 +103,7 @@ export function Window({ icon, label, status, picture, attract, title, long, int
 
           <div
             data-noprint
-            className={`scroll-pane bg-acid outline-none max-lg:overflow-visible max-lg:pt-6 lg:col-start-1 lg:row-start-2 lg:min-h-0 lg:border-r lg:border-black ${indexOnPhone && index ? "" : "max-lg:hidden"}`}
+            className={`scroll-pane panel outline-none max-lg:overflow-visible max-lg:pt-6 lg:col-start-1 lg:row-start-2 lg:min-h-0 lg:border-r lg:border-line ${indexOnPhone && index ? "" : "max-lg:hidden"}`}
           >
             {index}
           </div>
@@ -125,7 +125,7 @@ export function Index({ items, label }: { items: IndexItem[]; label: string }) {
   const row = "flex min-h-10 w-full items-center gap-3 px-4 py-1.5 text-left leading-tight lg:px-5";
   const live = `${row} hover:bg-black hover:text-white focus-visible:-outline-offset-2 focus-visible:outline-black aria-[current]:bg-black aria-[current]:font-bold aria-[current]:text-white`;
   return (
-    <nav aria-label={label} className="border-b border-black">
+    <nav aria-label={label} className="border-b border-line">
       <ul>
         {items.map(({ key, name, note, href, onClick, current }) => {
           const inside = (
@@ -135,7 +135,7 @@ export function Index({ items, label }: { items: IndexItem[]; label: string }) {
             </>
           );
           return (
-            <li key={key} className="border-t border-black">
+            <li key={key} className="border-t border-line">
               {href ? (
                 <Link href={href} aria-current={current ? "page" : undefined} className={live}>
                   {inside}
