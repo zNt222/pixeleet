@@ -1,7 +1,7 @@
 import type { Text } from "@/lib/lang";
 
 /**
- * The games shown on /games, in order. The first one gets the large panel.
+ * The games in the arcade on /games, in order. The first cabinet is the one in front.
  * To add one, copy a block and change it. Covers go in /public/games.
  *
  * TWO WAYS TO PLAY INSIDE THE SITE, on phones too
@@ -31,6 +31,8 @@ export type Game = {
   /** Shown before playing, so nobody downloads a big game by accident. */
   size?: string;
   cover: { src: string; alt: string };
+  /** The colours of its cabinet: the body, and the edges and sign. */
+  cabinet?: { body: string; trim: string };
   shots?: { src: string; alt: string }[];
   itchUrl?: string;
   embed?: { src: string; mode: "page" | "launch"; ratio: number };
@@ -52,6 +54,7 @@ export const games: Game[] = [
     controls: { en: "One finger is enough", it: "Basta un dito", es: "Basta con un dedo", zh: "一根手指就够", ja: "指一本でOK", ru: "Хватит одного пальца" },
     characters: "9",
     languages: "IT, EN, ES, 中文",
+    cabinet: { body: "#b93a12", trim: "#7cff6b" },
     size: "9 MB",
     cover: {
       src: "/games/scorie-cover.jpg",
@@ -75,6 +78,9 @@ export const games: Game[] = [
       ja: "テレビ制作会社を経営しよう。作家と、エゴと、いつも足りない予算。何としても番組を放送にこぎつけよう。イタリア語版。",
       ru: "Управляйте телевизионной студией: авторы, амбиции и вечная нехватка денег. Выпустите передачу в эфир любой ценой. На итальянском.",
     },
+    cabinet: { body: "#2b4a9b", trim: "#ffcf4a" },
+    genre: { en: "Management", it: "Gestionale", es: "Gestión", zh: "经营模拟", ja: "経営シミュレーション", ru: "Стратегия, менеджмент" },
+    languages: "IT",
     size: "2 MB",
     cover: { src: "/games/mecojo.jpg", alt: "MECOJO PRODUCTION: ten odd pixel characters in front of a television studio" },
     itchUrl: "https://thepixeleetsociety.itch.io/mecojo-production",
@@ -91,25 +97,27 @@ export const games: Game[] = [
       ja: "ねこ一匹と、果てしないキャットタワー。棚から棚へ飛び移り、コインを集め、下を見ないように。",
       ru: "Один кот и бесконечная когтеточка. Прыгайте с полки на полку, собирайте монеты и старайтесь не смотреть вниз.",
     },
+    cabinet: { body: "#128a84", trim: "#ff9b3d" },
+    genre: { en: "Platformer", it: "Platform", es: "Plataformas", zh: "平台跳跃", ja: "プラットフォーム", ru: "Платформер" },
     size: "11 MB",
     cover: { src: "/games/cat-tower-climb.jpg", alt: "Cat Tower Climb: a ginger cat sitting on a shelf high above the clouds" },
     itchUrl: "https://thepixeleetsociety.itch.io/cat-tower-climb",
     embed: { src: "/play/cat-tower-climb/index.html", mode: "page", ratio: 9 / 16 },
   },
   {
-    // When the files are in /public/play/nighthack, add:
-    // embed: { src: "/play/nighthack/index.html", mode: "launch", ratio: 16 / 9 },
     slug: "nighthack",
     title: "NIGHThack",
     description: {
-      en: "A city at night, a black hood, and every Wi-Fi within reach. Walk the streets, find the terminals, get in.",
-      it: "Una città di notte, un cappuccio nero e ogni Wi-Fi a portata di mano. Gira per le strade, trova i terminali, entra.",
-      es: "Una ciudad de noche, una capucha negra y todas las redes Wi-Fi a tu alcance. Recorre las calles, encuentra los terminales, entra.",
-      zh: "夜晚的城市，一顶黑色兜帽，触手可及的每一个 Wi-Fi。走上街头，找到终端，潜入其中。",
-      ja: "夜の街、黒いフード、手の届くすべての Wi-Fi。通りを歩き、端末を見つけ、入り込め。",
-      ru: "Ночной город, чёрный капюшон и каждый Wi-Fi в пределах досягаемости. Бродите по улицам, ищите терминалы, входите.",
+      en: "A city at night, a black hood, and every Wi-\u2060Fi within reach. Walk the streets, find the terminals, get in.",
+      it: "Una città di notte, un cappuccio nero e ogni Wi-\u2060Fi a portata di mano. Gira per le strade, trova i terminali, entra.",
+      es: "Una ciudad de noche, una capucha negra y todas las redes Wi-\u2060Fi a tu alcance. Recorre las calles, encuentra los terminales, entra.",
+      zh: "夜晚的城市，一顶黑色兜帽，触手可及的每一个 Wi-\u2060Fi。走上街头，找到终端，潜入其中。",
+      ja: "夜の街、黒いフード、手の届くすべての Wi-\u2060Fi。通りを歩き、端末を見つけ、入り込め。",
+      ru: "Ночной город, чёрный капюшон и каждый Wi-\u2060Fi в пределах досягаемости. Бродите по улицам, ищите терминалы, входите.",
     },
     cover: { src: "/games/nighthack.jpg", alt: "NIGHThack: the title drawn in letters and symbols, over a city at night" },
+    cabinet: { body: "#1b1c26", trim: "#e8a04c" },
+    genre: { en: "Hacking, exploration", it: "Hacking, esplorazione", es: "Hacking y exploración", zh: "黑客、探索", ja: "ハッキング、探索", ru: "Хакинг, исследование" },
     size: "48 MB",
     embed: { src: "/play/nighthack/index.html", mode: "launch", ratio: 16 / 9 },
   },

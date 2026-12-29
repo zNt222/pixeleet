@@ -18,6 +18,8 @@ type Props = {
   /** Long headlines are set smaller. */
   long?: boolean;
   intro?: ReactNode;
+  /** On a phone the yellow panel becomes one line, to leave room for what follows. */
+  slim?: boolean;
   /** Under the headline: the index of the section. On a phone it goes after the content. */
   index?: ReactNode;
   /** False where a phone already shows the same things in the content. */
@@ -34,7 +36,7 @@ type Props = {
  * the two become one column.
  * Only the window itself takes clicks: the desktop around it stays usable.
  */
-export function Window({ icon, label, status, picture, title, long, intro, index, indexOnPhone = true, bar, dark, children }: Props) {
+export function Window({ icon, label, status, picture, title, long, intro, slim, index, indexOnPhone = true, bar, dark, children }: Props) {
   const { ui } = useWords();
   const [wide, setWide] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
@@ -79,12 +81,12 @@ export function Window({ icon, label, status, picture, title, long, intro, index
           tabIndex={-1}
           className={`pressed scroll-pane mt-[3px] min-h-0 flex-auto text-black outline-none lg:grid lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:grid-rows-[auto_minmax(0,1fr)] lg:overflow-hidden ${dark ? "bg-pane" : "bg-white"}`}
         >
-          <div className="bg-acid px-4 pt-5 pb-6 lg:col-start-1 lg:row-start-1 lg:border-r lg:border-black lg:px-5 lg:pb-5">
-            <ColorIcon name={picture} className="size-14 lg:size-16 [@media(max-height:660px)]:size-10" />
-            <h1 className={`display mt-3 hyphens-auto ${long ? "[--size:clamp(2.75rem,11vw,3.25rem)] lg:[--size:2.75rem]" : "[--size:clamp(3.5rem,16vw,4.5rem)] lg:[--size:3.75rem]"}`}>
+          <div className={`bg-acid px-4 ${slim ? "max-lg:flex max-lg:items-center max-lg:gap-3 max-lg:border-b max-lg:border-black max-lg:py-2 lg:pt-5 [@media(max-height:30rem)]:max-lg:sr-only" : "pt-5 pb-6"} lg:col-start-1 lg:row-start-1 lg:border-r lg:border-black lg:px-5 lg:pb-5`}>
+            <ColorIcon name={picture} className={`${slim ? "size-9" : "size-14"} lg:size-16 [@media(max-height:660px)]:size-10`} />
+            <h1 className={`display hyphens-auto ${slim ? "lg:mt-3 [--size:2.25rem] lg:[--size:3.75rem]" : long ? "mt-3 [--size:clamp(2.75rem,11vw,3.25rem)] lg:[--size:2.75rem]" : "mt-3 [--size:clamp(3.5rem,16vw,4.5rem)] lg:[--size:3.75rem]"}`}>
               {title}
             </h1>
-            {intro && <div className="mt-3 max-w-[30rem] text-[1.125rem] leading-snug text-pretty">{intro}</div>}
+            {intro && <div className={`mt-3 max-w-[30rem] text-[1.125rem] leading-snug text-pretty ${slim ? "max-lg:hidden" : ""}`}>{intro}</div>}
           </div>
 
           <div
@@ -118,7 +120,7 @@ export type IndexItem = { key: string; name: string; note?: string; href?: strin
 /** The list in the yellow panel. It is the same on every page. */
 export function Index({ items, label }: { items: IndexItem[]; label: string }) {
   const row = "flex min-h-10 w-full items-center gap-3 px-4 py-1.5 text-left leading-tight lg:px-5";
-  const live = `${row} hover:bg-black hover:text-white focus-visible:-outline-offset-2 focus-visible:outline-black aria-[current=page]:bg-black aria-[current=page]:font-bold aria-[current=page]:text-white`;
+  const live = `${row} hover:bg-black hover:text-white focus-visible:-outline-offset-2 focus-visible:outline-black aria-[current]:bg-black aria-[current]:font-bold aria-[current]:text-white`;
   return (
     <nav aria-label={label} className="border-b border-black">
       <ul>
@@ -136,7 +138,7 @@ export function Index({ items, label }: { items: IndexItem[]; label: string }) {
                   {inside}
                 </Link>
               ) : onClick ? (
-                <button type="button" onClick={onClick} className={live}>
+                <button type="button" onClick={onClick} aria-current={current || undefined} className={live}>
                   {inside}
                 </button>
               ) : (

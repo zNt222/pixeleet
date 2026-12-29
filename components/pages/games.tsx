@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Arcade } from "@/components/arcade";
 import { controlClass, Glyph, TitleBar } from "@/components/title-bar";
 import { Index, Window } from "@/components/window";
 import { games, type Game } from "@/lib/games";
@@ -18,6 +19,9 @@ export function Games() {
   const { games: words, ui } = useWords();
   const dialog = useRef<HTMLDialogElement>(null);
   const [view, setView] = useState<View | null>(null);
+  /** The cabinet in front. */
+  const [index, setIndex] = useState(0);
+  const [zoom, setZoom] = useState("");
   /** True while the browser's Back button is set to close the game. */
   const guarded = useRef(false);
 
@@ -25,6 +29,7 @@ export function Games() {
     if (dialog.current?.open) return;
     if (dialog.current) dialog.current.style.translate = "";
     setView(next);
+    setIndex(games.indexOf(next.game));
     dialog.current?.showModal();
     if (next.shot === undefined) {
       sky()?.pause(); // leave the phone's power to the game
@@ -61,6 +66,7 @@ export function Games() {
 
   const closed = () => {
     setView(null); // emptying the window is what stops the game and its sound
+    setZoom(""); // and step back from the cabinet
     if (skyWanted()) playSky();
     if (guarded.current) {
       guarded.current = false;
@@ -71,14 +77,14 @@ export function Games() {
   const close = () => dialog.current?.close();
   const shot = view?.shot === undefined ? undefined : view.game.shots?.[view.shot];
   const playing = view && !shot && view.game.embed;
-  const [first, ...others] = games;
+  const game = games[index];
   const facts = (
     [
-      [words.genre, first.genre],
-      [words.controls, first.controls],
-      [words.characters, first.characters],
-      [words.languages, first.languages],
-      [words.size, first.size],
+      [words.genre, game.genre],
+      [words.controls, game.controls],
+      [words.characters, game.characters],
+      [words.languages, game.languages],
+      [words.size, game.size],
     ] as const
   ).filter(([, value]) => value);
 
@@ -89,60 +95,56 @@ export function Games() {
       status={`${words.count}: ${games.length}`}
       picture="joystick"
       title={words.title}
+      slim
+      intro={words.intro}
       index={
-        <Index
-          label={words.title}
-          items={games.map((game) => ({
-            key: game.slug,
-            name: game.title,
-            note: game.embed ? game.size : words.soon,
-            onClick: game.embed && (() => open({ game })),
-          }))}
-        />
+        <>
+          <Index
+            label={words.title}
+            items={games.map((item, i) => ({
+              key: item.slug,
+              name: item.title,
+              note: item.embed ? item.size : words.soon,
+              current: i === index,
+              onClick: () => setIndex(i),
+            }))}
+          />
+          <Beta className="border-b border-black lg:px-5" />
+        </>
       }
       indexOnPhone={false}
     >
-      <aside aria-label={words.beta} className="flex shrink-0 flex-col items-start gap-x-6 gap-y-3 border-b border-black bg-pane px-4 py-4 text-ink sm:flex-row sm:items-center md:px-8">
-        <p className="display text-signal [--size:3rem]">{words.beta}</p>
-        <p className="min-w-0 flex-1 leading-snug text-pretty">{words.betaText}</p>
-        <Link href="/contact/" className="button shrink-0 bg-hot hover:bg-signal">
-          {words.feedback}
-        </Link>
-      </aside>
+      <Arcade games={games} index={index} onIndex={setIndex} zoom={zoom} onZoom={setZoom} onPlay={(item) => open({ game: item })} />
 
-      <article className="shrink-0 border-b border-black">
-        <Cover game={first} onPlay={() => open({ game: first })} className="aspect-[5/4] sm:aspect-[21/10]" />
-        <div className="grid gap-x-10 gap-y-7 px-4 pt-5 pb-8 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:px-8 md:pt-7 md:pb-10">
-          <div>
-            <h2 className="display [--shrink:1] [--size:clamp(3.75rem,17vw,5rem)] md:[--size:5.5rem]">{first.title}</h2>
-            <p className="mt-3 max-w-[34rem] text-[1.1875rem] text-pretty">{pick(first.description, lang)}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <button type="button" onClick={() => open({ game: first })} className="button min-h-14 bg-acid px-9 text-[1.375rem] hover:bg-signal max-sm:w-full">
-                {words.now}
-              </button>
-              {first.itchUrl && (
-                <a href={first.itchUrl} target="_blank" rel="noreferrer" className="link">
-                  {words.itch}
-                </a>
-              )}
-            </div>
+      <article className="grid shrink-0 gap-x-10 gap-y-6 px-4 pt-5 pb-7 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:px-8 md:pt-6 md:pb-8 lg:flex-1">
+        <div>
+          <div aria-live="polite">
+            <h2 className="display [--shrink:1] [--size:clamp(2.75rem,12vw,3.5rem)] md:[--size:4rem]">{game.title}</h2>
           </div>
-          <div>
-            <dl className="border-t border-black">
-              {facts.map(([label, value]) => (
-                <div key={label} className="flex justify-between gap-6 border-b border-black py-1.5 leading-tight">
-                  <dt>{label}</dt>
-                  <dd className="text-right font-bold">{pick(value!, lang)}</dd>
-                </div>
-              ))}
-            </dl>
+          <p className="mt-2 max-w-[34rem] leading-snug text-pretty md:text-[1.1875rem]">{pick(game.description, lang)}</p>
+          {game.itchUrl && (
+            <a href={game.itchUrl} target="_blank" rel="noreferrer" className="link mt-3 inline-block">
+              {words.itch}
+            </a>
+          )}
+        </div>
+        <div>
+          <dl className="border-t border-black">
+            {facts.map(([label, value]) => (
+              <div key={label} className="flex justify-between gap-6 border-b border-black py-1.5 leading-tight">
+                <dt>{label}</dt>
+                <dd className="text-right font-bold">{pick(value!, lang)}</dd>
+              </div>
+            ))}
+          </dl>
+          {game.shots && (
             <ul className="mt-4 flex gap-3">
-              {first.shots?.map((item, index) => (
+              {game.shots.map((item, shotIndex) => (
                 <li key={item.src} className="w-24">
                   <button
                     type="button"
-                    onClick={() => open({ game: first, shot: index })}
-                    aria-label={`${words.enlarge} ${index + 1}, ${first.title}`}
+                    onClick={() => open({ game, shot: shotIndex })}
+                    aria-label={`${words.enlarge} ${shotIndex + 1}, ${game.title}`}
                     className="block w-full border border-black outline-offset-0 hover:outline-4 hover:outline-signal hover:outline-solid"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -151,31 +153,11 @@ export function Games() {
                 </li>
               ))}
             </ul>
-          </div>
+          )}
         </div>
       </article>
 
-      <ul className="grid shrink-0 gap-px border-b border-black bg-black sm:grid-cols-2 lg:grid-cols-3">
-        {others.map((game) => (
-          <li key={game.slug} className="flex flex-col bg-white">
-            <Cover game={game} onPlay={game.embed && (() => open({ game }))} className="aspect-[63/50] border-b border-black" />
-            <div className="flex flex-1 flex-col px-4 pt-4 pb-6 md:px-5">
-              <h2 className="display [--shrink:1] [--size:2.375rem]">{game.title}</h2>
-              <p className="mt-2 mb-5 leading-snug text-pretty">{pick(game.description, lang)}</p>
-              <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2">
-                {game.embed ? (
-                  <button type="button" onClick={() => open({ game })} className="button bg-acid hover:bg-signal max-sm:min-h-13 max-sm:w-full">
-                    {words.now}
-                  </button>
-                ) : (
-                  <span className="inline-flex min-h-11 items-center border border-dashed border-black px-5 font-bold">{words.soon}</span>
-                )}
-                {game.size && <span className="text-mute">{game.size}</span>}
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <Beta className="border-t border-black sm:flex-row sm:items-center md:px-8 lg:hidden" />
 
       <dialog
         ref={dialog}
@@ -204,19 +186,17 @@ export function Games() {
   );
 }
 
-/** The cover is a large play button too. */
-function Cover({ game, onPlay, className }: { game: Game; onPlay?: () => void; className: string }) {
-  const picture = (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={asset(game.cover.src)} alt={game.cover.alt} width={630} height={500} className={`block h-auto w-full object-cover object-[50%_5%] ${className}`} />
-  );
-  return onPlay ? (
-    // The labelled button next to it does the same, so this one stays out of the tab order.
-    <button type="button" tabIndex={-1} onClick={onPlay} className="block w-full">
-      {picture}
-    </button>
-  ) : (
-    picture
+/** The notice about the games being unfinished: in the yellow panel, or after the text on narrow screens. */
+function Beta({ className }: { className: string }) {
+  const { games: words } = useWords();
+  return (
+    <aside aria-label={words.beta} className={`flex shrink-0 flex-col items-start gap-x-6 gap-y-3 bg-pane px-4 py-4 text-ink ${className}`}>
+      <p className="display text-signal [--size:2.5rem]">{words.beta}</p>
+      <p className="min-w-0 flex-1 leading-snug text-pretty">{words.betaText}</p>
+      <Link href="/contact/" className="button shrink-0 bg-hot hover:bg-signal">
+        {words.feedback}
+      </Link>
+    </aside>
   );
 }
 

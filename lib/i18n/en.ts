@@ -14,6 +14,7 @@ export const en = {
   },
   home: { title: "What we know", intro: "Stories, tips and old tricks, written down so they don't get lost.", recent: "Recent articles", count: "Articles" },
   games: {
+    intro: "Pick a cabinet, drop a coin and play. The coins are on us.", previous: "Previous game", next: "Next game",
     beta: "Beta", betaText: "All our games are still in beta. We keep updating them, and your feedback helps: tell us what works, what breaks and what's missing.", feedback: "Leave feedback",
     title: "Our games", now: "Play now", itch: "Page on itch.io", soon: "Coming soon", loading: "Loading", launch: "Launch game",
     count: "Games", enlarge: "Enlarge picture", size: "Download", controls: "Controls", genre: "Genre", characters: "Characters", languages: "Languages",

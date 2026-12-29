@@ -16,6 +16,7 @@ export const ja: Dict = {
   },
   home: { title: "知っていること", intro: "物語、コツ、昔ながらの裏技。失われないように書き残しています。", recent: "最近の記事", count: "記事" },
   games: {
+    intro: "筐体を選んで、コインを入れて、遊ぼう。コインは私たちのおごりです。", previous: "前のゲーム", next: "次のゲーム",
     beta: "ベータ版", betaText: "私たちのゲームはすべてまだベータ版で、更新を続けています。良かったところ、動かないところ、足りないところをぜひ教えてください。", feedback: "感想を送る",
     title: "私たちのゲーム", now: "今すぐプレイ", itch: "itch.io のページ", soon: "近日公開", loading: "読み込み中", launch: "ゲームを起動",
     count: "ゲーム", enlarge: "画像を拡大", size: "ダウンロード", controls: "操作", genre: "ジャンル", characters: "キャラクター", languages: "対応言語",

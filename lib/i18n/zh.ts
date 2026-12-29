@@ -16,6 +16,7 @@ export const zh: Dict = {
   },
   home: { title: "我们知道的事", intro: "故事、窍门和老把戏，写下来才不会遗失。", recent: "最近的文章", count: "文章" },
   games: {
+    intro: "选一台街机，投币，开玩。游戏币我们请。", previous: "上一个游戏", next: "下一个游戏",
     beta: "测试版", betaText: "我们的游戏都还处于测试阶段，会持续更新。你的反馈很重要：告诉我们哪里好玩、哪里出错、还缺什么。", feedback: "留下反馈",
     title: "我们的游戏", now: "立即开玩", itch: "itch.io 页面", soon: "即将推出", loading: "正在加载", launch: "启动游戏",
     count: "游戏", enlarge: "放大图片", size: "下载大小", controls: "操作", genre: "类型", characters: "角色", languages: "语言",

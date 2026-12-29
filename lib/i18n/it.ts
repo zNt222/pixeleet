@@ -16,6 +16,7 @@ export const it: Dict = {
   },
   home: { title: "Quello che sappiamo", intro: "Storie, consigli e vecchi trucchi, scritti perché non vadano persi.", recent: "Articoli recenti", count: "Articoli" },
   games: {
+    intro: "Scegli un cabinato, inserisci il gettone e gioca. I gettoni li offriamo noi.", previous: "Gioco precedente", next: "Gioco successivo",
     beta: "Beta", betaText: "Tutti i nostri giochi sono ancora in beta. Li aggiorniamo di continuo e il tuo feedback ci serve: dicci cosa funziona, cosa si rompe e cosa manca.", feedback: "Lascia un feedback",
     title: "I nostri giochi", now: "Gioca ora", itch: "Pagina su itch.io", soon: "In arrivo", loading: "Carico", launch: "Avvia il gioco",
     count: "Giochi", enlarge: "Ingrandisci l'immagine", size: "Download", controls: "Comandi", genre: "Genere", characters: "Personaggi", languages: "Lingue",

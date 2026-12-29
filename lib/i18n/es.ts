@@ -16,6 +16,7 @@ export const es: Dict = {
   },
   home: { title: "Lo que sabemos", intro: "Historias, consejos y viejos trucos, por escrito para que no se pierdan.", recent: "Artículos recientes", count: "Artículos" },
   games: {
+    intro: "Elige una máquina, mete la ficha y juega. Las fichas las ponemos nosotros.", previous: "Juego anterior", next: "Juego siguiente",
     beta: "Beta", betaText: "Todos nuestros juegos siguen en beta. Los actualizamos continuamente y tu opinión nos ayuda: cuéntanos qué funciona, qué falla y qué falta.", feedback: "Danos tu opinión",
     title: "Nuestros juegos", now: "Jugar ahora", itch: "Página en itch.io", soon: "Próximamente", loading: "Cargando", launch: "Iniciar juego",
     count: "Juegos", enlarge: "Ampliar imagen", size: "Descarga", controls: "Controles", genre: "Género", characters: "Personajes", languages: "Idiomas",

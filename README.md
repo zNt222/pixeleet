@@ -88,6 +88,8 @@ To update a game, replace those files. GitHub refuses single files over 100 MB.
 
 `mode: "launch"` shows a Launch button and the download size first, which is kinder for big games. Without `embed`, the game is listed as coming soon.
 
+Each game is a cabinet in the arcade (`components/arcade.tsx`). `cabinet: { body: "#b93a12", trim: "#7cff6b" }` sets its colours; the picture on the screen is the cover.
+
 **Godot games** ship a large engine file. `unpack.js` lets it travel compressed, at about a third of the size: compress `index.wasm` with gzip into `index.wasm.gz`, leave the original out, and load `unpack.js` just before the engine's own script. Cat Tower Climb already does this.
 
 ## Background video
