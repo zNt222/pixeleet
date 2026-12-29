@@ -11,12 +11,14 @@ import { socials } from "@/lib/site";
 /**
  * Webpunk: things that turn up.
  *
- * Small windows open by themselves while someone looks around, one at a time,
- * each at most once per visit, and never over an article or a game.
+ * A small window opens by itself now and then: two per visit at most, minutes apart,
+ * and never over an article or a game. Each one has a button that stops them for good.
  * "Surprise me" in the Start menu, or `popup` in the terminal, opens one on demand.
  */
-const FIRST = 4000; // ms before the first one
-const EVERY = 16000; // ms between the next ones
+const FIRST = 40_000; // ms before the first one
+const EVERY = 180_000; // ms between that and the next
+const MOST = 2; // per visit
+const OFF = "popups-off"; // remembered by the browser
 const EVENT = "surprise";
 
 export const surprise = () => window.dispatchEvent(new Event(EVENT));
@@ -126,12 +128,24 @@ function Dialup({ words }: { words: Dict["pop"] }) {
 
 /* ---------- the part that decides when ---------- */
 
+/** Kept across pages, so that moving around does not bring them sooner. */
+let next = 0;
+
+const isOff = () => {
+  try {
+    return localStorage.getItem(OFF) !== null;
+  } catch {
+    return false;
+  }
+};
+
 export function Popups() {
   const { pop: words, ui } = useWords();
   const pathname = usePathname();
   const reading = pathname.startsWith("/blog/");
   const landing = pathname.startsWith("/desktop");
   const [open, setOpen] = useState<{ name: string; style: CSSProperties } | null>(null);
+  const [off, setOff] = useState(false);
   const busy = useRef(false);
 
   useEffect(() => {
@@ -144,11 +158,11 @@ export function Popups() {
       try {
         seen = JSON.parse(sessionStorage.getItem("popups") ?? "[]");
       } catch {}
-      if (!asked && (busy.current || document.hidden || document.querySelector("dialog[open], :popover-open, iframe"))) return;
+      if (!asked && (Date.now() < next || seen.length >= MOST || isOff() || busy.current || document.hidden || document.querySelector("dialog[open], :popover-open, iframe"))) return;
       const roomy = innerWidth >= 1000;
       if (!asked && landing && !roomy) return; // on a phone it would cover the icons
       const left = names.filter((name) => !seen.includes(name));
-      if (!asked && !left.length) return;
+      next = Date.now() + EVERY;
       const pool = left.length ? left : names;
       const name = pool[Math.floor(Math.random() * pool.length)];
       try {
@@ -156,6 +170,7 @@ export function Popups() {
       } catch {}
       // Phones: always bottom right, over the taskbar. Larger screens: anywhere along the sides.
       const side = Math.random() < 0.7 ? "right" : "left";
+      setOff(isOff());
       setOpen({
         name,
         style: roomy
@@ -165,14 +180,21 @@ export function Popups() {
     };
     const ask = () => show(true);
     addEventListener(EVENT, ask);
-    const timers = reading ? [] : [setTimeout(() => show(false), FIRST)];
-    const again = reading ? undefined : setInterval(() => show(false), EVERY);
+    next ||= Date.now() + FIRST;
+    const again = reading ? undefined : setInterval(() => show(false), 2000);
     return () => {
       removeEventListener(EVENT, ask);
-      timers.forEach(clearTimeout);
       clearInterval(again);
     };
   }, [reading, landing]);
+
+  const toggle = () => {
+    try {
+      if (off) localStorage.removeItem(OFF);
+      else localStorage.setItem(OFF, "yes");
+    } catch {}
+    setOpen(null);
+  };
 
   const popup = open ? popups[open.name] : null;
   if (!open || !popup) return null;
@@ -190,6 +212,9 @@ export function Popups() {
         </button>
       </TitleBar>
       <div className="mt-[3px]">{popup.body(() => setOpen(null), words)}</div>
+      <button type="button" onClick={toggle} className="mt-[3px] block min-h-10 w-full px-3 text-center text-[1rem] text-black underline underline-offset-4 hover:bg-black hover:text-white">
+        {off ? words.on : words.off}
+      </button>
     </aside>
   );
 }

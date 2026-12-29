@@ -13,7 +13,9 @@ export const en = {
     enter: "Enter the Society", help: "Type a name and press Enter:", bad: "Bad command or file name. Type help.",
     opening: "Opening", welcome: "Welcome back.", popup: "You asked for it.",
   },
-  home: { title: "What we know", intro: "Stories, tips and old tricks, written down so they don't get lost.", recent: "Recent articles", count: "Articles" },
+  home: {
+    title: "Welcome home", intro: "You are in the home of The Pixeleet Society, a club of gamers since the early nineties. Here are our articles, the games we make, and guides to bring old consoles back to life. Take your time.",
+    articles: "Articles", rest: "And the rest", recent: "Recent articles", count: "Articles" },
   games: {
     intro: "Pick a cabinet, drop a coin and play. The coins are on us.", previous: "Previous game", next: "Next game",
     beta: "Beta", betaText: "All our games are still in beta. We keep updating them, and your feedback helps: tell us what works, what breaks and what's missing.", feedback: "Leave feedback",
@@ -48,6 +50,7 @@ export const en = {
   post: { all: "All articles", next: "Next" },
   lang: { window: "Language Setup", title: "Choose a language", busy: "Translating" },
   pop: {
+    off: "Turn off pop-ups", on: "Turn pop-ups back on",
     marquee: "*** CONGRATULATIONS *** you clicked on the internet *** CONGRATULATIONS ***", visitor: "Visitor 1337!",
     prize: "So is everybody else. The prize is that we are all here.", claim: "Claim nothing",
     warning: "Warning", virus: "was found on this computer. It cannot be removed.", keep: "Keep it",

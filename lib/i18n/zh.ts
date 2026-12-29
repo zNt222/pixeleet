@@ -15,7 +15,9 @@ export const zh: Dict = {
     enter: "进入 Society", help: "输入名称并按回车：", bad: "错误的命令或文件名。请输入 help。",
     opening: "正在打开", welcome: "欢迎回来。", popup: "这可是你要的。",
   },
-  home: { title: "我们知道的事", intro: "故事、窍门和老把戏，写下来才不会遗失。", recent: "最近的文章", count: "文章" },
+  home: {
+    title: "欢迎回家", intro: "这里是 The Pixeleet Society 的首页，一个从九十年代初走来的玩家俱乐部。这里有我们的文章、我们做的游戏，还有让老主机重新开机的指南。慢慢逛。",
+    articles: "文章", rest: "还有这些", recent: "最近的文章", count: "文章" },
   games: {
     intro: "选一台街机，投币，开玩。游戏币我们请。", previous: "上一个游戏", next: "下一个游戏",
     beta: "测试版", betaText: "我们的游戏都还处于测试阶段，会持续更新。你的反馈很重要：告诉我们哪里好玩、哪里出错、还缺什么。", feedback: "留下反馈",
@@ -50,6 +52,7 @@ export const zh: Dict = {
   post: { all: "所有文章", next: "下一篇" },
   lang: { window: "语言设置", title: "选择语言", busy: "正在翻译" },
   pop: {
+    off: "关闭弹窗", on: "重新开启弹窗",
     marquee: "*** 恭喜 *** 你点击了互联网 *** 恭喜 ***", visitor: "第 1337 位访客！",
     prize: "其他人也都是。奖品就是我们都在这里。", claim: "领取空气",
     warning: "警告", virus: "已在此计算机上发现，无法删除。", keep: "保留",

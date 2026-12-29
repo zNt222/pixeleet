@@ -1,12 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { ColorIcon } from "@/components/color-icon";
 import { Follow } from "@/components/follow";
 import { Poster } from "@/components/poster";
 import { Index, Window } from "@/components/window";
+import { games } from "@/lib/games";
+import { guides, guideWords } from "@/lib/guides";
 import { useLang, useWords } from "@/lib/i18n";
-import { formatDate, type Lang } from "@/lib/lang";
+import { formatDate, pick, type Lang } from "@/lib/lang";
 import type { PostSummary } from "@/lib/posts";
+import { asset } from "@/lib/site";
 
 export const textOf = (post: PostSummary, lang: Lang) => post.text[lang] ?? post.text.en;
 
@@ -24,9 +28,16 @@ export function ArticleIndex({ posts, current }: { posts: PostSummary[]; current
 
 export function Home({ posts }: { posts: PostSummary[] }) {
   const lang = useLang();
-  const { home } = useWords();
+  const { home, nav, tv, about, games: words, contact } = useWords();
   const lead = posts.find((post) => post.featured) ?? posts[0];
   const others = posts.filter((post) => post !== lead);
+  const manuals = guideWords[lang];
+  const rest = [
+    { key: "guides", href: "/guides/", icon: "book", text: manuals.intro },
+    { key: "tv", href: "/tv/", icon: "tv", text: tv.intro },
+    { key: "about", href: "/about/", icon: "computer", text: about.title },
+    { key: "contact", href: "/contact/", icon: "letter", text: contact.intro },
+  ] as const;
 
   return (
     <Window
@@ -36,32 +47,77 @@ export function Home({ posts }: { posts: PostSummary[] }) {
       picture="folder"
       title={home.title}
       intro={home.intro}
-      index={<ArticleIndex posts={posts} />}
+      index={
+        <Index
+          label={home.title}
+          items={[
+            { key: "games", name: nav.games, note: `${games.length}`, href: "/games/" },
+            { key: "guides", name: nav.guides, note: `${guides.length}`, href: "/guides/" },
+            { key: "tv", name: nav.tv, href: "/tv/" },
+            { key: "about", name: nav.about, href: "/about/" },
+            { key: "contact", name: nav.contact, href: "/contact/" },
+          ]}
+        />
+      }
       indexOnPhone={false}
     >
-      <Link href={`/blog/${lead.slug}/`} className="group block shrink-0 border-b border-black focus-visible:-outline-offset-4 focus-visible:outline-black">
-        <Poster post={lead} className="aspect-[4/3] border-b border-black sm:aspect-[21/10]" />
-        <span className="block px-4 pt-5 pb-7 md:px-8 md:pt-6 md:pb-8">
+      <Heading>{home.articles}</Heading>
+      <Link
+        href={`/blog/${lead.slug}/`}
+        className="group grid shrink-0 grid-cols-[minmax(0,1fr)] border-b border-black focus-visible:-outline-offset-4 focus-visible:outline-black md:grid-cols-[1.15fr_1fr]"
+      >
+        <Poster post={lead} className="aspect-[16/9] max-md:border-b max-md:border-black md:aspect-auto md:h-72 md:border-r md:border-black" />
+        <span className="block px-4 pt-4 pb-6 md:self-center md:px-7">
           <Details post={lead} />
-          <h2 className="display mt-2 [--size:clamp(3rem,13vw,3.75rem)] md:[--size:5rem]">
+          <h3 className="display mt-1.5 [--size:2.75rem]">
             <span className="group-hover:bg-signal">{textOf(lead, lang).title}</span>
-          </h2>
-          <span className="mt-3 block max-w-[36rem] text-[1.25rem] leading-snug text-pretty">{textOf(lead, lang).excerpt}</span>
+          </h3>
+          <span className="mt-2.5 block text-[1.1875rem] leading-snug text-pretty">{textOf(lead, lang).excerpt}</span>
         </span>
       </Link>
-
       {/* One-pixel gaps over black make the lines between the tiles. */}
-      <ul aria-label={home.recent} className="grid shrink-0 gap-px border-b border-black bg-black sm:grid-cols-2">
+      <ul className="grid shrink-0 gap-px border-b border-black bg-black sm:grid-cols-2">
         {others.map((post) => (
           <li key={post.slug} className="bg-white">
-            <Link href={`/blog/${post.slug}/`} className="group block h-full focus-visible:-outline-offset-4 focus-visible:outline-black">
-              <Poster post={post} className="aspect-[2/1] border-b border-black" />
-              <span className="block px-4 pt-4 pb-7 md:px-6 md:pt-5 md:pb-8">
+            <Link href={`/blog/${post.slug}/`} className="group flex h-full focus-visible:-outline-offset-4 focus-visible:outline-black">
+              <Poster post={post} className="w-28! shrink-0 border-r border-black" />
+              <span className="block min-w-0 px-4 py-4">
                 <Details post={post} />
-                <h2 className="display mt-1.5 [--size:2.375rem]">
+                <h3 className="display mt-1 [--size:1.75rem]">
                   <span className="group-hover:bg-signal">{textOf(post, lang).title}</span>
-                </h2>
-                <span className="mt-2.5 block leading-snug text-pretty">{textOf(post, lang).excerpt}</span>
+                </h3>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <Heading href="/games/">{nav.games}</Heading>
+      {/* A shelf that scrolls sideways. A click opens the game at once. */}
+      <ul className="shelf-row flex shrink-0 gap-3 overflow-x-auto border-b border-black bg-pane px-4 py-5 md:px-7">
+        {games.map((game) => (
+          <li key={game.slug} className="w-44 shrink-0 snap-start">
+            <Link href={`/games/#play-${game.slug}`} aria-label={`${words.now}: ${game.title}`} className="group block text-ink">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={asset(game.cover.src)} alt="" loading="lazy" className="block aspect-[5/4] w-full border border-black object-cover group-hover:outline-4 group-hover:outline-signal" />
+              <span className="mt-2 block truncate font-bold group-hover:text-signal">{game.title}</span>
+              <span className="block truncate text-[1rem] leading-tight">{game.genre && pick(game.genre, lang)}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <Heading>{home.rest}</Heading>
+      <ul className="grid shrink-0 gap-px border-b border-black bg-black sm:grid-cols-2">
+        {rest.map(({ key, href, icon, text }) => (
+          <li key={key} className="bg-white">
+            <Link href={href} className="group flex h-full items-start gap-4 px-4 py-4 focus-visible:-outline-offset-4 focus-visible:outline-black md:px-5">
+              <ColorIcon name={icon} className="size-10" />
+              <span className="min-w-0">
+                <h3 className="display [--size:1.75rem]">
+                  <span className="group-hover:bg-signal">{nav[key]}</span>
+                </h3>
+                <span className="mt-1 block text-[1.0625rem] leading-snug text-pretty">{text}</span>
               </span>
             </Link>
           </li>
@@ -69,6 +125,21 @@ export function Home({ posts }: { posts: PostSummary[] }) {
       </ul>
       <Follow className="px-4 py-7 md:px-8" />
     </Window>
+  );
+}
+
+/** The band that opens each part of the page. */
+function Heading({ children, href }: { children: string; href?: string }) {
+  return (
+    <h2 className="display shrink-0 border-b border-black bg-signal px-4 py-2.5 [--size:2rem] md:px-7">
+      {href ? (
+        <Link href={href} className="underline decoration-2 underline-offset-4 hover:no-underline">
+          {children}
+        </Link>
+      ) : (
+        children
+      )}
+    </h2>
   );
 }
 

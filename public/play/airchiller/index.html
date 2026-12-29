@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>airchilleR</title>
+<meta name="claude:search" content="airchilleR è un gioco musicale in realtà aumentata per telefono: con la fotocamera selfie disegni strumenti in aria con le dita (corde, tamburi, tastiere, nastri), li suoni con le mani e registri i clap battendole. Ha loop station, sfida a ritmo e clip video. Estetica da terminale: nero, linee sottili, accento verde fosforo. Chitarra ad aria, batteria ad aria, hand tracking, air instruments.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:'Geist Mono';src:url(font/geist-mono.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--bg:#0b0c0c;--panel:#131515;--glass:rgba(11,12,12,.82);--ivory:#e4e8e4;--soft:#939a95;--hair:rgba(228,232,228,.2);--acc:#7dffa8;--rec:#ff5a4f;
+--t:max(14px,env(safe-area-inset-top,0px));--b:max(14px,env(safe-area-inset-bottom,0px));--l:max(14px,env(safe-area-inset-left,0px));--r:max(14px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{color-scheme:dark;background:var(--bg);color:var(--ivory);font:300 15px/1.5 'Geist Mono',ui-monospace,Menlo,monospace;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;touch-action:none}
+button{font:300 15px/1.2 'Geist Mono',ui-monospace,Menlo,monospace;color:inherit;border:0;border-radius:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:1px solid var(--acc);outline-offset:3px}
+[hidden]{display:none!important}
+video#cam,canvas#cv{position:fixed;inset:0;width:100%;height:100%}
+video#cam{object-fit:cover;transform:scaleX(-1);background:var(--bg);filter:grayscale(1)}
+canvas#cv{touch-action:none}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<video id="cam" playsinline muted hidden></video>
+<canvas id="cv" aria-label="Palco: qui disegni e suoni gli strumenti"></canvas>
+
+<style>
+#start{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--t) + 14px) calc(var(--r) + 8px) calc(var(--b) + 6px) calc(var(--l) + 8px)}
+#start h1{margin:0;line-height:0}#start h1 svg{width:100%;max-width:620px;height:auto;overflow:visible}
+#start p{margin:12px 0 0;color:var(--soft);max-width:24em}
+#start p i{display:inline-block;width:.55em;height:1.05em;background:var(--acc);vertical-align:-.16em;margin-left:.35em;animation:blink 1.1s steps(1) infinite}
+#start .go{display:grid;gap:10px;pointer-events:auto;max-width:420px;width:100%}
+#start .go p{font-size:13px;margin:4px 0 0;max-width:none}
+.big{min-height:56px;background:var(--acc);color:var(--bg);font-weight:500;font-size:16px}
+.flat{min-height:52px;border:1px solid var(--hair);background:var(--bg)}
+@media(max-height:480px){#start>div{max-width:44vw!important}.big,.flat{min-height:46px}#start{padding-top:var(--t)}}
+</style>
+<section id="start">
+  <div><h1 aria-label="airchilleR"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -1030 4452 1310"><path fill="#e4e8e4" d="M171 12Q121 12 82 -6Q43 -23 21 -55Q0 -87 0 -130Q0 -192 44 -229Q89 -266 163 -280L363 -319Q363 -414 326 -457Q289 -500 216 -500Q148 -500 107 -466Q67 -432 55 -369L9 -373Q23 -453 77 -497Q130 -542 216 -542Q306 -542 356 -488Q405 -434 405 -326V-103Q405 -65 417 -53Q428 -40 450 -40H481V0Q476 1 465 2Q453 2 444 2Q418 2 399 -8Q381 -18 371 -44Q362 -71 361 -119H371Q360 -84 332 -54Q304 -24 263 -6Q222 12 171 12ZM173 -28Q231 -28 274 -51Q316 -74 339 -114Q363 -155 363 -205V-280L173 -242Q112 -230 79 -204Q45 -178 45 -134Q45 -83 79 -56Q112 -28 173 -28ZM559 0V-39H777V-512L797 -491H569V-530H820V-39H1008V0H820H777ZM774 -624V-701H820V-624ZM1068 0V-39H1238L1218 -19V-512L1238 -491H1068V-530H1252L1257 -395L1253 -399Q1269 -464 1303 -497Q1337 -530 1398 -530H1495V-489H1393Q1353 -489 1323 -467Q1293 -445 1277 -408Q1260 -371 1260 -326V-19L1240 -39H1435V0ZM1802 12Q1728 12 1677 -25Q1625 -62 1599 -125Q1573 -188 1573 -265Q1573 -342 1599 -405Q1625 -468 1677 -505Q1728 -542 1802 -542Q1858 -542 1901 -519Q1943 -496 1970 -456Q1997 -415 2010 -363L1965 -360Q1948 -427 1907 -464Q1865 -500 1802 -500Q1718 -500 1668 -437Q1618 -374 1618 -265Q1618 -156 1668 -93Q1718 -30 1802 -30Q1865 -30 1909 -69Q1953 -109 1967 -180L2012 -177Q2001 -121 1972 -79Q1944 -37 1901 -12Q1858 12 1802 12ZM2090 0V-710H2133V-392L2128 -392Q2133 -442 2158 -476Q2184 -509 2224 -525Q2263 -542 2310 -542Q2369 -542 2408 -515Q2446 -489 2465 -443Q2484 -398 2484 -341V0H2442V-317Q2442 -401 2409 -451Q2376 -502 2299 -502Q2221 -502 2177 -451Q2133 -400 2133 -317V0ZM2562 0V-39H2781V-512L2801 -491H2572V-530H2823V-39H3012V0H2823H2781ZM2777 -624V-701H2824V-624ZM3695 12Q3619 12 3567 -25Q3515 -62 3488 -125Q3462 -188 3462 -265Q3462 -342 3488 -405Q3514 -468 3565 -505Q3616 -542 3691 -542Q3765 -542 3815 -506Q3866 -469 3891 -408Q3917 -346 3917 -270V-255H3507Q3509 -149 3560 -90Q3611 -30 3695 -30Q3761 -30 3803 -62Q3845 -95 3860 -148L3907 -145Q3887 -77 3832 -32Q3776 12 3695 12ZM3507 -294H3870Q3867 -390 3820 -445Q3773 -500 3691 -500Q3612 -500 3563 -446Q3513 -391 3507 -294ZM3995 0V-710H4205Q4309 -710 4369 -657Q4430 -605 4430 -507Q4430 -453 4409 -414Q4387 -375 4350 -352Q4313 -329 4265 -322L4259 -333Q4324 -332 4366 -302Q4409 -272 4414 -206L4432 0H4387L4371 -199Q4369 -233 4354 -256Q4339 -280 4308 -293Q4278 -305 4226 -305H4040V0ZM4040 -348H4204Q4289 -348 4336 -388Q4383 -429 4383 -507Q4383 -588 4336 -628Q4289 -669 4204 -669H4040Z"/><g fill="none" stroke-width="34"><path stroke="#e4e8e4" d="M3141.600830078125 -1010V260"/><path class="lv" stroke="#7dffa8" stroke-width="9" opacity="0.35" d="M3331.600830078125 -1010Q3521.600830078125 -375.0 3331.600830078125 260"/><path class="lv" stroke="#7dffa8" stroke-width="9" opacity="0.6" d="M3331.600830078125 -1010Q3443.600830078125 -375.0 3331.600830078125 260"/><path class="lv" stroke="#7dffa8" stroke-width="9" opacity="0.6" d="M3331.600830078125 -1010Q3219.600830078125 -375.0 3331.600830078125 260"/><path class="lv" stroke="#7dffa8" stroke-width="9" opacity="0.35" d="M3331.600830078125 -1010Q3141.600830078125 -375.0 3331.600830078125 260"/><path stroke="#7dffa8" d="M3331.600830078125 -1010Q3365.600830078125 -375.0 3331.600830078125 260"/></g></svg></h1><p>Disegna uno strumento nell’aria.<br>Poi suonalo.<i></i></p></div>
+  <div class="go">
+    <button class="big" id="bCam">Accendi la fotocamera</button>
+    <button class="flat" id="bTouch">Suona sullo schermo</button>
+    <p id="note">Le immagini restano sul telefono. Primo avvio: circa 18 MB.</p>
+  </div>
+</section>
+
+<style>
+#load{position:fixed;left:var(--l);right:var(--r);bottom:calc(var(--b) + 84px);max-width:400px;margin:auto;background:var(--glass);border:1px solid var(--hair);padding:12px 14px 14px;font-size:14px}
+#load i{display:block;height:1px;background:var(--hair);margin-top:12px}#load b{display:block;height:3px;margin-top:-1px;width:0;background:var(--acc)}
+#top{position:fixed;top:var(--t);left:var(--l);right:var(--r);display:flex;gap:8px;pointer-events:none}
+#top>*{pointer-events:auto}#top>span{flex:1;pointer-events:none}
+#hint{position:fixed;top:calc(var(--t) + 56px);left:var(--l);right:var(--r);display:flex;justify-content:center;text-align:center;pointer-events:none;line-height:1.4}
+#hint span{background:var(--glass);border-left:2px solid var(--acc);padding:8px 14px;max-width:32em;text-wrap:balance}
+#hint span:empty{display:none}
+.rb{width:46px;height:46px;background:var(--glass);border:1px solid var(--hair);display:grid;place-items:center;flex:none}
+.rb.on{border-color:var(--rec);color:var(--rec)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:square;stroke-linejoin:miter}
+#bar{position:fixed;left:var(--l);right:var(--r);bottom:var(--b);max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);background:var(--glass);border:1px solid var(--hair)}
+#bar button{height:64px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;white-space:nowrap}
+#bar button+button{border-left:1px solid var(--hair)}
+#bar button.on{background:var(--ivory);color:var(--bg);font-weight:400}#bar button.arm{color:var(--acc)}#bar button.rec{color:var(--rec)}
+#bLoop i{position:absolute;left:0;right:0;bottom:0;height:3px}#bLoop i b{display:block;height:100%;width:0;background:currentColor}
+button.dw::after{content:"";position:absolute;inset:0;background:var(--acc);opacity:.45;transform-origin:left;animation:dw .65s linear both}@keyframes dw{from{transform:scaleX(0)}}
+.rb,.sheet button{position:relative}
+#pop{position:fixed;display:flex;background:var(--panel);border:1px solid var(--hair);z-index:3}
+#pop button{min-height:48px;padding:0 14px;font-size:14px;white-space:nowrap}#pop #pDel{color:var(--rec);border-left:1px solid var(--hair)}
+@media(max-height:480px){#bar button{height:48px;flex-direction:row;gap:9px}}
+</style>
+<div id="load" hidden><span id="lt">Preparo il tracciamento delle mani</span><i><b id="lb"></b></i></div>
+<div id="ui" hidden>
+  <div id="top">
+    <button class="rb" id="bUndo" aria-label="Annulla l'ultima aggiunta"><svg class="i" viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h15v10H9"/></svg></button><span></span>
+    <button class="rb" id="bStop" aria-label="Ferma" hidden><svg class="i" viewBox="0 0 24 24"><path d="M7 7h10v10H7z" fill="currentColor"/></svg></button>
+    <button class="rb" id="bClip" aria-label="Registra una clip video"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="3.500" fill="currentColor"/></svg></button>
+    <button class="rb" id="bHome" aria-label="Esci"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div id="hint" role="status"><span></span></div>
+  <div id="bar">
+    <button id="bDraw"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg>Disegna</button>
+    <button id="bPlay"><svg class="i" viewBox="0 0 24 24"><path d="M6 3v18M12 3v18M18 3v18M3 9l18 6"/></svg>Suona</button>
+    <button id="bLoop"><svg class="i" viewBox="0 0 24 24"><path d="M17 3l3.500 3.500L17 10M20 6.500H4V12M7 21l-3.500-3.500L7 14M4 17.500h16V12"/></svg><span>Loop</span><i><b></b></i></button>
+    <button id="bClap"><svg class="i" viewBox="0 0 24 24"><path d="M10 6v13H5V9zM14 6v13h5V9zM12 1v2M8 2l1 2M16 2l-1 2"/></svg>Clap</button>
+    <button id="bSets"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+  </div>
+</div>
+<div id="pop" hidden><button id="pSnd"></button><button id="pDel">Elimina</button></div>
+
+<style>
+.sheet{position:fixed;inset:0;display:grid;place-items:end center;background:rgba(0,0,0,.6);z-index:4;padding:0 var(--r) var(--b) var(--l)}
+.sheet>div{background:var(--panel);border:1px solid var(--hair);padding:22px 18px 18px;width:100%;max-width:520px;max-height:calc(100% - var(--t));overflow:auto;touch-action:pan-y}
+.sheet h2{font-weight:200;font-size:24px;line-height:1.2;letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}.sheet h3{font-size:14px;font-weight:300;color:var(--soft);margin:20px 0 8px}
+.g{display:flex;flex-wrap:wrap;gap:8px}
+.g button{min-height:46px;padding:0 14px;border:1px solid var(--hair)}.g button.on{border-color:var(--acc);color:var(--acc)}
+.legend{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center;font-size:13px;line-height:1.3;letter-spacing:-.04em;color:var(--soft)}
+.legend b{display:block;font-weight:400;color:var(--ivory)}
+.legend svg{width:100%;height:40px;margin-bottom:6px;fill:none;stroke:var(--acc);stroke-width:1.2}
+.wide{width:100%;min-height:54px;border:1px solid var(--acc);color:var(--acc);margin-top:20px}
+.row{display:flex;gap:8px;margin-top:18px}.row button{flex:1;min-height:52px;background:var(--ivory);color:var(--bg);font-weight:400;padding:0 8px}.row .alt{background:none;border:1px solid var(--hair);color:var(--ivory);font-weight:300}
+#end strong{font-weight:100;font-size:80px;line-height:1;letter-spacing:-.07em;display:block;margin-top:14px}#end p{margin:10px 0 0;color:var(--soft)}
+#stars{display:flex;gap:8px}#stars svg{width:28px;height:28px;fill:none;stroke:var(--soft);stroke-width:1}#stars svg.y{fill:var(--acc);stroke:var(--acc)}
+#clip video{width:100%;max-height:50vh;background:#000}
+</style>
+<section class="sheet" id="sets" hidden><div>
+  <h2>La forma decide lo strumento</h2>
+  <div class="legend">
+    <span><svg viewBox="0 0 60 42"><path d="M8 34 52 8"/></svg><b>Linea</b>corda</span>
+    <span><svg viewBox="0 0 60 42"><ellipse cx="30" cy="21" rx="19" ry="17"/></svg><b>Cerchio</b>tamburo</span>
+    <span><svg viewBox="0 0 60 42"><path d="M7 8h46v26H7z"/></svg><b>Rettang.</b>tasti</span>
+    <span><svg viewBox="0 0 60 42"><path d="M5 27C15 2 23 2 30 21s15 19 25-6"/></svg><b>Curva</b>nastro</span>
+    <span><svg viewBox="0 0 60 42"><path d="M30 5 50 36H10z"/></svg><b>Triangolo</b>metallo</span>
+  </div>
+  <button class="wide" id="bGame">Sfida a tempo</button>
+  <h3>Set pronti</h3><div class="g" id="presets"></div>
+  <h3>Scala</h3><div class="g" id="scales"></div>
+  <div class="row"><button class="alt" id="bClear">Cancella tutto</button><button id="bBack">Chiudi</button></div>
+</div></section>
+<section class="sheet" id="end" hidden><div>
+  <div id="stars"></div><strong id="pts"></strong><p id="res"></p>
+  <div class="row"><button class="alt" id="eBack">Suona libero</button><button id="eAgain">Rigioca</button></div>
+</div></section>
+<section class="sheet" id="clip" hidden><div>
+  <h2>La tua clip</h2><video id="cvid" playsinline controls loop></video><p id="cmsg" role="status"></p>
+  <div class="row"><button class="alt" id="cBack">Chiudi</button><button id="cSave">Salva o condividi</button></div>
+</div></section>
+
+<script src="js/audio.js"></script>
+<script src="js/shapes.js"></script>
+<script src="js/hands.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

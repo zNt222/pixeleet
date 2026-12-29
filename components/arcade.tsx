@@ -57,8 +57,10 @@ const SIDES = (["left", "right"] as const).map((side) => {
 function place(node: HTMLElement | null, offset: number, count: number, spread: number) {
   if (!node) return;
   const angle = (offset * 2 * Math.PI) / count;
+  // With many cabinets the ring gets wider, so that neighbours never overlap.
+  const reach = spread / Math.sin(Math.min(Math.PI / 2, (2 * Math.PI) / count));
   node.style.zIndex = `${Math.round(Math.cos(angle) * 100) + 200}`; // the nearer, the more in front
-  node.style.transform = `translate3d(${(Math.sin(angle) * spread).toFixed(2)}px, 0, ${((Math.cos(angle) - 1) * 210).toFixed(2)}px) rotateY(${(-Math.sin(angle) * 38).toFixed(2)}deg)`;
+  node.style.transform = `translate3d(${(Math.sin(angle) * reach).toFixed(2)}px, 0, ${((Math.cos(angle) - 1) * 210).toFixed(2)}px) rotateY(${(-Math.sin(angle) * 38).toFixed(2)}deg)`;
 }
 
 const wrap = (value: number, count: number) => ((value % count) + count) % count;
@@ -264,7 +266,7 @@ export function Arcade({ games, index, onIndex, onPlay, zoom, onZoom }: Props) {
                 }}
                 data-on={i === index ? "" : undefined}
                 className="cabinet"
-                style={{ "--body": item.cabinet?.body, "--trim": item.cabinet?.trim } as CSSProperties}
+                style={{ "--body": item.cabinet?.body, "--trim": item.cabinet?.trim, "--art": `url("${asset(item.cover.src)}")` } as CSSProperties}
                 onClick={() => {
                   if (drag.current?.moved || busy.current) return;
                   if (i === index) play();
@@ -306,11 +308,11 @@ function Cabinet({ game }: { game: Game }) {
     <>
       {SIDES.map(({ side, points, style }) => (
         <div key={side} className="face cabinet-side" style={style}>
-          <svg viewBox={`0 0 ${FRONT - BACK} ${HEIGHT}`} className="block size-full">
-            <g transform={side === "left" ? undefined : `translate(${FRONT - BACK} 0) scale(-1 1)`}>
-              <path d="M-10 330 230 150v46L-10 376zM-10 392 230 212v18L-10 410z" fill="var(--trim)" />
-            </g>
-            <polygon points={points} fill="none" stroke="var(--trim)" strokeWidth="9" />
+          {/* The rubber edge: a coloured band with a line of light along it. */}
+          <svg viewBox={`0 0 ${FRONT - BACK} ${HEIGHT}`} className="block size-full" fill="none">
+            <polygon points={points} stroke="#0008" strokeWidth="14" />
+            <polygon points={points} stroke="var(--trim)" strokeWidth="10" />
+            <polygon points={points} stroke="#fff9" strokeWidth="2.500" />
           </svg>
         </div>
       ))}
@@ -329,9 +331,8 @@ function Cabinet({ game }: { game: Game }) {
           )}
           {part === "panel" && (
             <>
-              <span className="cabinet-stick" />
-              {["#ff6ac1", "#ffe01b", "#7cff6b", "#fff"].map((color, i) => (
-                <i key={color} style={{ background: color, left: 116 + i * 23, top: i % 2 ? 12 : 22 }} />
+              {["#ff3d8b", "#ffd21b", "#35d94a", "#ff3d8b", "#ffd21b", "#35d94a"].map((color, i) => (
+                <i key={i} style={{ "--key": color, left: 112 + (i % 3) * 27 + (i > 2 ? 5 : 0), top: (i > 2 ? 29 : 7) - (i % 3 === 1 ? 3 : 0) } as CSSProperties} />
               ))}
             </>
           )}
@@ -339,10 +340,12 @@ function Cabinet({ game }: { game: Game }) {
             <div className="cabinet-coins">
               <b data-slot />
               <b />
+              <u />
             </div>
           )}
         </div>
       ))}
+      <span className="cabinet-stick" />
     </>
   );
 }

@@ -15,6 +15,8 @@ type Props = {
   status?: ReactNode;
   /** The yellow panel: a picture, a headline and a few words. */
   picture: ColorIconName;
+  /** Takes the place of the picture and dresses up the headline. */
+  attract?: ReactNode;
   title: string;
   /** Long headlines are set smaller. */
   long?: boolean;
@@ -37,7 +39,7 @@ type Props = {
  * the two become one column.
  * Only the window itself takes clicks: the desktop around it stays usable.
  */
-export function Window({ icon, label, status, picture, title, long, intro, slim, index, indexOnPhone = true, bar, dark, children }: Props) {
+export function Window({ icon, label, status, picture, attract, title, long, intro, slim, index, indexOnPhone = true, bar, dark, children }: Props) {
   const { ui } = useWords();
   const [wide, setWide] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
@@ -57,7 +59,7 @@ export function Window({ icon, label, status, picture, title, long, intro, slim,
 
   return (
     <main
-      className={`pointer-events-none fixed inset-x-0 top-0 bottom-(--bar) grid grid-rows-[minmax(0,1fr)] place-items-center ${wide ? "p-0" : "p-1.5 sm:p-4 md:pl-34"}`}
+      className={`pointer-events-none fixed inset-x-0 top-0 bottom-(--bar) grid grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] place-items-center ${wide ? "p-0" : "p-1.5 sm:p-4 md:pl-34"}`}
     >
       <div
         ref={frame}
@@ -83,8 +85,8 @@ export function Window({ icon, label, status, picture, title, long, intro, slim,
           className={`pressed scroll-pane mt-[3px] min-h-0 flex-auto text-black outline-none lg:grid lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:grid-rows-[auto_minmax(0,1fr)] lg:overflow-hidden ${dark ? "bg-pane" : "bg-white"}`}
         >
           <div className={`bg-acid px-4 ${slim ? "max-lg:flex max-lg:items-center max-lg:gap-3 max-lg:border-b max-lg:border-black max-lg:py-2 lg:pt-5 [@media(max-height:30rem)]:max-lg:sr-only" : "pt-5 pb-6"} lg:col-start-1 lg:row-start-1 lg:border-r lg:border-black lg:px-5 lg:pb-5`}>
-            <ColorIcon name={picture} className={`${slim ? "size-9" : "size-14"} lg:size-16 [@media(max-height:660px)]:size-10`} />
-            <h1 className={`display hyphens-auto ${slim ? "lg:mt-3 [--size:2.25rem] lg:[--size:3.75rem]" : long ? "mt-3 [--size:clamp(2.75rem,11vw,3.25rem)] lg:[--size:2.75rem]" : "mt-3 [--size:clamp(3.5rem,16vw,4.5rem)] lg:[--size:3.75rem]"}`}>
+            {attract ?? <ColorIcon name={picture} className={`${slim ? "size-9" : "size-14"} lg:size-16 [@media(max-height:660px)]:size-10`} />}
+            <h1 className={`display ${attract ? "attract" : "hyphens-auto"} ${slim ? "lg:mt-3 [--size:2.25rem] lg:[--size:3.75rem]" : long ? "mt-3 [--size:clamp(2.75rem,11vw,3.25rem)] lg:[--size:2.75rem]" : "mt-3 [--size:clamp(3.5rem,16vw,4.5rem)] lg:[--size:3.75rem]"}`}>
               {title}
             </h1>
             {intro && <div className={`mt-3 max-w-[30rem] text-[1.125rem] leading-snug text-pretty ${slim ? "max-lg:hidden" : ""}`}>{intro}</div>}

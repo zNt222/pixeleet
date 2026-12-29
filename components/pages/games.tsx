@@ -46,18 +46,24 @@ export function Games() {
       if (game) open({ game });
     };
     // /games/#play-<slug> opens a game directly.
-    const check = () => location.hash.startsWith("#play-") && play(location.hash.slice(6));
+    // It waits for the welcome window, which has to be answered first.
+    let timer: ReturnType<typeof setTimeout>;
+    const check = () => {
+      if (!location.hash.startsWith("#play-")) return;
+      if (document.getElementById("setup-title")?.closest("dialog")?.open) timer = setTimeout(check, 250);
+      else play(location.hash.slice(6));
+    };
     const asked = (event: Event) => play((event as CustomEvent<string>).detail);
     const back = () => {
       guarded.current = false;
       dialog.current?.close();
     };
-    const frame = requestAnimationFrame(check);
+    timer = setTimeout(check, 120); // the welcome window opens before this
     addEventListener("play", asked);
     addEventListener("hashchange", check);
     addEventListener("popstate", back);
     return () => {
-      cancelAnimationFrame(frame);
+      clearTimeout(timer);
       removeEventListener("play", asked);
       removeEventListener("hashchange", check);
       removeEventListener("popstate", back);
@@ -94,6 +100,7 @@ export function Games() {
       label="C:\Society\Games"
       status={`${words.count}: ${games.length}`}
       picture="joystick"
+      attract={<span className="coin" aria-hidden><span /></span>}
       title={words.title}
       slim
       intro={words.intro}
@@ -190,7 +197,7 @@ export function Games() {
 function Beta({ className }: { className: string }) {
   const { games: words } = useWords();
   return (
-    <aside aria-label={words.beta} className={`flex shrink-0 flex-col items-start gap-x-6 gap-y-3 bg-pane px-4 py-4 text-ink ${className}`}>
+    <aside aria-label={words.beta} className={`flex shrink-0 flex-col items-start gap-x-6 gap-y-2.5 bg-pane px-4 py-4 text-ink ${className}`}>
       <p className="display text-signal [--size:2.5rem]">{words.beta}</p>
       <p className="min-w-0 flex-1 leading-snug text-pretty">{words.betaText}</p>
       <Link href="/contact/" className="button shrink-0 bg-hot hover:bg-signal">
@@ -251,7 +258,7 @@ function Player({ game, embed, onClose }: PlayerProps) {
           <iframe
             src={asset(embed.src)}
             title={game.title}
-            allow="autoplay; fullscreen; gamepad; pointer-lock"
+            allow="autoplay; fullscreen; gamepad; pointer-lock; camera; microphone"
             onLoad={(event) => {
               setLoaded(true);
               event.currentTarget.focus(); // so the keyboard works straight away

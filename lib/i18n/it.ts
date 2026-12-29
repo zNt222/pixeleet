@@ -15,7 +15,9 @@ export const it: Dict = {
     enter: "Entra nella Society", help: "Scrivi un nome e premi Invio:", bad: "Comando o nome di file non valido. Scrivi help.",
     opening: "Apro", welcome: "Bentornato.", popup: "L'hai voluto tu.",
   },
-  home: { title: "Quello che sappiamo", intro: "Storie, consigli e vecchi trucchi, scritti perché non vadano persi.", recent: "Articoli recenti", count: "Articoli" },
+  home: {
+    title: "Ciao, sei a casa", intro: "Questa è la home di The Pixeleet Society, un club di gamer dai primi anni Novanta. Qui trovi i nostri articoli, i giochi che facciamo e le guide per riaccendere le vecchie console. Fai con calma.",
+    articles: "Articoli", rest: "E tutto il resto", recent: "Articoli recenti", count: "Articoli" },
   games: {
     intro: "Scegli un cabinato, inserisci il gettone e gioca. I gettoni li offriamo noi.", previous: "Gioco precedente", next: "Gioco successivo",
     beta: "Beta", betaText: "Tutti i nostri giochi sono ancora in beta. Li aggiorniamo di continuo e il tuo feedback ci serve: dicci cosa funziona, cosa si rompe e cosa manca.", feedback: "Lascia un feedback",
@@ -50,6 +52,7 @@ export const it: Dict = {
   post: { all: "Tutti gli articoli", next: "Prossimo" },
   lang: { window: "Impostazioni lingua", title: "Scegli una lingua", busy: "Traduco" },
   pop: {
+    off: "Disabilita pop-up", on: "Riattiva pop-up",
     marquee: "*** CONGRATULAZIONI *** hai cliccato su internet *** CONGRATULAZIONI ***", visitor: "Visitatore 1337!",
     prize: "Come tutti gli altri. Il premio è che siamo tutti qui.", claim: "Ritira niente",
     warning: "Attenzione", virus: "è stata trovata su questo computer. Non può essere rimossa.", keep: "Tienila",
