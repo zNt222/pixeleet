@@ -180,7 +180,7 @@ export function Games() {
         aria-labelledby="view-title"
         onClose={closed}
         onClick={(event) => shot && event.target === event.currentTarget && close()}
-        className={`raised m-auto bg-chrome p-[3px] ${
+        className={`${playing && playing.full ? "m-0 h-dvh max-h-none w-screen overflow-hidden border-0 bg-[#000] p-0" : "raised m-auto bg-chrome p-[3px]"} ${
           playing ? "max-w-none max-md:m-0 max-md:h-dvh max-md:max-h-none max-md:w-screen max-md:border-0" : "max-w-[calc(100vw-1rem)]"
         }`}
       >
@@ -217,9 +217,17 @@ function Beta({ className }: { className: string }) {
 
 type PlayerProps = { game: Game; embed: NonNullable<Game["embed"]>; onClose: () => void };
 
-/** Fills the whole screen on a phone. On a computer it keeps the game's own shape. */
+/** What browsers can do but TypeScript does not list yet. */
+type Extras = { keyboard?: { lock?: (keys: string[]) => Promise<void>; unlock?: () => void } };
+type Turn = { lock?: (to: string) => Promise<void> };
+
+/**
+ * Fills the whole screen on a phone. On a computer it keeps the game's own shape.
+ * Games marked `full` fill everything everywhere, with only a small button to leave.
+ */
 function Player({ game, embed, onClose }: PlayerProps) {
   const { games: words, ui } = useWords();
+  const frame = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [started, setStarted] = useState(embed.mode === "page");
   const [loaded, setLoaded] = useState(false);
@@ -227,8 +235,50 @@ function Player({ game, embed, onClose }: PlayerProps) {
   const canExpand = typeof document !== "undefined" && document.fullscreenEnabled;
   const expand = () => void stage.current?.requestFullscreen?.().catch(() => {});
 
+  const launch = async () => {
+    setStarted(true);
+    if (!embed.full || !canExpand) return;
+    try {
+      await frame.current?.requestFullscreen({ navigationUI: "hide" });
+      // Esc is the game's pause key, so it goes to the game. Holding it still leaves full screen.
+      (navigator as Extras).keyboard?.lock?.(["Escape"]).catch(() => {});
+      await (screen.orientation as Turn).lock?.("landscape");
+    } catch {
+      // Not offered here: the game still fills the browser window.
+    }
+  };
+
+  useEffect(() => {
+    if (!embed.full) return;
+    // Without this, iPhones held sideways leave a strip on each side of the page.
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
+    const before = meta?.content;
+    if (meta) meta.content = `${before}, viewport-fit=cover`;
+    return () => {
+      if (meta && before) meta.content = before;
+      (navigator as Extras).keyboard?.unlock?.();
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    };
+  }, [embed.full]);
+
   return (
-    <div className="flex h-full flex-col">
+    <div ref={frame} className="relative flex h-full flex-col bg-[#000]">
+      {embed.full ? (
+        // In the gap of the game's own top bar, where it covers nothing.
+        <button
+          type="button"
+          aria-label={ui.close}
+          onClick={onClose}
+          className="absolute top-0 left-[57%] z-10 grid size-11 place-items-center text-[#fff] opacity-60 hover:opacity-100 focus-visible:opacity-100"
+        >
+          <span id="view-title" className="sr-only">
+            {game.title}
+          </span>
+          <span className="grid size-7 place-items-center border border-[#fff]/50 bg-[#000]/60">
+            <Glyph name="close" />
+          </span>
+        </button>
+      ) : (
       <TitleBar icon="joystick" labelId="view-title" label={game.title}>
         {canExpand && (
           <button type="button" aria-label={ui.full} onClick={expand} className={controlClass}>
@@ -239,14 +289,19 @@ function Player({ game, embed, onClose }: PlayerProps) {
           <Glyph name="close" />
         </button>
       </TitleBar>
+      )}
       <div
         ref={stage}
-        className="relative mt-[3px] w-full bg-[#000] max-md:min-h-0 max-md:flex-1 md:aspect-(--shape) md:w-[min(calc(100vw-3rem),calc((100dvh-5rem)*var(--shape)),84rem)]"
+        className={`relative w-full bg-[#000] ${
+          embed.full
+            ? "min-h-0 flex-1"
+            : "mt-[3px] max-md:min-h-0 max-md:flex-1 md:aspect-(--shape) md:w-[min(calc(100vw-3rem),calc((100dvh-5rem)*var(--shape)),84rem)]"
+        }`}
         style={{ ["--shape" as string]: embed.ratio }}
       >
         {!started && (
           <div className="absolute inset-0 grid place-content-center justify-items-center gap-4 px-6 text-center text-ink">
-            <button type="button" autoFocus className="button min-h-13 bg-acid px-8 text-[1.25rem] hover:bg-signal" onClick={() => setStarted(true)}>
+            <button type="button" autoFocus className="button min-h-13 bg-acid px-8 text-[1.25rem] hover:bg-signal" onClick={launch}>
               {words.launch}
             </button>
             {game.size && (

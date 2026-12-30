@@ -17,6 +17,8 @@ import type { Text } from "@/lib/lang";
  *
  * `mode` is "page" to start at once, or "launch" to show a Launch button first.
  * `ratio` is width divided by height on a computer. Phones use the full screen.
+ * `full: true` gives the game the whole screen, without the window around it.
+ * It needs mode "launch": browsers only go full screen after a press.
  * Leave `embed` out and the game is listed as coming soon.
  * Texts can be one string, or one per language with English as the fallback.
  */
@@ -39,7 +41,7 @@ export type Game = {
   cabinet?: { body: string; trim: string };
   shots?: { src: string; alt: string; width: number; height: number }[];
   itchUrl?: string;
-  embed?: { src: string; mode: "page" | "launch"; ratio: number };
+  embed?: { src: string; mode: "page" | "launch"; ratio: number; full?: boolean };
 };
 
 export const games: Game[] = [
@@ -171,7 +173,7 @@ export const games: Game[] = [
       { src: "/games/nighthack-1.jpg", alt: "The hypermarket car park, level two: grab a trolley or talk to Signor Aldo", width: 960, height: 540 },
       { src: "/games/nighthack-2.jpg", alt: "The title dissolving into the city, with the Data Tower in the middle", width: 960, height: 540 },
     ],
-    embed: { src: "/play/nighthack/index.html", mode: "launch", ratio: 16 / 9 },
+    embed: { src: "/play/nighthack/index.html", mode: "launch", ratio: 16 / 9, full: true },
   },
   {
     slug: "rising-of-the-qg",
