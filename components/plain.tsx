@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { rich, Steps, systemNames, Address } from "@/components/pages/reader";
-import { games } from "@/lib/games";
+import { Player } from "@/components/player";
+import { games, type Game } from "@/lib/games";
 import { glitch, prepare } from "@/lib/glitch";
 import { guides, guideWords, systems } from "@/lib/guides";
 import { setLang, useLang, useWords } from "@/lib/i18n";
@@ -15,7 +16,7 @@ import { asset, DESK, PLAIN, site, socials } from "@/lib/site";
 
 /*
   The institutional version: the same contents as a plain blog of 2010, black on
-  white and nothing else. The look is the .plain part of app/globals.css.
+  white, with a black bar, a highlighter and the colours of the games. The look is the .plain part of app/globals.css.
 */
 
 const menu = [
@@ -29,37 +30,125 @@ const menu = [
 const longDate = (iso: string, lang: Lang) =>
   new Intl.DateTimeFormat(localeOf(lang), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
 
+/** What a post is about, as a word gone over with a highlighter. It leads to its part of the site. */
+function Badge({ topic }: { topic: string }) {
+  const { nav, gate } = useWords();
+  // The English topic of the article decides, whatever language is on.
+  const [name, path, kind] =
+    topic === "Our games" ? [nav.games, "games/", "games"] : topic === "How-to" ? [nav.guides, "guides/", "guides"] : [gate.blog, "", "blog"];
+  return (
+    <Link href={PLAIN + path} className="plain-badge" data-kind={kind}>
+      {name}
+    </Link>
+  );
+}
+
+const NAME = "thepixeleetsociety";
+
+/** The name, typed at a prompt: it writes itself, waits, goes back and starts again. */
+function Prompt() {
+  const [length, setLength] = useState(NAME.length);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer: ReturnType<typeof setTimeout>;
+    let at = 0;
+    let step = 1;
+    const tick = () => {
+      setLength(at);
+      let wait = step > 0 ? 70 + Math.random() * 70 : 32;
+      if (at === NAME.length && step > 0) [step, wait] = [-1, 9000];
+      else if (at === 0 && step < 0) [step, wait] = [1, 700];
+      at += step;
+      timer = setTimeout(tick, wait);
+    };
+    timer = setTimeout(tick, 350);
+    return () => clearTimeout(timer);
+  }, []);
+  return (
+    <p className="plain-name">
+      <Link href={PLAIN} aria-label={NAME}>
+        <span aria-hidden>
+          &gt;{NAME.slice(0, length)}
+          <i />
+        </span>
+      </Link>
+    </p>
+  );
+}
+
+/** The black bar. A pink line slides under the section you point at, and rests under the one you are in. */
+function Bar({ pathname }: { pathname: string }) {
+  const { nav, gate } = useWords();
+  const lang = useLang();
+  const list = useRef<HTMLUListElement>(null);
+  const [open, setOpen] = useState(false);
+  const [line, setLine] = useState<{ left: number; width: number } | null>(null);
+  const isHere = (path: string) => (path ? pathname.startsWith(PLAIN + path) : pathname === PLAIN || pathname.startsWith(`${PLAIN}blog/`));
+  const current = menu.find(({ path }) => isHere(path));
+
+  const under = useCallback((link?: HTMLElement | null) => {
+    const target = link ?? list.current?.querySelector<HTMLElement>("[aria-current]");
+    setLine(target ? { left: target.offsetLeft, width: target.offsetWidth } : null);
+  }, []);
+  useEffect(() => {
+    const measure = () => under();
+    const frame = requestAnimationFrame(measure);
+    document.fonts?.ready.then(measure);
+    addEventListener("resize", measure);
+    return () => {
+      cancelAnimationFrame(frame);
+      removeEventListener("resize", measure);
+    };
+  }, [under, pathname, lang]);
+
+  return (
+    <header className="plain-bar" data-open={open || undefined} onKeyDown={(event) => event.key === "Escape" && setOpen(false)}>
+      <div>
+        <button type="button" className="plain-menu" aria-expanded={open} aria-controls="plain-nav" onClick={() => setOpen(!open)}>
+          <span>{current ? nav[current.key] : gate.menu}</span>
+          <span className="sr-only">{gate.menu}</span>
+          <i aria-hidden />
+        </button>
+        <nav id="plain-nav" aria-label={gate.menu}>
+          <ul ref={list} onPointerLeave={() => under()} onBlur={() => under()}>
+            {menu.map(({ key, path }) => (
+              <li key={key}>
+                <Link
+                  href={PLAIN + path}
+                  aria-current={isHere(path) ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  onPointerEnter={(event) => under(event.currentTarget)}
+                  onFocus={(event) => under(event.currentTarget)}
+                >
+                  {nav[key]}
+                </Link>
+              </li>
+            ))}
+            {line && <li aria-hidden className="plain-line" style={{ width: line.width, translate: `${line.left}px 0` }} />}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
 export function Plain({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = `${usePathname().replace(/\/$/, "")}/`;
   const lang = useLang();
-  const { nav, gate, land } = useWords();
+  const { gate, land } = useWords();
   useEffect(prepare, []);
 
   return (
-    <div className="plain plain-page">
+    <div className="plain">
+      <Bar pathname={pathname} />
+      <div className="plain-page">
       <header>
-        <p className="plain-name">
-          <Link href={PLAIN}>thepixeleetsociety</Link>
-        </p>
+        <Prompt />
         <p>{land.tagline}</p>
-        <nav aria-label="Main">
-          <ul>
-            {menu.map(({ key, path }) => {
-              const href = PLAIN + path;
-              const here = path ? pathname.startsWith(href) : pathname === href || pathname.startsWith(`${PLAIN}blog/`);
-              return (
-                <li key={key}>
-                  <Link href={href} aria-current={here ? "page" : undefined}>
-                    {nav[key]}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
       </header>
-      <main>{children}</main>
+      {/* The key makes each page fade in. */}
+      <main key={pathname}>{children}</main>
       <footer>
         <ul>
           {languages.map((item) => (
@@ -93,6 +182,7 @@ export function Plain({ children }: { children: ReactNode }) {
           © {new Date().getFullYear()} {site.name}
         </p>
       </footer>
+      </div>
     </div>
   );
 }
@@ -108,6 +198,7 @@ export function PlainBlog({ posts }: { posts: PostSummary[] }) {
         const href = `${PLAIN}blog/${post.slug}/`;
         return (
           <article key={post.slug}>
+            <Badge topic={post.text.en.topic} />
             <h2>
               <Link href={href}>{text.title}</Link>
             </h2>
@@ -133,6 +224,7 @@ export function PlainPost({ post, newer, older }: { post: Post; newer?: PostSumm
   return (
     <>
       <article>
+        <Badge topic={post.text.en.topic} />
         <h1>{text.title}</h1>
         <time dateTime={post.date}>{longDate(post.date, lang)}</time>
         {/* Markdown from /content/blog, written by the site's owner. */}
@@ -156,29 +248,75 @@ export function PlainPost({ post, newer, older }: { post: Post; newer?: PostSumm
 
 export function PlainGames() {
   const lang = useLang();
-  const { games: words, nav } = useWords();
+  const { games: words, nav, app } = useWords();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [playing, setPlaying] = useState<Game | null>(null);
+  /** True while the browser's Back button is set to close the game. */
+  const guarded = useRef(false);
+
+  useEffect(() => {
+    const back = () => {
+      guarded.current = false;
+      dialog.current?.close();
+    };
+    addEventListener("popstate", back);
+    return () => removeEventListener("popstate", back);
+  }, []);
+
+  const play = (game: Game) => {
+    setPlaying(game);
+    dialog.current?.showModal();
+    history.pushState(null, "", location.pathname);
+    guarded.current = true;
+  };
+  const closed = () => {
+    setPlaying(null); // emptying the window is what stops the game and its sound
+    if (guarded.current) {
+      guarded.current = false;
+      history.back();
+    }
+  };
+
   return (
     <>
       <h1>{nav.games}</h1>
       <p>{words.betaText}</p>
       {games.map((game) => (
-        <article key={game.slug}>
-          <h2>{game.title}</h2>
-          <p>{pick(game.description, lang)}</p>
+        <article key={game.slug} className="plain-game" style={{ "--tint": game.cabinet?.trim, "--deep": game.cabinet?.body } as CSSProperties}>
+          <button type="button" className="plain-cover" disabled={!game.embed} aria-label={`${words.now}: ${game.title}`} onClick={() => play(game)}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset(game.cover.src)} alt="" loading="lazy" />
+          </button>
+          <div>
+            <h2>{game.title}</h2>
+            <p className="plain-facts">
+              {game.genre && <span>{pick(game.genre, lang)}</span>}
+              {game.size && <span>{game.size}</span>}
+            </p>
+            <p>{pick(game.description, lang)}</p>
+          </div>
           {game.more && <p>{pick(game.more, lang)}</p>}
-          <p>
-            {/* The game alone, on a page of its own. */}
-            {game.embed ? <a href={asset(game.embed.src)}>{words.now}</a> : words.soon}
-            {game.size && ` (${game.size})`}
-            {game.post && (
+          <p className="plain-actions">
+            {game.embed ? (
               <>
-                {". "}
-                <Link href={`${PLAIN}blog/${game.post}/`}>{words.article}</Link>
+                <button type="button" className="plain-button" onClick={() => play(game)}>
+                  {words.now}
+                </button>
+                {/* A real page load: phones only offer to install what a page declares when it opens. */}
+                <a className="plain-button" data-quiet href={asset(`/install/${game.slug}/`)}>
+                  {app.add}
+                </a>
               </>
+            ) : (
+              words.soon
             )}
+            {game.post && <Link href={`${PLAIN}blog/${game.post}/`}>{words.article}</Link>}
           </p>
         </article>
       ))}
+      <dialog ref={dialog} aria-labelledby="view-title" onClose={closed} className="plain-player" data-full={playing?.embed?.full || undefined}>
+        {playing?.embed && <Player key={playing.slug} game={playing} embed={playing.embed} onClose={() => dialog.current?.close()} plain />}
+      </dialog>
     </>
   );
 }

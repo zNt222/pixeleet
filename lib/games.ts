@@ -41,6 +41,8 @@ export type Game = {
   cabinet?: { body: string; trim: string };
   shots?: { src: string; alt: string; width: number; height: number }[];
   itchUrl?: string;
+  /** How a phone holds the game when it opens from the Home Screen. Left out, both ways. */
+  hold?: "portrait" | "landscape";
   embed?: { src: string; mode: "page" | "launch"; ratio: number; full?: boolean };
 };
 
@@ -80,6 +82,7 @@ export const games: Game[] = [
       { src: "/games/scorie-2.jpg", alt: "Character selection: Franco, Cugino, Jims, Tiziano, Diego and four more still locked", width: 477, height: 851 },
     ],
     itchUrl: "https://thepixeleetsociety.itch.io/scorie",
+    hold: "portrait",
     embed: { src: "/play/scorie/index.html", mode: "page", ratio: 9 / 16 },
   },
   {
@@ -148,6 +151,7 @@ export const games: Game[] = [
       { src: "/games/cat-tower-climb-4.jpg", alt: "The six kittens in the shop", width: 508, height: 1100 },
       { src: "/games/cat-tower-climb-5.jpg", alt: "The title screen, with the daily challenge", width: 508, height: 1100 },
     ],
+    hold: "portrait",
     embed: { src: "/play/cat-tower-climb/index.html", mode: "page", ratio: 9 / 16 },
   },
   {
@@ -178,6 +182,7 @@ export const games: Game[] = [
       { src: "/games/nighthack-1.jpg", alt: "The hypermarket car park, level two: grab a trolley or talk to Signor Aldo", width: 960, height: 540 },
       { src: "/games/nighthack-2.jpg", alt: "The title dissolving into the city, with the Data Tower in the middle", width: 960, height: 540 },
     ],
+    hold: "landscape",
     embed: { src: "/play/nighthack/index.html", mode: "launch", ratio: 16 / 9, full: true },
   },
   {
@@ -213,6 +218,7 @@ export const games: Game[] = [
       { src: "/games/rising-of-the-qg-5.jpg", alt: "The motorbikes ride down the road", width: 720, height: 1280 },
       { src: "/games/rising-of-the-qg-6.jpg", alt: "Level twenty, the fortress of the Regime", width: 720, height: 1280 },
     ],
+    hold: "portrait",
     embed: { src: "/play/rising-of-the-qg/index.html", mode: "page", ratio: 9 / 16 },
   },
   {
@@ -246,6 +252,7 @@ export const games: Game[] = [
       { src: "/games/airsoft-arena-2.jpg", alt: "A round in the Woods", width: 756, height: 600 },
       { src: "/games/airsoft-arena-3.jpg", alt: "The lobby, in the warehouse", width: 1134, height: 900 },
     ],
+    hold: "landscape",
     embed: { src: "/play/airsoft-arena/index.html", mode: "launch", ratio: 16 / 9 },
   },
   {
@@ -276,6 +283,7 @@ export const games: Game[] = [
     shots: [
       { src: "/games/airchiller-1.jpg", alt: "Strings, drums and a triangle drawn on the screen, ready to play", width: 508, height: 1100 },
     ],
+    hold: "portrait",
     embed: { src: "/play/airchiller/index.html", mode: "page", ratio: 9 / 16 },
   },
 ];

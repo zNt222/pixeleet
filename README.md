@@ -99,6 +99,8 @@ Each game is a cabinet in the arcade (`components/arcade.tsx`). `cabinet: { body
 
 **Godot games** ship a large engine file. `unpack.js` lets it travel compressed, at about a third of the size: compress `index.wasm` with gzip into `index.wasm.gz`, leave the original out, and load `unpack.js` just before the engine's own script. Cat Tower Climb already does this.
 
+**On the Home Screen.** Every game with an `embed` also gets a page at `/install/<slug>/`, which puts it on a phone's Home Screen as an app of its own. It needs two square icons, `public/icons/<slug>-192.png` and `<slug>-512.png`. `hold: "landscape"` in `lib/games.ts` tells the phone which way up the game is.
+
 ## Background video
 
 `sky.mp4` is for wide screens and `sky-tall.mp4` for phones, each with a `.jpg` still that shows first. Replace them with files of the same name, silent, looping and under about 3 MB. Visitors can pause the video from the taskbar, and it stops while a game is open.

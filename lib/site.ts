@@ -8,7 +8,7 @@ import type { IconName } from "@/components/icon";
 export const site = {
   name: "The Pixeleet Society",
   description:
-    "A club of gamers, active since the early 1990s. For those who remember a livelier internet, and games without a battle pass.",
+    "A club for those who remember the internet as a different place, and games without a battle pass.",
 
   /** PLACEHOLDER: replace with an address you own. */
   email: "hello@example.com",

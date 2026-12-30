@@ -12,12 +12,12 @@ import { useDark } from "@/lib/theme";
 import { useLang } from "@/lib/i18n";
 import { localeOf } from "@/lib/lang";
 
-/** The desktop around the pages. The first page and the institutional version go without. */
+/** The desktop around the pages. The first page, the institutional version and the apps go without. */
 export function Shell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const lang = useLang();
   const dark = useDark();
-  const desk = pathname !== "/" && !pathname.startsWith("/institutional");
+  const desk = pathname !== "/" && !/^\/(institutional|install)/.test(pathname);
 
   useEffect(() => {
     // The first page guesses the language, and says so by itself.
