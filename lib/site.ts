@@ -23,6 +23,9 @@ export const site = {
   youtube: "https://www.youtube.com/@pixeleet",
 };
 
+/** The service that keeps the scores of the games (Cloudflare Worker "pixeleet-punteggi"). */
+export const scoresUrl = "https://pixeleet-punteggi.akazante.workers.dev";
+
 /** Where the two versions of the site begin. The page at / asks which one. */
 export const DESK = "/desktop/";
 export const PLAIN = "/institutional/";

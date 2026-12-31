@@ -1,7 +1,7 @@
 /** Default texts, to be checked by someone who knows the law. {email} is the address in lib/site.ts. */
 export const en = {
   window: "Pixeleet Setup", title: "Welcome", choose: "Choose your language",
-  terms: "Terms of use", privacy: "Privacy policy", updated: "Last updated: 29 December 2026",
+  terms: "Terms of use", privacy: "Privacy policy", updated: "Last updated: 31 December 2026",
   accept: "I accept the terms of use and I have read the privacy policy.", need: "Tick the box to continue.", enter: "Enter the site",
   termsText: [
     ["Who we are", "This is the site of The Pixeleet Society, a club of gamers. It is a non-commercial, amateur project. By using it you accept these terms."],
@@ -17,6 +17,7 @@ export const en = {
     ["Who handles your data", "The Pixeleet Society. For any question or request write to {email}."],
     ["In short", "No accounts, no advertising, no statistics and no profiling. We don't set tracking cookies."],
     ["What stays on your device", "Your browser remembers the language, whether the background is paused, whether you turned pop-ups off, whether you chose dark mode, that you accepted these texts during this visit, and your saved games. This information is needed to make the site work and is not sent to us. You can delete it from your browser settings."],
+    ["Game leaderboards", "If you choose to post a score, the nickname, the score, details of the run and the time are saved on Cloudflare, and everyone can see the nickname and score. Do not use your real name. To limit abuse we also keep a code made from your IP address, which changes every day; the address itself is not saved. You can ask us to remove a score."],
     ["When you write to us", "The contact form prepares a message in your email app. If you send it, we receive your name, address and text, and use them only to reply. We keep them for as long as the conversation needs."],
     ["Hosting", "The site is hosted on GitHub Pages. GitHub may record technical data such as the IP address for security reasons, under its own privacy policy, and may process it outside the European Union."],
     ["YouTube and Google", "Videos load only when you start one, in YouTube's privacy-enhanced mode. From then on Google receives technical data such as your IP address. Cat Tower Climb also loads a typeface from Google when you open it."],

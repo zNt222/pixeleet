@@ -2,7 +2,7 @@ import type { Legal } from "@/lib/legal/en";
 
 export const it: Legal = {
   window: "Installazione di Pixeleet", title: "Benvenuto", choose: "Scegli la tua lingua",
-  terms: "Termini e condizioni", privacy: "Privacy policy", updated: "Ultimo aggiornamento: 29 dicembre 2026",
+  terms: "Termini e condizioni", privacy: "Privacy policy", updated: "Ultimo aggiornamento: 31 dicembre 2026",
   accept: "Accetto i termini e condizioni e ho letto la privacy policy.", need: "Spunta la casella per continuare.", enter: "Entra nel sito",
   termsText: [
     ["Chi siamo", "Questo è il sito di The Pixeleet Society, un club di gamer. È un progetto amatoriale e senza scopo commerciale. Usandolo accetti questi termini."],
@@ -18,6 +18,7 @@ export const it: Legal = {
     ["Chi tratta i tuoi dati", "The Pixeleet Society. Per domande o richieste scrivi a {email}."],
     ["In breve", "Niente account, pubblicità, statistiche o profilazione. Non usiamo cookie di tracciamento."],
     ["Cosa resta sul tuo dispositivo", "Il browser ricorda la lingua, se lo sfondo è in pausa, se hai disabilitato i pop-up, se usi la modalità scura, che hai accettato questi testi durante la visita e i salvataggi dei giochi. Sono informazioni necessarie al funzionamento del sito e non ci vengono inviate. Puoi cancellarle dalle impostazioni del browser."],
+    ["Classifiche dei giochi", "Se scegli di pubblicare un punteggio, il soprannome, il punteggio, i dati della partita e l'ora vengono salvati su Cloudflare, e soprannome e punteggio sono visibili a tutti. Non usare il tuo nome vero. Per limitare gli abusi conserviamo anche un codice ricavato dal tuo indirizzo IP, che cambia ogni giorno; l'indirizzo non viene salvato. Puoi chiederci di togliere un punteggio."],
     ["Quando ci scrivi", "Il modulo contatti prepara un messaggio nella tua app di posta. Se lo invii, riceviamo nome, indirizzo e testo, e li usiamo solo per risponderti. Li conserviamo per il tempo necessario alla conversazione."],
     ["Hosting", "Il sito è ospitato su GitHub Pages. GitHub può registrare dati tecnici come l'indirizzo IP per motivi di sicurezza, secondo la propria informativa, e può trattarli fuori dall'Unione Europea."],
     ["YouTube e Google", "I video si caricano solo quando ne avvii uno, nella modalità con privacy avanzata di YouTube. Da quel momento Google riceve dati tecnici come il tuo indirizzo IP. Anche Cat Tower Climb, quando lo apri, carica un carattere tipografico da Google."],

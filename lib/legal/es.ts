@@ -2,7 +2,7 @@ import type { Legal } from "@/lib/legal/en";
 
 export const es: Legal = {
   window: "Instalación de Pixeleet", title: "Bienvenido", choose: "Elige tu idioma",
-  terms: "Términos de uso", privacy: "Política de privacidad", updated: "Última actualización: 29 de diciembre de 2026",
+  terms: "Términos de uso", privacy: "Política de privacidad", updated: "Última actualización: 31 de diciembre de 2026",
   accept: "Acepto los términos de uso y he leído la política de privacidad.", need: "Marca la casilla para continuar.", enter: "Entrar en el sitio",
   termsText: [
     ["Quiénes somos", "Este es el sitio de The Pixeleet Society, un club de gamers. Es un proyecto aficionado y sin fines comerciales. Al usarlo aceptas estos términos."],
@@ -18,6 +18,7 @@ export const es: Legal = {
     ["Quién trata tus datos", "The Pixeleet Society. Para cualquier pregunta o solicitud escribe a {email}."],
     ["En resumen", "Sin cuentas, publicidad, estadísticas ni perfiles. No usamos cookies de seguimiento."],
     ["Lo que queda en tu dispositivo", "El navegador recuerda el idioma, si el fondo está en pausa, si has desactivado los pop-ups, si usas el modo oscuro, que has aceptado estos textos durante la visita y las partidas guardadas. Son datos necesarios para que el sitio funcione y no se nos envían. Puedes borrarlos en los ajustes del navegador."],
+    ["Clasificaciones de los juegos", "Si decides publicar una puntuación, el apodo, la puntuación, los datos de la partida y la hora se guardan en Cloudflare, y todos pueden ver el apodo y la puntuación. No uses tu nombre real. Para limitar los abusos conservamos también un código obtenido de tu dirección IP, que cambia cada día; la dirección no se guarda. Puedes pedirnos que quitemos una puntuación."],
     ["Cuando nos escribes", "El formulario prepara un mensaje en tu aplicación de correo. Si lo envías, recibimos tu nombre, dirección y texto, y los usamos solo para responder. Los guardamos el tiempo que necesite la conversación."],
     ["Alojamiento", "El sitio está alojado en GitHub Pages. GitHub puede registrar datos técnicos como la dirección IP por motivos de seguridad, según su propia política, y puede tratarlos fuera de la Unión Europea."],
     ["YouTube y Google", "Los vídeos se cargan solo cuando inicias uno, en el modo de privacidad mejorada de YouTube. Desde ese momento Google recibe datos técnicos como tu dirección IP. Cat Tower Climb también carga una tipografía de Google al abrirse."],

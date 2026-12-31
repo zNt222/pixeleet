@@ -1236,3 +1236,30 @@ html:has(.plain) body {
     break-after: avoid;
   }
 }
+
+/* The leaderboard under a game, in the institutional version. */
+.plain-page .plain-scores ol {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.plain-page .plain-scores li {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.35rem 0;
+  border-top: 1px solid #ddd;
+}
+.plain-page .plain-scores li::before {
+  content: none;
+}
+.plain-page .plain-scores li > span:first-child {
+  min-width: 1.5rem;
+}
+.plain-page .plain-scores li > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

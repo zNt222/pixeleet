@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Arcade } from "@/components/arcade";
 import { Icon } from "@/components/icon";
+import { Leaderboard } from "@/components/leaderboard";
 import { Player } from "@/components/player";
 import { controlClass, Glyph, TitleBar } from "@/components/title-bar";
 import { Index, Window } from "@/components/window";
@@ -161,6 +162,7 @@ export function Games() {
               </div>
             ))}
           </dl>
+          <Leaderboard slug={game.slug} />
         </div>
         {game.shots && (
           <ul aria-label={words.shots} className="flex gap-3 overflow-x-auto pb-2 md:col-span-2">

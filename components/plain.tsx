@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { rich, Steps, systemNames, Address } from "@/components/pages/reader";
+import { Leaderboard } from "@/components/leaderboard";
 import { Player } from "@/components/player";
 import { games, type Game } from "@/lib/games";
 import { glitch, prepare } from "@/lib/glitch";
@@ -296,6 +297,7 @@ export function PlainGames() {
             <p>{pick(game.description, lang)}</p>
           </div>
           {game.more && <p>{pick(game.more, lang)}</p>}
+          <Leaderboard slug={game.slug} plain />
           <p className="plain-actions">
             {game.embed ? (
               <>

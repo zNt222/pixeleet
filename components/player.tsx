@@ -128,7 +128,7 @@ export function Player({ game, embed, onClose, plain }: PlayerProps) {
           <iframe
             src={asset(embed.src)}
             title={game.title}
-            allow="autoplay; fullscreen; gamepad; pointer-lock; camera; microphone"
+            allow="autoplay; fullscreen; gamepad; pointer-lock; camera; microphone; web-share; clipboard-write"
             onLoad={(event) => {
               setLoaded(true);
               event.currentTarget.focus(); // so the keyboard works straight away
