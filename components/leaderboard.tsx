@@ -8,6 +8,9 @@ import { scoresUrl } from "@/lib/site";
 /** The games that send their scores, by slug, and their name in the service. */
 const boards: Record<string, string> = { scorie: "scorie", "rising-of-the-qg": "rising" };
 
+/** When a game started its scores again, by its name in the service: older scores stay out. RISING did it with version 0.6. */
+const since: Record<string, number> = { rising: 1798858539131 };
+
 const words: Record<Lang, { title: string; wait: string; none: string; failed: string }> = {
   en: { title: "Leaderboard", wait: "Loading…", none: "No scores yet. First place is free.", failed: "The leaderboard is not answering. Try again later." },
   it: { title: "Classifica", wait: "Carico…", none: "Ancora nessun punteggio. Il primo posto è libero.", failed: "La classifica non risponde. Riprova più tardi." },
@@ -17,7 +20,7 @@ const words: Record<Lang, { title: string; wait: string; none: string; failed: s
   ru: { title: "Таблица лидеров", wait: "Загрузка…", none: "Пока нет результатов. Первое место свободно.", failed: "Таблица не отвечает. Попробуйте позже." },
 };
 
-type Row = { name: string; score: number };
+type Row = { name: string; score: number; at: number };
 
 /** The ten best scores of a game. It shows nothing for games without a leaderboard. */
 export function Leaderboard({ slug, plain }: { slug: string; plain?: boolean }) {
@@ -34,7 +37,7 @@ function Board({ game, plain }: { game: string; plain?: boolean }) {
     const load = () =>
       fetch(`${scoresUrl}/api/top?game=${game}`, { signal: stop.signal })
         .then((answer) => (answer.ok ? answer.json() : Promise.reject(new Error())))
-        .then(({ top }: { top: Row[] }) => setRows(top.slice(0, 10)))
+        .then(({ top }: { top: Row[] }) => setRows(top.filter((row) => row.at >= (since[game] ?? 0)).slice(0, 10)))
         .catch(() => !stop.signal.aborted && setRows((old) => (Array.isArray(old) ? old : "failed")));
     load();
     // Closing the game goes back in the history: a good moment to look again.
