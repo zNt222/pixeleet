@@ -201,7 +201,7 @@ IL CAMMELLO BICEFALO|THE TWO-HEADED CAMEL|EL CAMELLO BICÉFALO|双头骆驼
 +20% danni, +25% area, +2 armatura e tanta vita|+20% damage, +25% area, +2 armour and lots of health|+20% de daño, +25% de área, +2 de armadura y mucha vida|伤害+20%，范围+25%，护甲+2，生命值很高
 +1 colpo, +40% danni, +3 armatura, ricarica −10%. Mossa speciale: Hack|+1 shot, +40% damage, +3 armour, −10% cooldown. Special move: Hack|+1 disparo, +40% de daño, +3 de armadura, recarga −10%. Movimiento especial: Hackeo|弹数+1，伤害+40%，护甲+3，冷却-10%。特殊技能：黑客入侵
 Hack|Hack|Hackeo|入侵
-Ehi Ilde|Hey Ilde|Oye Ilde|嘿，伊尔德
+Nonna Alessia|Grandma Alessia|Abuela Alessia|阿莱西娅奶奶
 La nonna, caricata in un altoparlante|Grandma, uploaded into a speaker|La abuela, cargada en un altavoz|被上传到音箱里的奶奶
 La più forte: +70% danni, +1 colpo, +30% area, +4 armatura, +30% monete. Mossa speciale: Comando|The strongest: +70% damage, +1 shot, +30% area, +4 armour, +30% coins. Special move: Command|La más fuerte: +70% de daño, +1 disparo, +30% de área, +4 de armadura, +30% de monedas. Movimiento especial: Orden|最强角色：伤害+70%，弹数+1，范围+30%，护甲+4，金币+30%。特殊技能：语音指令
 Comando|Command|Orden|指令
@@ -569,7 +569,7 @@ function tr(s, ...a) { let r = s; if (LANG !== 'it') { const e = I18N[s]; if (e 
 const dec = v => { const s = String(v).replace('-', '−'); return LANG === 'en' || LANG === 'zh' ? s : s.replace('.', ','); };
 
 // ===== DATI DI GIOCO: qui si bilancia tutto =====
-const VER = '2.0', VDATE = '02/01/2027';   // versione mostrata nel menu
+const VER = '2.0.1', VDATE = '02/01/2027';   // versione mostrata nel menu
 const RUN_MIN = 15;                       // durata di una partita in minuti
 const xpNeed = l => l < 20 ? 4 + (l - 1) * 5 : l < 40 ? 99 + (l - 19) * 11 : 330 + (l - 39) * 18;
 
@@ -584,7 +584,7 @@ const CHARS = [
   { id: 'said',    n: 'Said',         t: 'Farina sigillata sottovuoto', w: 'farina',    cost: 0,    d: '+12% velocità, +10% area. Mossa speciale: Lama', hp: 100, st: { move: .12, area: .1 }, sp: { n: 'Lama', cd: 8, k: 'lama' } },
   { id: 'cenere',  n: 'Lo Zio di Rust', t: 'Colono dalla tuta azzurra', w: 'fiamme',      cost: 400,  d: '+20% danni, +25% area, +2 armatura e tanta vita', hp: 160, st: { might: .2, area: .25, armor: 2, regen: .3 } },
   { id: 'otto',    n: 'Abtomat111',         t: 'Maggiordomo atomico', w: 'droni',      cost: 1000, d: '+1 colpo, +40% danni, +3 armatura, ricarica −10%. Mossa speciale: Hack', hp: 190, st: { amt: 1, might: .4, armor: 3, cd: -.1, regen: .4 }, sp: { n: 'Hack', cd: 13, k: 'hack' } },
-  { id: 'nonna',   n: 'Ehi Ilde',   t: 'La nonna, caricata in un altoparlante', w: 'tesla',     cost: 5000, d: 'La più forte: +70% danni, +1 colpo, +30% area, +4 armatura, +30% monete. Mossa speciale: Comando', hp: 240, st: { might: .7, amt: 1, area: .3, cd: -.15, armor: 4, regen: .8, move: .15, luck: .3, greed: .3 }, sp: { n: 'Comando', cd: 9, k: 'voce' } },
+  { id: 'nonna',   n: 'Nonna Alessia',   t: 'La nonna, caricata in un altoparlante', w: 'tesla',     cost: 5000, d: 'La più forte: +70% danni, +1 colpo, +30% area, +4 armatura, +30% monete. Mossa speciale: Comando', hp: 240, st: { might: .7, amt: 1, area: .3, cd: -.15, armor: 4, regen: .8, move: .15, luck: .3, greed: .3 }, sp: { n: 'Comando', cd: 9, k: 'voce' } },
 ];
 
 // Costumi: solo estetica
@@ -1142,7 +1142,7 @@ function drawHack(t, X, Y, p) {
   for (let i = 0; i < 13; i++) { const r = hash(i, tick, 3); if (r > .6 * fa) continue; const y = hash(i, tick, 4) * VH, w = 60 + 330 * hash(i, tick, 5), x = hash(i, tick, 6) * VW, m = i % 3; fx('box', x, y, w, 2 + 15 * hash(i, tick, 7), m ? .15 : .9, m ? .75 : .2, 1, .34 * fa, 0); }
   for (let i = 0; i < 3; i++) { const q = rr * 2 * (1 - i * .03) * (1 + .01 * Math.sin(t * 40 + i * 2)); fx('ring', px + (i - 1) * 4, py, q, q * .76, i === 0 ? .9 : .2, i === 1 ? .9 : .5, 1, .30 * fa * (1 - h.t / h.l)); }
 }
-// comandi vocali di Ehi Ilde, a turno
+// comandi vocali di Nonna Alessia, a turno
 function voce() {
   const p = G.p, pw = G.S.might * (1 + G.lvl * .09), k = (G.vN = (G.vN || 0) + 1) % 3; G.scd = G.ch.sp.cd; G.zoom = 1; buzz([20, 40, 60]); p.atk = p.atkD = .6; p.adir = p.dir; p.aflip = p.flip; sfx('bing'); G.lights.push({ x: p.x, y: p.y, r: 360, c: [.2, .7, 1], t: 0, l: .9, i: .9 });
   const all = R => G.E.filter(e => !e.dead && Math.hypot(e.x - p.x, e.y - p.y) < R);
@@ -1668,14 +1668,14 @@ const Online = (() => {
   // ogni partita finita va da sola in classifica; senza rete resta in coda e riparte al prossimo avvio
   const QK = 'coda-' + GAME, queue = () => { try { return JSON.parse(mem.get(QK)) || []; } catch (e) { return []; } }, setQ = q => mem.set(QK, q.length ? JSON.stringify(q.slice(-10)) : null);
   const sendRun = (run, name) => call('/api/score', { game: GAME, name, data: run.data, seed: run.seed, vs: run.vs && run.vs.code });
-  async function flush() { const name = okName(mem.get(KEY)); if (!on || !name) return; let q = queue(); while (q.length) { try { await sendRun(q[0], name); } catch (x) { if (x === 'e_net' || x === 'e_slow') return; } q = queue().slice(1); setQ(q); } }
+  async function flush() { const name = okName(mem.get(KEY)); if (!on || !name) return; let q = queue(); const keep = []; while (q.length) { try { await sendRun(q[0], name); } catch (x) { if (x === 'e_net' || x === 'e_slow') break; const r = { ...q[0], n: (q[0].n | 0) + 1 }; if (r.n < 12) keep.push(r); } q = queue().slice(1); setQ(q); } if (keep.length) setQ([...queue(), ...keep]); }
   async function post(box, run) {
     if (!on || !box) return; const d = document.createElement('div'); d.className = 'onl'; box.append(d); const name = okName(mem.get(KEY)) || guest(); mem.set(KEY, name);
     d.innerHTML = `<p aria-live="polite">${t('wait')}</p>`; const p = d.querySelector('p');
     try {
       const r = await sendRun(run, name); p.innerHTML = `<b>${t('rank', num(r.rank))}</b><br>${esc(t('auto', name))}` + (r.vs ? '<br>' + esc(t(r.vs.won ? 'won' : r.vs.tie ? 'tie' : 'lost', r.vs.name, num(r.vs.score))) : ''); if (r.vs && vs && run.vs && run.vs.code === vs.code) setVs(null);
       const s = document.createElement('button'); s.type = 'button'; s.textContent = t('share'); d.append(s); s.onclick = async () => { const m = await share(r); if (m) s.textContent = m; }; flush();
-    } catch (x) { if (x === 'e_net' || x === 'e_slow') { setQ([...queue(), run]); p.textContent = t('late'); } else p.textContent = t(x); }
+    } catch (x) { if (x === 'e_net' || x === 'e_slow') { setQ([...queue(), run]); p.textContent = t('late'); } else { if (x === 'e_data') setQ([...queue(), run]); p.textContent = t(x); } }
   }
   const guest = () => 'Scoria' + (1000 + Math.random() * 9000 | 0);
   // classifica completa, con la casella per il codice
